@@ -2503,7 +2503,7 @@ DB.skills = [
   SK('beanshot','Bắn hạt',1.32,15,{species:'beano',scale:'spd',desc:'Sát thương theo SPD.'}),
   SK('roast','Rang',0.6,16,{species:'beano',fx:{burn:5,turns:3},desc:'Gây bỏng: 5% HP tối đa mỗi lượt, 3 lượt.'}),
   SK('espresso','Espresso',1.60,20,{species:'beano',scale:'int',stage:3,desc:'Đòn INT nặng.'}),
-  SK('crema','Lớp crema',0,12,{species:'beano',type:'buff',fx:{shield:25,turns:2},desc:'Hấp thụ 25% sát thương 2 lượt.'}),
+  SK('crema','Lớp crema',0,12,{species:'beano',type:'buff',fx:{shield:0.25,turns:2},desc:'Hấp thụ 25% sát thương 2 lượt.'}),
   SK('doubleshot','Hai shot',0.72,18,{species:'beano',fx:{hits:2},stage:3,desc:'Đánh 2 lần liên tiếp.'}),
   // Milku (6)
   SK('milkguard','Áo sữa',0,12,{species:'milku',type:'buff',fx:{def:1.55,turns:3},desc:'DEF +55% trong 3 lượt.'}),
@@ -5288,7 +5288,9 @@ function learnable(p){
 function refreshSkills(p){
   const can=learnable(p).map(s=>s.id);
   can.forEach(id=>{ if(!p.skills.includes(id)) p.skills.push(id) });
-  const slots = p.bond>=80 ? 4 : 3;
+  // v1.2.5: pet nhà theo đúng skillSlots (đời ba, quà sổ sưu tầm); trước đây mở lại game là mất kỹ năng thứ 4. Đối thủ chỉ tính Gắn bó
+  const own = S && (p===S.pet || (S.stash||[]).includes(p));
+  const slots = own ? skillSlots(p) : (p.bond>=80 ? 4 : 3);
   p.equipped = p.equipped.filter(id=>p.skills.includes(id)).slice(0,slots);
   while(p.equipped.length<Math.min(slots,p.skills.length)){
     const nx=p.skills.find(id=>!p.equipped.includes(id)); if(!nx)break; p.equipped.push(nx);
@@ -11142,10 +11144,10 @@ function genHas(id){
   const g=houseGen(), U=DB.lineage.unlocks;
   return Object.keys(U).some(k=>+k<=g && U[k].id===id);
 }
-/* ô kỹ năng: Gắn bó 80 HOẶC dòng dõi từ đời ba */
+/* ô kỹ năng: Gắn bó 80, HOẶC dòng dõi từ đời ba, HOẶC quà 50% sổ sưu tầm (v1.2.5) */
 function skillSlots(p){
   p=p||S.pet;
-  return ((p.bond||0)>=80 || genHas('slot')) ? 4 : 3;
+  return ((p.bond||0)>=80 || genHas('slot') || (S.perks||[]).includes('slot4')) ? 4 : 3;
 }
 function teamSize(){ return DB.team.size + (genHas('team')?1:0) }
 function rarityFloor(){ return genHas('floor') ? 1 : 0 }
@@ -15649,7 +15651,7 @@ function evPetLine(p, k){
 /* ==========================================================
    BẢN PHÁT HÀNH 1.0 — số phiên bản game
    ========================================================== */
-const APP_VER='1.2.4';
+const APP_VER='1.2.5';
 
 /* ==========================================================
    QUA NGÀY, QUA TUẦN KHI GAME ĐANG MỞ
@@ -15807,6 +15809,13 @@ window.save=function(){
    CÓ GÌ MỚI — hiện một lần cho người chơi cũ khi lên bản mới
    ========================================================== */
 DB.patchNotes = [
+  { ver:'1.2.5', date:'12/2026', title:'Khiên đúng số · ô kỹ năng thứ 4',
+    lead:'Sửa hai lỗi trong trận đấu và sổ sưu tầm. Pet, xu và đồ của bạn giữ nguyên.',
+    items:[
+      ['🛡️','Khiên chặn đúng mức đã ghi','Lớp crema chặn 25%, Vỏ dừa 22%, Vòng tay ấm 20%. Trước đây pet có khiên mỗi đòn chỉ mất 1 máu, nên các trận dùng khiên sẽ khó hơn; đối thủ dùng khiên cũng hết "bất tử".'],
+      ['📖','Quà 50% Sổ sưu tầm','Ô kỹ năng thứ 4 nay mở thật. Ai đã nhận quà thì có ngay, không phải làm lại.'],
+      ['🐾','Nhà có pet đời ba','Kỹ năng thứ 4 không còn bị gỡ mỗi lần mở lại game.']
+    ] },
   { ver:'1.2.4', date:'10/2026', title:'Hai anh em Hạt Dẻ · đổi mã an toàn hơn',
     lead:'Sẵn sàng cho sự kiện tháng 11. Mã pet và mã sao lưu nhận từ người khác giờ được kiểm kỹ trước khi dùng.',
     items:[
@@ -16099,7 +16108,7 @@ DB.skills.push(
   SK('w_robu','Rễ bazan',0,14,{species:'robu',type:'buff',fx:{def:1.4,regenPct:5,turns:3},stage:0,desc:'DEF +40% và hồi 5% HP mỗi lượt trong 3 lượt.'}),
   SK('w_suong','Màn sương sớm',0,12,{species:'suong',type:'buff',fx:{evade:0.35,cleanse:1,turns:2},stage:0,desc:'35% né đòn trong 2 lượt, xoá mọi debuff.'}),
   SK('w_shan','Trà cổ thụ',0,13,{species:'shan',type:'heal',fx:{healPct:15,cleanse:1},stage:0,desc:'Hồi 15% HP và xoá mọi debuff.'}),
-  SK('w_dua','Vỏ dừa',0,13,{species:'dua',type:'buff',fx:{shield:22,def:1.2,turns:2},stage:0,desc:'Hấp thụ 22% sát thương và DEF +20% trong 2 lượt.'}),
+  SK('w_dua','Vỏ dừa',0,13,{species:'dua',type:'buff',fx:{shield:0.22,def:1.2,turns:2},stage:0,desc:'Hấp thụ 22% sát thương và DEF +20% trong 2 lượt.'}),
   SK('w_mia','Chặt mía',0.52,18,{species:'mia',fx:{hits:3},stage:0,desc:'Đánh 3 lần liên tiếp.'}),
   SK('w_dautay','Gai dâu rừng',1.05,15,{species:'dautay',fx:{bleed:4,turns:3,lifesteal:0.15},stage:0,desc:'Gây chảy máu 4% HP mỗi lượt, hút 15% sát thương.'})
 );
@@ -16362,7 +16371,7 @@ DB.tactics = {
   rage: { name:'Giữ nộ',    note:'Vào trận với 30 nộ, nộ lên nhanh hơn 25%. ATK −5%.', buffs:[['atk',0.95]], rage0:30, rageMul:1.25 }
 };
 const ULT_DEF = {
-  care:    ['ult_care','Vòng tay ấm','💞',0,{type:'heal',fx:{healPct:30,cleanse:1,shield:20,turns:2},desc:'Hồi 30% HP, xoá debuff, chặn 20% sát thương 2 lượt.'}],
+  care:    ['ult_care','Vòng tay ấm','💞',0,{type:'heal',fx:{healPct:30,cleanse:1,shield:0.20,turns:2},desc:'Hồi 30% HP, xoá debuff, chặn 20% sát thương 2 lượt.'}],
   battle:  ['ult_battle','Đòn dứt điểm','⚔️',2.2,{fx:{pierce:0.5,acc:1},desc:'Đòn cực mạnh xuyên nửa DEF, không thể né.'}],
   mind:    ['ult_mind','Tĩnh tâm','🌀',1.4,{scale:'int',fx:{stun:1,acc:1},desc:'Đòn tinh thần theo INT, chắc chắn làm choáng.'}],
   explorer:['ult_explorer','Đường tắt','🧭',0,{type:'buff',fx:{evade:0.6,spd:1.4,turns:2},desc:'60% né và SPD +40% trong 2 lượt.'}],
