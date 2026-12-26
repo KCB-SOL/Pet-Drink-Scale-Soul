@@ -135,6 +135,7 @@ function draw(dt){
     else if(p.k==='num'){ const z=p.t<130?lerp(.3,1.35,p.t/130):p.t<230?lerp(1.35,1,(p.t-130)/100):1; p.vy*=.94; c.scale(z,z); c.font=`900 ${p.s}px "Be Vietnam Pro",system-ui,sans-serif`; c.textAlign='center'; c.lineJoin='round'; c.lineWidth=p.s*.26; c.strokeStyle='#4a1710'; c.strokeText(p.txt,0,0); c.fillStyle=p.c; c.fillText(p.txt,0,0) }
     else if(p.k==='badge'){ const z=(p.t<160?E.back(p.t/160):1)*(p.pulse?1+Math.sin(p.t/110)*.09:1); c.scale(z*q.k,z*q.k); c.fillStyle=p.dk?'#8a4a2a':'#fffaec'; c.strokeStyle=p.dk?'#fff1cf':'#5a2c18'; c.lineWidth=4; c.beginPath(); c.arc(0,0,p.s*.56,0,TAU); c.moveTo(-9,p.s*.5); c.lineTo(0,p.s*.78); c.lineTo(9,p.s*.5); c.fill(); c.stroke(); c.beginPath(); c.arc(0,0,p.s*.52,0,TAU); c.fill(); c.drawImage(p.img,-p.s*.36,-p.s*.36,p.s*.72,p.s*.72) }
     else if(p.k==='pool'){ const y=Math.sin((cam.pitch+2)*Math.PI/180); c.scale(q.k,q.k*y*1.1); c.globalAlpha=fade*.8; c.fillStyle=p.c; c.beginPath(); c.arc(0,0,p.r*E.out(clamp01(u*4)),0,TAU); c.fill(); c.globalAlpha=fade*.5; c.fillStyle='#fff'; c.beginPath(); c.ellipse(-p.r*.3,-p.r*.4,p.r*.3,p.r*.12,0,0,TAU); c.fill() }
+    else if(PK[p.k]) PK[p.k](c,p,u,q)
     else if(p.k==='shell') shellDraw(c,s*E.back(clamp01(u*4)),p.c,fade)
     else if(p.k==='slash'){ c.rotate(p.rot); const l=p.s*q.k*E.out(clamp01(u*2.2)); for(const [w,col] of [[30,p.c],[13,'#fff']]){ c.fillStyle=col; c.globalAlpha=fade*(w>20?.75:1); c.beginPath(); c.moveTo(-l,0); c.quadraticCurveTo(0,-w*q.k*(1-u),l,0); c.quadraticCurveTo(0,w*.35*q.k*(1-u),-l,0); c.fill() } }
     else if(p.k==='beam'){ const b=proj(p.x2,p.y2,p.z2), w=p.s*q.k*Math.sin(Math.PI*clamp01(u)); c.lineCap='round'; for(const [m,col] of [[1,p.c],[.45,'#fff']]){ c.lineWidth=w*m; c.strokeStyle=col; c.beginPath(); c.moveTo(0,0); c.lineTo(b.x-q.x,b.y-q.y); c.stroke() } }
@@ -151,7 +152,7 @@ function tick(ms){
   let dt=Math.min(50,ms); const raw=dt; if(stop>0){ stop-=dt; dt=0 } dt*=speed*slow; T+=dt;
   tweens=tweens.filter(t=>{ const u=clamp01((T-t.t0)/t.ms),e=t.e(u); for(const k in t.to) t.o[k]=lerp(t.from[k],t.to[k],e); if(u>=1){ t.r(); return false } return true });
   sleeps=sleeps.filter(s=>{ if(T>=s.at||skip){ s.r(); return false } return true });
-  if(TV.on){ towerDraw(raw); return } if(HM.on) homeTick(raw); if(U.B.charge) chargeTick(U.B,dt);
+  if(TV.on){ towerDraw(raw); return } if(HM.on) homeTick(raw); if(EG.on) eggTick(raw); if(U.B.charge) chargeTick(U.B,dt);
   shake*=Math.pow(.0025,raw/1000); if(shake<.3) shake=0;
   cam.sx=rnd(-1,1)*shake; cam.sy=rnd(-1,1)*shake*.7; cam.sw=calm?0:Math.sin(T/2600)*1.6;
   const yaw=cam.yaw+cam.sw, wt=`translate(${cam.sx}px,${cam.sy}px) translateZ(${cam.d}px) rotateX(${-cam.pitch}deg) rotateY(${yaw}deg) translate3d(${-cam.x}px,${-cam.y}px,${-cam.z}px)`;
@@ -311,14 +312,14 @@ function tips(){
     box.style[t.closest('.dk')?'bottom':'top']=t.closest('.dk')?'112px':(innerWidth<=520?'128px':'74px'); hud.append(box) },t.classList.contains('sk25')?0:320) });
   ['pointerup','pointercancel','pointerleave'].forEach(n=>hud.addEventListener(n,()=>{ clearTimeout(tm); setTimeout(hide,box?900:0) }));
 }
-function homeCam(){ Object.assign(home,HM.on?{x:XC(HM.z),y:port?-165:-128,pitch:port?13:12,d:port?-190:-70}:{x:0,y:port?-50:-62,pitch:port?17:11,d:0}); Object.assign(cam,home) }
+function homeCam(){ Object.assign(home,EG.on?{x:0,y:port?-140:SC<.75?-92:-150,z:0,pitch:13,d:port?-70:-60}:EV25.on?{x:0,y:port?-120:-118,z:0,pitch:port?18:14,d:port?-60:-90}:HM.on?{z:0,x:XC(HM.z),y:port?-165:-128,pitch:port?13:12,d:port?-190:-70}:{x:0,y:port?-50:-62,z:0,pitch:port?17:11,d:0}); Object.assign(cam,home) }
 function layout(){
   const w=root.clientWidth,h=root.clientHeight; port=h>w; SC=port?w/440:h/600; W=w/SC; H=h/SC; OX=W/2; OY=H*(port?.61:.66);
   homeCam();
   stage.style.cssText=`width:${W}px;height:${H}px;transform:scale(${SC})`; cams.forEach(c=>{ c.style.perspective=P+'px'; c.style.perspectiveOrigin=`${OX}px ${OY}px`; c.firstChild.style.left=OX+'px'; c.firstChild.style.top=OY+'px' });
   dpr=Math.min(1.75,devicePixelRatio||1); for(const c of [fx,bk,twc.canvas]){ c.width=w*dpr; c.height=h*dpr; c.style.width=W+'px'; c.style.height=H+'px' }
   layers.forEach(l=>{ if(!l.vx){ l.el.style.width=LW()+'px'; l.el.style.height=l.h+'px' } });
-  if(HM.on) homeScene(); else { scene(); for(const k of ['A','B']) if(U[k].pet) Object.assign(U[k],spot(k)) }
+  if(HM.on) homeScene(); else if(EG.on){ if(!EG.busy){ eggGuest(); eggScene() } } else if(EV25.on){ if(!EV25.busy) evoScene() } else { scene(); for(const k of ['A','B']) if(U[k].pet) Object.assign(U[k],spot(k)) }
 }
 function mountUI(){
   root=document.createElement('div'); root.id='b25';
@@ -329,7 +330,7 @@ function mountUI(){
       <div class="plate b" data-t=""><div class="face25"></div><div><div class="bar25"><i class="gh25"></i><i class="h"></i></div><div class="bufs"></div></div></div>
       <div class="ctl"><button data-a="spd" aria-label="Tốc độ">${ICO.s1}</button><button data-a="skip" aria-label="Bỏ qua trận">${ICO.skip}</button><button data-a="snd" aria-label="Âm thanh">${ICO.snd}</button></div>
       <div class="gau"></div><div class="sign" data-t=""></div><div class="ttl"></div><div class="loot"></div>
-      <div class="modes">${[['home','home','Nhà'],['quick','swords','Đấu nhanh'],['boss','crown','Đánh boss'],['tower','tower','Leo tháp']].map(m=>`<button data-m="${m[0]}" aria-label="${m[2]}">${ICO[m[1]]}</button>`).join('')}</div><div class="side"></div>
+      <div class="modes">${[['home','home','Nhà'],['quick','swords','Đấu nhanh'],['boss','crown','Đánh boss'],['tower','tower','Leo tháp'],['egg','egg','Lò ấp'],['evo','evo','Tiến hoá']].map(m=>`<button data-m="${m[0]}" aria-label="${m[2]}">${ICO[m[1]]}</button>`).join('')}</div><div class="side"></div>
       <div class="dk rooms off"></div><div class="dk pick25"></div><div class="dk fight off"></div></div><div class="fade"></div>`;
   document.body.append(root); stage=$q('.st25'); hud=$q('.hud'); cams=[...root.querySelectorAll('.cam3')]; [world1,world2]=[...root.querySelectorAll('.w25')]; [bk,fx]=[...root.querySelectorAll('canvas.fx')]; twc=$q('canvas.tw').getContext('2d'); bkc=bk.getContext('2d'); fxc=fx.getContext('2d'); dimEl=$q('.dim25'); flashEl=$q('.flash');
   $q('.sun').style.cssText='position:absolute;left:62%;top:4%;width:150px;height:150px;border-radius:50%;background:radial-gradient(closest-side,#fffbe0 32%,rgba(255,236,160,.75) 36%,rgba(255,226,150,.25) 65%,transparent)';
@@ -341,13 +342,16 @@ function mountUI(){
     if(b.dataset.a==='skip'&&fighting) skip=true;
     if(b.dataset.a==='snd'){ mute=!mute; b.style.opacity=mute?.45:1 }
     if(fighting&&!b.closest('.ctl,.fight')) return;
+    if(root.classList.contains('le25')) return;
     if(b.dataset.m) setMode(b.dataset.m);
+    if(b.dataset.egg) eggPut(b.dataset.egg); if(b.dataset.fuse) eggFuse25(b.dataset.fuse);
+    if(b.dataset.got){ const p=EG.got.find(x=>x.id===b.dataset.got); if(p&&!EG.busy){ S.pet=p; me=p.species; setMode('evo') } }
     if(b.dataset.rb){ boss=b.dataset.rb; setMode('boss') }
     if(b.dataset.st) climbTo(+b.dataset.st*10);
     if(b.dataset.room){ const i=+b.dataset.room; if(!HM.busy) goRoom(i,!!b.dataset.go||i===HM.z) }
     if(b.dataset.seed) sow(b.dataset.seed);
     if(b.dataset.sp) choose(b.dataset.sp);
-    if(b.classList.contains('go')) mode==='tower'?TV.on&&towerFight():B.fight();
+    if(b.classList.contains('go')) mode==='evo'?evoGo():mode==='tower'?TV.on&&towerFight():B.fight();
     if(b.classList.contains('ult')&&fighting&&B.live&&B.live.f1.ult&&B.live.f1.rage>=100&&!B.live.f1.ultQueued){ B.live.f1.ultQueued=true; b.classList.remove('full'); b.classList.add('wait25'); S_('levelup') } });
   touch(); tips(); let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(layout,180) });
   Object.keys(ICO).slice(0,10).forEach(pic); layout(); requestAnimationFrame(loop);
@@ -364,6 +368,7 @@ function pickDock(){ $q('.pick25').innerHTML=Object.keys(DEMO).map(k=>`<button c
 function putFoe(f,k=1){ const ind=f._boss||f._indus; setPet('B',f,k,ind?{industrial:true,gear:f._gear}:null); plate('b',f); (f.equipped||[]).forEach(glyph); U.B.el.style.display='' }
 let boss='caonguyen';
 function choose(sp){
+  if(mode==='evo'){ if(EV25.busy) return; me=sp; S_('tap'); evoSet(evoStart(sp)); pickDock(); evoBtn(); return }
   me=sp; const p=MINE[sp]=MINE[sp]||demoPet(sp); S.pet=p; const u=U.A, at={x:u.x,z:u.z}; setPet('A',p,HM.on?.86:1); if(HM.on) Object.assign(u,at); plate('a',p); u.y=-150; tw(u,{y:0},230,'in').then(()=>{ dust(u,8); tw(u,{sx:1.2,sy:.8},80).then(()=>tw(u,{sx:1,sy:1},220,'back')) });
   p.equipped.forEach(glyph); S_('tap'); parts=parts.filter(q=>q.life<5000);
   if(mode==='quick'&&(!U.B.pet||U.B.pet.species===sp||U.B.down||U.B.pet._boss||U.B.pet._indus||u.wasDown)) putFoe(demoPet(newFoe()));
@@ -374,9 +379,11 @@ const fade=v=>{ const e=$q('.fade'); e.style.opacity=v; return new Promise(r=>B.
 /* ---------- bốn chế độ: nhà, đấu nhanh, boss, tháp ---------- */
 let seq=0;
 function setMode(m){
-  seq++; mode=m; $q('.loot').classList.remove('on'); parts=[]; stop=0; slow=1; dimBase=0; dim=0; tweens.splice(0).forEach(t=>t.r()); root.dataset.mode=m; HM.on=m==='home'; TV.on=false; HM.busy=false; root.classList.remove('thap','cho'); hud.classList.remove('cine'); homeCam(); uncharge(U.B); HM.tub&&HM.tub.remove();
-  root.querySelectorAll('.modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m)); $q('.rooms').classList.toggle('off',m!=='home'); $q('.pick25').classList.toggle('off',m==='home'); $q('.fight').classList.add('off'); $q('.side').className='side'; $q('.side').innerHTML='';
+  seq++; mode=m; $q('.loot').classList.remove('on'); parts=[]; stop=0; slow=1; dimBase=0; dim=0; tweens.splice(0).forEach(t=>t.r()); root.dataset.mode=m; HM.on=m==='home'; EG.on=m==='egg'; EV25.on=m==='evo'; EG.busy=EV25.busy=false; EG.tap=null; if(EG.hero){ EG.hero.el.remove(); EG.hero=null } U.A.body.style.filter=''; title(); root.classList.remove('le25'); $q('.sign').style.visibility=''; TV.on=false; HM.busy=false; root.classList.remove('thap','cho'); hud.classList.remove('cine'); homeCam(); uncharge(U.B); HM.tub&&HM.tub.remove();
+  root.querySelectorAll('.modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m)); $q('.rooms').classList.toggle('off',m!=='home'&&m!=='egg'); $q('.pick25').classList.toggle('off',m==='home'||m==='egg'); $q('.fight').classList.add('off'); $q('.side').className='side'; $q('.side').innerHTML='';
   if(m==='home'){ setPet('A',S.pet,.86); homeOpen(); plate('a',S.pet); pickDock(); return }
+  if(m==='egg'){ eggOpen(); return }
+  if(m==='evo'){ pickDock(); evoOpen(); pickDock(); evoBtn(); return }
   if(m==='tower'){ pickDock(); towerOpen(); return }
   TH=m==='boss'?OUT[boss]:OUT.caonguyen; backdrop(); scene(); U.B.pet=null; if(m==='boss'){ $q('.side').className='side bosses'; $q('.side').innerHTML=Object.entries(DB.regionBoss).map(([k,b])=>{ const g=makeGhost(b); return `<button data-rb="${k}" class="${k===boss?'on':''}" aria-label="${b.name}">${petSVG(g,'ok','rb',{industrial:true})}</button>` }).join('') }
   choose(me);
@@ -390,9 +397,10 @@ function touch(){
   root.addEventListener('pointercancel',()=>d=null);
   root.addEventListener('pointerup',e=>{ if(!d) return; const q=d,p=pt(e); d=null; try{ sndInit() }catch(_){} if(q.m>12){ if(HM.on&&Math.abs(p.x-q.x)>60&&!HM.busy) goRoom(Math.max(0,Math.min(NZ-1,HM.z+(p.x<q.x?1:-1)))); return }
     if(TV.on){ const h=TV.hits.filter(h=>Math.hypot(h.x-p.x,h.y-p.y)<h.r+14).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0]; if(h) h.f===TV.f?towerFight():climbTo(h.f); return }
+    if(EG.on){ eggTap(q.t&&q.t.dataset.h); return } if(EV25.on){ const k=q.t&&q.t.dataset.h; if(k&&k.startsWith('cry')) evoSel(+k.slice(3)); return }
     if(!HM.on||HM.busy) return; const k=q.t&&q.t.dataset.h; if(k==='act'){ const r=zoneIx(+q.t.style.transform.match(/translate3d\(([-\d.]+)/)[1]+60); HM.z=r; homeDock(); doRoom(r) } else if(k&&k.startsWith('plot')) plotTap(+k.slice(4)); else if(k) enter(k); else { const f=floorAt(p.x,p.y); if(f.z>ZB&&f.z<ZF+200){ HM.pick=null; homeDock(); ring(f.x,Math.min(130,Math.max(30,f.z)),'#fff3cf',40,360,6); walk(f.x,f.z) } } });
 }
-async function enter(m){ HM.busy=true; await walk({tower:120,boss:335,quick:530}[m],40); await tw(U.A,{z:-60,y:-40},200); await fade(1); HM.busy=false; HM.z=0; setMode(m); fade(0) }
+async function enter(m){ HM.busy=true; await walk({tower:120,boss:335,quick:530,egg:5*RW+400,evo:6*RW+410}[m],40); await tw(U.A,{z:-60,y:-40},200); await fade(1); HM.busy=false; HM.z=zoneIx(U.A.x); setMode(m); fade(0) }
 const B={
   open(){ me='beano'; S.pet=MINE.beano=demoPet('beano'); mountUI(); const inv=invOf(); Object.keys(CROP).forEach(k=>{ if(DB.seedById[k]) inv.seeds[k]=6 }); S.coin=500; const g=gardenState(); g.plots=6; [['arabica',.99],['orange',.8],['berry',.5],['green',.2]].forEach(([k,p],i)=>g.slots[i]={seed:k,start:Date.now()-DB.seedById[k].hours*36e5*p}); Object.assign(S.pet.care,{hunger:58,energy:72,happy:64,clean:46}); setMode('home') },
   /* phát một trận bất kỳ: res là kết quả của battleLive(), nên gắn vào game thật chỉ cần gọi hàm này thay playBattle */
@@ -412,7 +420,7 @@ const B={
     fighting=false; B.live=null; U.A.wasDown=res.winner==='B'; root.classList.remove('danh'); $q('.fight').classList.add('off'); if(mode!=='tower'){ $q('.pick25').classList.remove('off'); $q('.go').innerHTML=ICO.again } return res.winner;
   },
   async fight(){ if(U.A.down||U.B.down||U.A.wasDown){ choose(me); await sleep(420) } camTo({},300); const f=U.B.pet, b=f._boss; return B.run(battleLive(U.A.pet,f,b?{mult:boss==='doitra'?1.55:1.4}:{},b?{mech:b.mech,mechP:b.mechP,mult:b.mult,name:b.name,bossSkill:DB.bossSkills[b.name]||null}:{ai:.7})) },
-  tick, choose, manual:false, mode:setMode, climbTo, goRoom, tower:towerFight, get state(){ return {fighting,mode,parts:parts.length,T,U,cam,HM,TV} }
+  tick, choose, manual:false, mode:setMode, climbTo, goRoom, tower:towerFight, eggHatch, evoSel, evoGo, get state(){ return {EG,EV25,fighting,mode,parts:parts.length,T,U,cam,HM,TV} }
 };
 return B;
 })();

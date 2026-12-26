@@ -126,3 +126,33 @@
   #b25 .ctl{left:auto;right:12px;transform:none}#b25.danh .ctl{left:50%;right:auto;transform:translateX(-50%)}
 }
 @media(max-height:430px){#b25 .modes button{width:44px;height:44px}#b25 .modes{gap:5px}#b25 .side.bosses{gap:2px;top:66px}#b25 .side.bosses button{width:42px;height:42px}}
+/* lò ấp, nở trứng, tiến hoá */
+#b25 .tr25 svg{width:100%;height:100%;transform-origin:50% 96%}
+#b25 .tr25.ripe svg{animation:b25lac .55s ease-in-out infinite alternate}
+@keyframes b25lac{from{transform:rotate(-7deg)}to{transform:rotate(7deg) scale(1.05)}}
+#b25 .tr25.lac25 svg{animation:b25bag .5s ease-out}
+#b25 .tr25.roi25 svg{animation:b25roi .5s cubic-bezier(.4,0,.6,1)}
+@keyframes b25roi{0%{transform:translateY(-260px)}60%{transform:none}75%{transform:scale(1.14,.84)}}
+#b25 .den25{pointer-events:none;transition:opacity .4s}
+#b25 .dial25{border-radius:50%;opacity:.5;background:radial-gradient(closest-side,#fff4dc 58%,transparent 60%),conic-gradient(#ff9d2e calc(var(--v,0)*1%),#5a2c18 0) !important;box-shadow:0 0 0 3px #5a2c18}
+#b25 .dial25 i{position:absolute;left:47%;top:20%;width:6%;height:32%;border-radius:3px;background:#e8483f;transform-origin:50% 95%;transform:rotate(calc(var(--v,0)*3.6deg))}
+#b25 .dial25.on{opacity:1}#b25 .dial25.xong{background:radial-gradient(closest-side,#fffbe0 58%,transparent 60%),conic-gradient(#6fc04e 100%,#6fc04e 0) !important}
+#b25 .hero25{position:absolute;width:200px;height:260px;left:-100px;top:-260px;transform-origin:50% 100%;pointer-events:none}
+#b25 .qt25{position:relative;width:64px;height:70px}#b25 .qt25 b{position:absolute;right:-7px;top:-9px;min-width:24px;height:24px;border-radius:12px;background:#e8583c;color:#fff;border:2px solid #5a2c18;font-size:14px;line-height:20px;text-align:center}
+#b25 .rm:disabled,#b25 .gh5:disabled{opacity:.45;cursor:default}
+#b25 .gh5{align-self:center;display:flex;align-items:center;justify-content:center;width:46px;height:44px;border-radius:22px;background:#5a2c18;color:#ffe27a;font-size:16px}#b25 .gh5 svg{width:17px;height:17px}
+#b25 .gh5:not(:disabled){animation:b25go .8s ease-in-out infinite alternate;background:#e0532a;color:#fff}
+#b25 .side.ke25 button{border-color:var(--c);box-shadow:0 0 0 2px #5a2c18,0 4px 0 #5a2c18}
+#b25.le25 .modes,#b25.le25 .side,#b25.le25 .dk{opacity:0;pointer-events:none;visibility:hidden}
+#b25[data-mode=egg] .plate,#b25[data-mode=evo] .plate{display:none}
+#b25[data-mode=evo] .sign{position:absolute;display:flex;align-items:center;gap:8px;left:calc(12px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));pointer-events:auto;background:#5a2c18;color:#fff4dc;border-radius:26px;padding:6px 18px 6px 10px;font-size:20px;font-weight:800;line-height:1}
+#b25.le25 .sign{opacity:0}
+#b25 .gem25 svg{transition:filter .3s,transform .3s;transform-origin:50% 90%}#b25 .gem25.on svg{animation:b25gem .9s ease-in-out infinite alternate}#b25 .gem25.mo svg{filter:grayscale(.8) brightness(.75)}
+@keyframes b25gem{from{transform:scale(1.1)}to{transform:scale(1.2);filter:brightness(1.18)}}
+#b25 .ttl .sao25{display:flex;gap:2px}#b25 .ttl .sao25 svg{width:38px;height:38px}
+#b25[data-mode=evo] .loot{top:46%;left:66%;right:auto}@media(orientation:portrait){#b25[data-mode=evo] .loot{top:auto;bottom:7%;left:0;right:0}}#b25 .loot b svg{width:20px;height:20px}#b25[data-mode=egg] .ttl,#b25[data-mode=evo] .ttl{top:11%}
+@media(max-width:520px){#b25 .qt25{width:52px;height:58px}#b25 .gh5{width:36px}#b25[data-mode=egg] .dk.rooms{gap:5px}}
+@media(max-height:430px){#b25 .modes{top:62px;gap:4px}#b25[data-mode=egg] .ttl,#b25[data-mode=evo] .ttl{top:4%}}
+#b25[data-mode=evo] .may25,#b25[data-mode=evo] .sun{opacity:.12 !important}
+#b25 .wal svg{overflow:hidden}#b25 .side.ke25 svg{width:170%;height:170%;margin:-38% 0 0 -35%}
+@media(max-height:430px){#b25 .qt25{width:50px;height:54px}#b25 .gh5{height:36px;width:42px}}

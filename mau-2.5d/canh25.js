@@ -67,7 +67,7 @@ const LM={
 };
 const sv=b=>`<svg viewBox="0 0 1600 300" preserveAspectRatio="none">${DEFS}${b}</svg>`;
 function hills(){
-  const t=TH;
+  const t=TH; if(t.far) return t.far.map(c=>sv(bx(0,0,1600,300,0,c)));
   if(t.in){ const w=t.wall,d=t.dark,c=t.trim;
     return [sv(`<rect width="1600" height="300" fill="${w}"/><rect width="1600" height="120" fill="${d}" opacity=".45"/>`+times(10,i=>bx(i*160,0,4,300,0,d,'opacity=".6"')+(i%2?bx(i*160+22,84,120,96,10,'#fff','opacity=".9"')+bx(i*160+28,90,108,84,6,t.lamp)+`<path d="M${i*160+40} 174l44-84h26l-44 84z" fill="#fff" opacity=".8"/>`:bx(i*160+24,96,112,150,6,d,'opacity=".28"')))
       +bx(0,56,1600,16,0,c)+bx(0,56,1600,5,0,'#fff','opacity=".45"')+times(12,i=>bx(i*140+20,52,12,24,3,d))+bx(0,22,1600,9,0,d)
@@ -131,9 +131,9 @@ function scene(){
     bushes.push({x:px,z:pz,s:rnd(.85,1.15),v:v%4}) }
   bushes.sort((a,b)=>a.z-b.z);
   const G=ground(); world1.innerHTML=''; world1.append(flat(G.c,0,0,G.z0+G.L/2,G.w,G.L,G.N,G.N));
-  const D=port?500:680, rim=I?['#3f4650','#59606a']:['#7f4720','#9a5c2a'];
+  const D=port?500:680, rim=TH.rim||(I?['#3f4650','#59606a']:['#7f4720','#9a5c2a']);
   for(let i=0;i<6;i++){ const d=document.createElement('div'); d.style.cssText=`width:${D}px;height:${D}px;border-radius:50%;background:${rim[i%2]}`; world1.append(flat(d,0,-i*(TRAY/6),0,D,D,D,D)) }
-  world1.append(flat(tray(),0,-TRAY,0,D,D,1100,1100));
+  world1.append(flat(TH.disk?TH.disk():tray(),0,-TRAY,0,D,D,1100,1100));
   for(const k of ['A','B']) world1.append(U[k].sh);
   const ph=I?200:136, src=[0,1,2,3].map(i=>'data:image/svg+xml,'+encodeURIComponent(I?propSVG(TH.st,i):bushSVG(i+1)));
   bushes.forEach(b=>{ const im=document.createElement('img'); im.src=src[b.v]; im.alt=''; im.className='bush'; im.style.cssText=`width:160px;height:${ph}px;left:-80px;top:${-ph}px;transform:translate3d(${b.x}px,0,${b.z}px) scale(${b.s})`; world1.append(im) });
