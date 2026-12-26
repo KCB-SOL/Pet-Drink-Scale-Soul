@@ -79,9 +79,11 @@ const ULT={care:['heart','#ff8fb4'],battle:['choc','#ff6a3c'],mind:['leaf','#8fe
 /*@GHEP*/
 /* ---------- pet: giữ nét vẽ gốc, thêm khối ---------- */
 function petSVG(p,mood,tag,o){
+  p=dangMau(p);
   if(o&&o.industrial&&p.dna.light<44) p={...p,dna:{...p.dna,light:p.dna.light+10,sat:Math.min(95,p.dna.sat+14)}};
   let s=renderPet(p,{scale:1,static:1,mood,tag,...o});
   s=s.replace(/<ellipse cx="100" cy="186"[^>]*\/>/,''); if(o&&o.industrial) s=s.replace(/(<rect x="(?:-20|7)" y="-6")/g,'$1 stroke="#fff1cf" stroke-width="2"').replace(/#c8973f/g,'#ffc93c').replace(/<rect [^>]*opacity="\.4"[^>]*\/>/,'');
+  const D=dangOf(p); if(D){ const n=++mUid; s=s.replace(/(id="|url\(#)z(\d+)/g,`$1z$2_${n}`) } if(D&&D.mauMat) s=s.replace(/#2a2320/g,D.mauMat);
   const d=(s.match(/<clipPath id="[^"]*"><path d="([^"]+)"/)||[])[1], cb=(s.match(/<clipPath id="([^"]+)"/)||[])[1];
   const ind=!!(o&&o.industrial), at=`<path d="${d}" fill=`; s=trimShade(s); const i=s.indexOf(at,s.indexOf('</defs>')); return (i<0?s:s.slice(0,i)+thick(p,d,ind)+(ind||HARD[p.species]?s.slice(i):s.slice(i).replace(/stroke-width="[^"]*"/,'stroke-width="0"'))).replace('<g class="fg"',material(p,d,cb,ind)+'<g class="fg"');
 }
@@ -461,7 +463,7 @@ const B={
     fighting=false; B.live=null; U.A.wasDown=res.winner==='B'; root.classList.remove('danh'); $q('.fight').classList.add('off'); if(mode!=='tower'){ $q('.pick25').classList.remove('off'); $q('.go').innerHTML=ICO.again } return res.winner;
   },
   async fight(){ if(U.A.down||U.B.down||U.A.wasDown){ choose(me); await sleep(420) } camTo({},300); const f=U.B.pet, b=f._boss; return B.run(battleLive(U.A.pet,f,b?{mult:boss==='doitra'?1.55:1.4}:{},b?{mech:b.mech,mechP:b.mechP,mult:b.mult,name:b.name,bossSkill:DB.bossSkills[b.name]||null}:{ai:.7})) },
-  tick, choose, san(id,vo){ FLOOR.pick=id; sanMoi(); if(vo) sanVo(U.B.x,U.B.z+26,vo>1) }, manual:false, mode:setMode, climbTo, goRoom, tower:towerFight, eggHatch, evoSel, evoGo, get state(){ return {SUN,PERF,LV,setLV,EG,EV25,fighting,mode,parts:parts.length,T,U,cam,HM,TV} }
+  tick, choose, demoPet, petSVG, dang(sp,f){ const p=MINE[sp]=demoPet(sp); p.stage='evo'; p.form=f; choose(sp); const q=demoPet(sp); q.stage='evo'; q.form=f; if(mode==='quick') putFoe(q) }, baseDna:s=>({...demoPet(s).dna,...(DB.species[s].dna||{})}), san(id,vo){ FLOOR.pick=id; sanMoi(); if(vo) sanVo(U.B.x,U.B.z+26,vo>1) }, manual:false, mode:setMode, climbTo, goRoom, tower:towerFight, eggHatch, evoSel, evoGo, get state(){ return {SUN,PERF,LV,setLV,EG,EV25,fighting,mode,parts:parts.length,T,U,cam,HM,TV} }
 };
 return B;
 })();
