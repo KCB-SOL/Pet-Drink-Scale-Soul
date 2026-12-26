@@ -46,25 +46,12 @@ const MAT={
   glacio:{gloss:1,soft:.55,dark:.26,x:()=>`<path d="M-26 52L0 68l26-16-26-9z" fill="#fff" opacity=".42"/><path d="M-40 16l12-30 10 34-10 26z" fill="#fff" opacity=".2"/><path d="M12 -26l16 12 4 22z" fill="#fff" opacity=".35"/>`}
 };
 let mUid=0;
-/* bề dày: chép bóng dáng lùi dần về phía sau lưng, tô màu cạnh, để thân thành một khối chứ không phải tấm bìa */
-/* loài thân cứng (pha lê, hộp sữa, boss bao bì) có cạnh rõ; loài thân tròn thì cạnh hoà vào thân cho căng tròn */
-const HARD={glacio:14,milku:11}, DAY_=(p,ind)=>ind?17:HARD[p.species]||7;
-function thick(p,d,ind){
-  const n=DAY_(p,ind), h=p.dna.hue, sa=Math.min(80,p.dna.sat+4), soft=!ind&&!HARD[p.species], li=Math.max(12,p.dna.light*(soft?.62:.5)), id='k'+(++mUid), at=i=>`translate(${(-i).toFixed(1)} ${(-i*.34).toFixed(1)})`, st=[]; for(let i=n;i>0;i-=1) st.push(i); if(soft) st.push(0);
-  return `<g class="day25"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${h} ${sa}% ${li*1.75}%)"/><stop offset=".45" stop-color="hsl(${h} ${sa}% ${li}%)"/><stop offset="1" stop-color="hsl(${h+350} ${sa}% ${li*.5}%)"/></linearGradient></defs>${st.map(i=>`<path d="${d}" transform="${at(i)}" fill="none" stroke="${ind?'#20262b':`hsl(${h} ${sa}% 15%)`}" stroke-width="4"/>`).join('')}${st.map(i=>`<path d="${d}" transform="${at(i)}" fill="url(#${id})"/>`).join('')}</g>`;
-}
-/* mặt cắt pha lê: mỗi cạnh một mặt vát, sáng tối theo hướng cạnh so với nguồn sáng */
-function facets(){
-  const P=[[0,-36],[28,-14],[40,16],[26,52],[0,68],[-26,52],[-40,16],[-28,-14]], I=P.map(([x,y])=>[x*.62,16+(y-16)*.6]);
-  return `<g stroke="#fff" stroke-opacity=".5" stroke-width="1" stroke-linejoin="round">${P.map((a,i)=>{ const j=(i+1)%8,b=P[j],nx=b[1]-a[1],ny=a[0]-b[0],l=Math.hypot(nx,ny),v=(nx*.55-ny*.83)/l; return `<path d="M${a}L${b}L${I[j]}L${I[i]}z" fill="${v>0?'#f2fbff':'#0a1c50'}" fill-opacity="${(v>0?.12+v*.55:.1-v*.5).toFixed(2)}"/>` }).join('')}</g>`;
-}
-function material(p,d,cb,ind){
+function material(p,d,cb){
   const M=MAT[p.species]||MAT.beano, id='m'+(++mUid), h=p.dna.hue, sh=`hsl(${h+350} ${Math.min(80,p.dna.sat+10)}% 11%)`, gr=TH.in?TH.fa:(TH.g||['#e9a878'])[0];
   return `<defs><radialGradient id="${id}" class="vg25" cx=".68" cy=".18" r=".98"><stop offset="0" stop-color="#fffdf0" stop-opacity="${M.soft+.12}"/><stop offset=".24" stop-color="#fff" stop-opacity="${M.soft*.3}"/><stop offset=".46" stop-color="#fff" stop-opacity="0"/><stop offset=".68" stop-color="${sh}" stop-opacity="${M.dark*.62}"/><stop offset=".88" stop-color="${sh}" stop-opacity="${Math.min(.8,M.dark*1.35)}"/><stop offset="1" stop-color="${sh}" stop-opacity="${M.dark}"/></radialGradient>
     <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset=".66" stop-color="${gr}" stop-opacity="0"/><stop offset=".9" stop-color="${gr}" stop-opacity=".34"/><stop offset=".94" stop-color="${sh}" stop-opacity=".18"/><stop offset="1" stop-color="${sh}" stop-opacity=".72"/></linearGradient>
-    <radialGradient id="${id}s"><stop offset="0" stop-color="#fff" stop-opacity="${M.soft}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="${id}c"><stop offset="0" stop-color="${sh}" stop-opacity=".62"/><stop offset=".22" stop-color="${sh}" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".68" stop-color="#fff" stop-opacity=".42"/><stop offset=".84" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="${sh}" stop-opacity=".4"/></linearGradient></defs>
-    <g clip-path="url(#${cb})">${ind?`<path d="${d}" fill="url(#${id}c)"/>`:p.species==='glacio'?facets():M.x(h)}<path class="vol" d="${d}" fill="url(#${id})"/><path d="${d}" fill="url(#${id}b)"/><path class="rim25" d="${d}" fill="none" stroke="${SUN.rim}" stroke-opacity=".7" stroke-width="3.500" transform="translate(-4 4)"/><path d="${d}" fill="none" stroke="${gr}" stroke-opacity="${ind||HARD[p.species]?.2:0}" stroke-width="3" transform="translate(3 -2)"/>
+    <radialGradient id="${id}s"><stop offset="0" stop-color="#fff" stop-opacity="${M.soft}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+    <g clip-path="url(#${cb})">${M.x(h)}<path class="vol" d="${d}" fill="url(#${id})"/><path d="${d}" fill="url(#${id}b)"/><path class="rim25" d="${d}" fill="none" stroke="${SUN.rim}" stroke-opacity=".7" stroke-width="3.500" transform="translate(-4 4)"/><path d="${d}" fill="none" stroke="${gr}" stroke-opacity=".2" stroke-width="3" transform="translate(3 -2)"/>
     <ellipse cx="13" cy="-8" rx="21" ry="14" fill="url(#${id}s)"/><ellipse cx="18" cy="-12" rx="8.500" ry="4.300" fill="#fff" opacity="${M.gloss*.85}" transform="rotate(26 18 -12)"/><ellipse cx="28.500" cy="1" rx="2" ry="3.600" fill="#fff" opacity="${M.gloss*.7}" transform="rotate(-16 28 1)"/></g>`;
 }
 /* tai và đuôi cũng có khối: chép đúng nét gốc, phủ chuyển sắc trong suốt */

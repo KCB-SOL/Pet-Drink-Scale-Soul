@@ -209,3 +209,25 @@
 
 /* lúc nở trứng và tiến hoá, nhường chỗ phía trên cho sao và tên */
 #b25.le25 .ctl{visibility:hidden}
+/* thử chiêu cuối: nút hình chiêu, không cần đánh đầy nộ */
+#b25 .ch25,#b25 .xem25,#b25 .lui25{display:grid;place-items:center;background:radial-gradient(circle at 38% 28%,#9a5434,#4a2114)}
+#b25 .ch25 svg,#b25 .xem25 svg{width:72%;height:72%;margin:0}#b25 .lui25 svg{width:60%;height:60%;margin:0;color:#fff1cf}
+#b25 .xem25{border-color:#ffd24a !important}
+#b25 .ch25.on{background:radial-gradient(circle at 38% 28%,#fff3b0,#f07a2a)}
+#b25.danh .pick25{opacity:.35;pointer-events:none}
+#b25 .loot .ten25 b{white-space:nowrap}
+/* thể lực: thanh xanh dưới thanh máu, số tốn trên nút skill */
+#b25 .suc25{position:relative;width:82%;height:8px;margin-top:2px;border-radius:6px;background:#1c3450;border:2px solid #5a2c18;overflow:hidden}
+#b25 .suc25 i{position:absolute;inset:0;border-radius:4px;background:linear-gradient(#9fe2ff,#2f8fd8);transform-origin:0 50%;transition:transform .3s ease-out}
+#b25 .plate.b .suc25{margin-left:auto}#b25 .plate.b .suc25 i{transform-origin:100% 50%}
+#b25 .sk25{position:relative}
+#b25 .tl25{position:absolute;right:-7px;top:-8px;min-width:20px;height:18px;padding:0 4px;border-radius:9px;background:#2f8fd8;border:2px solid #fff;color:#fff;font:800 11px/14px "Be Vietnam Pro",system-ui,sans-serif;text-align:center;box-sizing:border-box}
+#b25 .sk25.het25 svg{opacity:.35}#b25 .sk25.het25 .tl25{background:#8a6a5a}
+/* tự động / tự chọn skill */
+#b25 .nt25{display:flex;align-items:center;gap:5px;height:38px;padding:0 11px 0 8px;margin-right:4px;border-radius:19px;background:#5a2c18;color:#fff1cf;border:2px solid #fff1cf !important;font:800 13px "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap}
+#b25 .nt25 svg{width:21px;height:21px}#b25.tay25 .nt25{background:#ffd24a;color:#4a2114;border-color:#5a2c18 !important}
+#b25 .dtay25{display:none}#b25.tay25 .dtay25{display:block}
+#b25 .sk25.chon25{background:#ffe27a;box-shadow:0 4px 0 #5a2c18,0 0 0 4px #fff}
+#b25.cho25 .sk25:not(.het25){animation:b25cho .7s ease-in-out infinite alternate}
+@keyframes b25cho{to{transform:translateY(-6px)}}
+#b25 .sk25.lac25{animation:b25lac .3s linear !important}@keyframes b25lac{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}

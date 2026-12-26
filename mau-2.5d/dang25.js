@@ -75,10 +75,12 @@ const DANG={beano:{
       +dat(hoacf(1.050),-30,-22)+dat(hoacf(.8),-38,-8)+Y_('M34 -26v14M40 -24v18','#c8902c',1.600)+quacf(34,-9,4)+quacf(40,-3,4),
     neo:{dau:[0,-36],mat:[0,7],lung:[0,16],tay:[40,40]}}
 }};
-const dangOf=p=>p.stage==='evo'&&p.form&&DANG[p.species]&&DANG[p.species][p.form]||null;
+/* anh Minh không yêu cầu đổi ngoại hình: 7 dạng này để dành, bật true là dùng lại */
+const DANG_BAT=false;
+const dangOf=p=>DANG_BAT&&p.stage==='evo'&&p.form&&DANG[p.species]&&DANG[p.species][p.form]||null;
 /* nối vào nét vẽ gốc: chỉ thay ở dạng đã có bản riêng, còn lại giữ như cũ */
 { const b0=bodyOf, s0=speciesParts;
   bodyOf=function(p,ind){ const D=!ind&&dangOf(p); return D?{...b0(p,ind),path:D.than,belly:{cx:D.bung[0],cy:D.bung[1],rx:D.bung[2],ry:D.bung[3]},face:{y:D.mat}}:b0(p,ind) };
   speciesParts=function(p,c){ const D=dangOf(p); return D?{ears:D.tai,tail:D.duoi,accent:D.ranh}:s0(p,c) };
-  for(const sp in DANG) for(const f in DANG[sp]) EVO_ART[sp][f]=()=>({back:DANG[sp][f].lung?`<g class="day25">${DANG[sp][f].lung}</g>`:'',front:DANG[sp][f].truoc}) }
+  if(DANG_BAT) for(const sp in DANG) for(const f in DANG[sp]) EVO_ART[sp][f]=()=>({back:DANG[sp][f].lung?`<g class="day25">${DANG[sp][f].lung}</g>`:'',front:DANG[sp][f].truoc}) }
 const dangMau=p=>{ const D=dangOf(p); if(!D) return p; const [h,s,l]=D.mau; return {...p,dna:{...p.dna,hue:h,sat:s,light:l,pattern:0}} };
