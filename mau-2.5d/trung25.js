@@ -26,7 +26,7 @@ const nestAt=i=>port?[{x:-118,z:-120},{x:118,z:-120},{x:0,z:40}][i]:[{x:-270,z:-
 const slotEgg=i=>{ const id=EG.slots[i]; return id&&(S.eggs||[]).find(e=>e.id===id) };
 const eggPct=e=>Math.min(1,(Date.now()-e.start)/36e5/hatchHours(e.type));
 function eggScene(){
-  world1.innerHTML=''; bushes=[]; const w=port?1100:1600;
+  wipe(); bushes=[]; const w=port?1100:1600;
   flr(-w/2-700,F0(),420,w+1400,812,planks('#c98a52','#a56a38',56)); flr(-w/2,F0()-.4,-306,w,84,'linear-gradient(rgba(60,20,30,.45),transparent)');
   /* tường ghép từ tấm nhỏ: tấm quá lớn bị trình duyệt bỏ mất mảng khi nghiêng máy */
   const wall=times(56,i=>bx(i*50,0,47,860,0,i%3?'#bd7c46':'#c5854d'))+bx(0,0,2800,130,0,'#5c2c1c','opacity=".35"')+bx(0,770,2800,90,0,'#7f4a28')+bx(0,762,2800,12,0,'#d99a5e')+`<g transform="translate(${1400-w/2} 300)">`+win(w/2-420,120,150,190,'#2c3f78')+win(w/2+270,120,150,190,'#2c3f78')+times(12,i=>el_(w/2-410+i*37%130+(i%2)*690,140+i*41%150,2.6,2.6,'#ffe9a8'))

@@ -72,9 +72,9 @@ const jolt=(u,q,l=0)=>{ const s=u.wt; if(s&&!calm){ s.qv+=q; s.lv+=l } };
 /* ---------- tự giảm hiệu ứng ---------- */
 const PERF={n:0,sum:0,ok:0};
 function perf(ms){
-  if(ms>250||document.hidden) return; PERF.sum+=ms; if(++PERF.n<90) return; const a=PERF.sum/PERF.n; PERF.n=PERF.sum=0; PERF.avg=a; if(a>23&&LV<2&&++PERF.ok>1){ PERF.ok=0; setLV(LV+1) } else if(a<=23) PERF.ok=0;
+  if(ms>250||document.hidden) return; PERF.sum+=ms; if(++PERF.n<90) return; const a=PERF.sum/PERF.n; PERF.n=PERF.sum=0; PERF.avg=a; /* 30 hình/giây đều là do Safari ghìm trang nhúng hoặc máy tiết kiệm pin, không phải máy yếu */ if(a>39&&LV<2&&++PERF.ok>1){ PERF.ok=0; setLV(LV+1) } else if(a<=39) PERF.ok=0;
 }
 function setLV(v){ LV=v; root.classList.toggle('nhe1',v>0); root.classList.toggle('nhe2',v>1); sizeCv() }
 /* ---------- lớp cận cảnh: lá to, mờ, trôi nhanh nhất ---------- */
 const nearSVG=()=>{ const L=TH.leaf||['#2f6b3a','#418a42','#66ad4c']; const lf=(x,y,r,s,c)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 0Q-34-50 0-130 34-50 0 0z" fill="${c}"/><path d="M0 0V-118" stroke="#000" stroke-opacity=".18" stroke-width="4"/></g>`, tuft=(x,k)=>times(7,i=>lf(x+(i-3)*20,250,(i-3)*19,k*(1.05-Math.abs(i-3)*.08),L[i%2]));
-  return `<svg viewBox="0 0 1600 240" preserveAspectRatio="none"><defs><filter id="mo25" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="3.500"/></filter></defs><g filter="url(#mo25)">${tuft(30,1.1)}${tuft(1570,1.15)}${TH===NIGHT?'':tuft(130,.7)}</g></svg>` };
+  return `<svg viewBox="0 0 2000 240" preserveAspectRatio="none"><defs><filter id="mo25" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="3.500"/></filter></defs><g filter="url(#mo25)">${tuft(315,1.1)}${tuft(1685,1.15)}${TH===NIGHT?'':tuft(425,.7)}</g></svg>` };

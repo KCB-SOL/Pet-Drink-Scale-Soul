@@ -7,8 +7,9 @@
 #b25 .lay{will-change:transform}
 #b25 .lay svg{display:block;width:100%;height:100%}
 #b25 .hl.gnd25{box-shadow:0 60px 0 #a5613a}
-#b25 .cam3,#b25 .cam3 .w25{transform-style:preserve-3d}
-#b25 .cam3{width:100%;height:100%}
+/* .cam3 phải phẳng và cắt mép: Safari đời cũ (iOS 16) trộn chiều sâu của cảnh 3D với các lớp trời, đồi, màn đêm nằm cạnh, làm cảnh bị cắt ngang */
+#b25 .cam3 .w25{-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+#b25 .cam3{width:100%;height:100%;-webkit-transform-style:flat;transform-style:flat;overflow:hidden;isolation:isolate;-webkit-transform:translateZ(0);transform:translateZ(0)}
 #b25 .w25{position:absolute;width:0;height:0;will-change:transform}
 #b25 .flat{position:absolute;transform-origin:0 0}
 #b25 .bush{position:absolute;transform-origin:50% 100%}
@@ -160,15 +161,13 @@
 /* ánh sáng và bóng khe */
 #b25 .amb25{position:absolute;inset:0;opacity:0;pointer-events:none}
 #b25 .dusk25,#b25 .night25{width:100%;height:100%;opacity:0}
-#b25 .dusk25{background:linear-gradient(#7a5aa8 0%,#e8786a 34%,#ffb45a 56%,#ffd98a 72%)}
-#b25 .night25{background:linear-gradient(#0a1038 0%,#1c2a66 40%,#3a4a8c 66%,#54609c 80%)}
 #b25 .near25{height:165px}
 #b25 .cast25{translate:var(--shx,-26px) 0 0;opacity:var(--sho,.9)}
 #b25 .wal::after,#b25 .mat25::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(50,14,30,.34),transparent 9%,transparent 91%,rgba(50,14,30,.34)),linear-gradient(transparent 74%,rgba(50,14,30,.36)),linear-gradient(rgba(50,14,30,.26),transparent 14%)}
 #b25 .mat25::after{border-radius:6px;background:linear-gradient(rgba(255,240,210,.16),transparent 22%,transparent 62%,rgba(44,12,24,.42))}
 #b25.dem25 .tubf{filter:brightness(.72)}
 #b25.nhe1 .near25,#b25.nhe1 .hl:nth-of-type(3){visibility:hidden}
-#b25.nhe2 .ao25,#b25.nhe2 .may25,#b25.nhe2 .night25 svg{display:none}
+#b25.nhe2 .ao25,#b25.nhe2 .may25,#b25.nhe2 .x{display:none}
 /* điện thoại cầm dọc: nút chế độ nằm ngang để không che pet, các hàng nút co vừa bề rộng */
 @media(max-width:520px) and (orientation:portrait){
   #b25 .modes{flex-direction:row;left:0;right:0;justify-content:center;gap:7px;top:calc(122px + env(safe-area-inset-top))}
@@ -188,4 +187,22 @@
   #b25 .pk{width:44px;height:44px}#b25 .go,#b25 .ult{width:64px;height:64px;padding:14px !important}#b25 .ult{padding:0 !important}#b25 .ult svg{inset:16px}#b25 .sk25{width:44px;height:44px}
   #b25 .gg{width:42px;height:42px;padding:10px !important}#b25 .side.bosses{top:62px}#b25 .side.bosses button{width:36px;height:36px}
   #b25 .ctl button{width:40px;height:40px;padding:11px}#b25 .plate.boss .bar25{width:28vw}
+}
+
+/* lớp nền vẽ bằng canvas */
+#b25 .lay canvas{display:block;width:100%;height:100%}
+#b25 .rm3{position:absolute;left:0;top:0;width:0;height:0;-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+/* màn nhỏ: dựng vật 3D ở nửa cỡ rồi phóng lên, bộ nhớ hình còn một phần tư */
+#b25.nho25 .w25>*{zoom:.5}
+/* nhắc xoay ngang */
+#b25 .quay25{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#4a2114;color:#fff4dc;font-size:20px;text-align:center;z-index:9}
+#b25 .quay25 svg{width:120px;height:120px;animation:b25quay 2s ease-in-out infinite}
+@keyframes b25quay{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media(prefers-reduced-motion:reduce){#b25 .quay25 svg{animation:none}}
+#b25.xoay .quay25{display:flex}#b25.xoay .hud{visibility:hidden}
+/* điện thoại cầm ngang trong Safari chỉ còn khoảng 300px chiều cao */
+@media(max-height:400px) and (orientation:landscape){
+  #b25 .modes{top:54px;gap:4px}#b25 .modes button{width:min(38px,calc((100vh - 86px)/6));height:min(38px,calc((100vh - 86px)/6));padding:4px}
+  #b25 .side.bosses{top:60px;gap:3px}#b25 .side.bosses button{width:min(36px,calc((100vh - 86px)/6));height:min(36px,calc((100vh - 86px)/6))}
+  #b25 .dk{bottom:calc(9px + env(safe-area-inset-bottom))}#b25 .rm{width:38px;height:38px}#b25 .pk{width:40px;height:40px}#b25 .go,#b25 .ult{width:56px;height:56px}#b25 .ult svg{inset:14px}
 }

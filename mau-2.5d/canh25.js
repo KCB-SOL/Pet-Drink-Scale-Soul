@@ -82,13 +82,26 @@ function hills(){
     sv(ridge(206,104,4,t.h[2])+rows(200,t.h[3],5)+m(620,180,.62)+m(1230,188,.5)+(t.fog?`<path d="M0 230q200-40 400 0t400 0 400 0 400 0v70H0z" fill="#fff" opacity=".5"/>`:'')),
     sv(ridge(246,50,8,t.h[4])+times(34,i=>el_(i*49+8,252+i%3*7,34,24,t.tree[i%3]))+(t.fog?`<path d="M0 262q200-34 400 0t400 0 400 0 400 0v40H0z" fill="#fff" opacity=".55"/>`:'')+bx(0,270,1600,30,0,t.strip))];
 }
-function skyHTML(){ const s=TH.in?[TH.dark,TH.dark,TH.wall,TH.wall]:TH.sky; return `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="b25s" x1="0" y1="0" x2="0" y2="1">${[0,.45,.78,1].map((o,i)=>`<stop offset="${o}" stop-color="${s[i]}"/>`).join('')}</linearGradient></defs><rect width="100" height="100" fill="url(#b25s)"/></svg>` }
+/* ---------- lớp nền vẽ vào canvas cỡ vừa đủ: để nguyên SVG thì điện thoại màn 3x tốn hàng trăm MB và sập trang ---------- */
+function strip(el,svg,i,w){
+  const h=i===9?165:[262,240,226,224,168][i], r=SM?1:Math.min(2,(devicePixelRatio||1)*SC), k=i===9?r*.6:r; let c=el.querySelector('canvas'); if(!c||el.children.length>1){ el.innerHTML=''; c=document.createElement('canvas'); el.append(c) }
+  const W_=Math.round(w*k), H_=Math.round(h*k), key=W_+svg; if(c.k_===key) return; c.k_=key; c.width=W_; c.height=H_; const im=new Image();
+  im.onload=()=>{ if(c.k_===key){ c.getContext('2d').clearRect(0,0,W_,H_); c.getContext('2d').drawImage(im,0,0,W_,H_) } }; im.src='data:image/svg+xml,'+encodeURIComponent(svg.replace('<svg ',`<svg xmlns="http://www.w3.org/2000/svg" width="${W_}" height="${H_}" `));
+}
+const fillCv=(el,w,h,stops,extra)=>{ let c=el.querySelector('canvas'); if(!c){ c=document.createElement('canvas'); el.append(c) } c.width=w; c.height=h; const g=c.getContext('2d'), q=g.createLinearGradient(0,0,0,h); stops.forEach(([o,k])=>q.addColorStop(o,k)); g.fillStyle=q; g.fillRect(0,0,w,h); extra&&extra(g) };
+function skyDraw(){
+  const s=TH.in?[TH.dark,TH.dark,TH.wall,TH.wall]:TH.sky; fillCv($q('.sky25'),4,256,[0,.45,.78,1].map((o,i)=>[o,s[i]]));
+  if(duskEl.firstChild) return; fillCv(duskEl,4,256,[[0,'#7a5aa8'],[.34,'#e8786a'],[.56,'#ffb45a'],[.72,'#ffd98a'],[1,'#ffd98a']]);
+  fillCv(nightEl,1000,400,[[0,'#0a1038'],[.4,'#1c2a66'],[.66,'#3a4a8c'],[.8,'#54609c'],[1,'#54609c']],g=>{ for(let i=0;i<90;i++){ g.globalAlpha=.45+i%4*.17; g.fillStyle=i%5?'#fff':'#ffe9b0'; g.beginPath(); g.arc(i*137.5%1000,i*61.8%330,i%7?1.1:2,0,TAU); g.fill() } });
+}
+/* trả bộ nhớ canvas cũ ngay khi đổi cảnh: iPhone dọn rất chậm */
+function wipe(){ world1.querySelectorAll('canvas').forEach(c=>c.width=c.height=0); world1.innerHTML='' }
 const cloud=(w,o)=>`<svg viewBox="0 0 200 70" width="${w}" style="opacity:${o}"><g fill="#fff"><ellipse cx="62" cy="48" rx="48" ry="17"/><ellipse cx="98" cy="34" rx="38" ry="26"/><ellipse cx="142" cy="46" rx="44" ry="18"/></g><path d="M20 54q80 18 162-2-10 14-82 14T20 54z" fill="#f3c9b8" opacity=".7"/></svg>`;
 
 /* ---------- mặt đất và sàn đấu ---------- */
 let bushes=[];
 function ground(bare){
-  const c=document.createElement('canvas'),N=1536,w=3200,z0=-2300,L=3100,k=N/w,kz=N/L,t=TH; c.width=c.height=N;
+  const c=document.createElement('canvas'),N=SM?1024:1536,w=3200,z0=-2300,L=3100,k=N/w,kz=N/L,t=TH; c.width=c.height=N;
   const g=c.getContext('2d'), X=x=>(x+w/2)*k, Z=z=>(z-z0)*kz, disc=(x,z,rx,rz,f)=>{ g.fillStyle=f; g.beginPath(); g.ellipse(X(x),Z(z),rx*k,rz*kz,0,0,TAU); g.fill() };
   if(t.in){ const q=160; for(let z=z0,j=0;z<800;z+=q,j++) for(let x=-1600,i=0;x<1600;x+=q,i++){ g.fillStyle=(i+j)%2?t.fa:t.fb; g.fillRect(X(x),Z(z),q*k+1,q*kz+1); g.fillStyle='rgba(255,255,255,.28)'; g.fillRect(X(x),Z(z),q*k,3) }
     for(const s of [-1,1]){ const x=s*((port?330:470)+66); g.fillStyle='#3a3236'; g.fillRect(X(x-14),0,28*k,N); g.fillStyle='#ffc93c'; for(let z=z0;z<800;z+=60) g.fillRect(X(x-14),Z(z),28*k,30*kz) }
@@ -139,9 +152,9 @@ function scene(){
     const px=x+rnd(-20,20), pz=z+rnd(-24,24); if(Math.hypot(px,pz*.9)<R+120) continue; if(z<-900&&v%2) continue; if(z>120&&Math.abs(px)<(port?420:760)) continue;
     bushes.push({x:px,z:pz,s:rnd(.85,1.15),v:v%4}) }
   bushes.sort((a,b)=>a.z-b.z);
-  const G=ground(); world1.innerHTML=''; world1.append(flat(G.c,0,0,G.z0+G.L/2,G.w,G.L,G.N,G.N), flat(G.s2,0,-.5,G.z0+G.L/2,G.w,G.L,G.M,G.M));
+  const G=ground(); wipe(); world1.append(flat(G.c,0,0,G.z0+G.L/2,G.w,G.L,G.N,G.N), flat(G.s2,0,-.5,G.z0+G.L/2,G.w,G.L,G.M,G.M));
   const D=port?500:680, rim=TH.rim||(I?['#3f4650','#59606a']:['#7f4720','#9a5c2a']);
-  for(let i=0;i<6;i++){ const d=document.createElement('div'); d.style.cssText=`width:${D}px;height:${D}px;border-radius:50%;background:${rim[i%2]}`; world1.append(flat(d,0,-i*(TRAY/6),0,D,D,D,D)) }
+  for(let i=0;i<6;i++){ const d=document.createElement('div'); d.style.cssText=`width:${D/2}px;height:${D/2}px;border-radius:50%;background:${rim[i%2]}`; world1.append(flat(d,0,-i*(TRAY/6),0,D,D,D/2,D/2)) }
   world1.append(flat(TH.disk?TH.disk():tray(),0,-TRAY,0,D,D,1100,1100));
   for(const k of ['A','B']) world1.append(U[k].sh,U[k].co);
   const ph=I?200:136, src=[0,1,2,3].map(i=>'data:image/svg+xml,'+encodeURIComponent(I?propSVG(TH.st,i):bushSVG(i+1)));
@@ -154,7 +167,7 @@ function setTheme(t){
   if(TH===t) return; TH=t; backdrop(); scene();
 }
 function backdrop(){
-  root.classList.toggle('nha',!!TH.in); root.style.setProperty('--edge',TH.edge); $q('.sky25').innerHTML=skyHTML();
-  const h=hills(), n5=h.length>3; layers.filter(l=>!l.vx).forEach((l,j)=>{ const i=n5?j:j-2; l.el.style.display=i<0?'none':''; if(i<0) return; l.el.innerHTML=h[i]; l.h=(n5?[262,240,226,224,168]:TH.in?[330,190,90]:[250,230,170])[i]; l.dy=(n5?[26,40,54,70,86]:TH.in?[44,60,74]:[34,64,86])[i]; l.px=n5?PX[i]:[3,6,10][i]; l.el.style.height=l.h+'px' });
-  nearEl.innerHTML=TH.in?'':nearSVG();
+  root.classList.toggle('nha',!!TH.in); root.style.setProperty('--edge',TH.edge); 
+  const h=hills(), n5=h.length>3; skyDraw(); layers.filter(l=>!l.vx).forEach((l,j)=>{ const i=n5?j:j-2; l.el.style.display=i<0?'none':''; if(i<0) return; strip(l.el,h[i],i,LW()*2); l.h=(n5?[262,240,226,224,168]:TH.in?[330,190,90]:[250,230,170])[i]; l.dy=(n5?[26,40,54,70,86]:TH.in?[44,60,74]:[34,64,86])[i]; l.px=n5?PX[i]:[3,6,10][i]; l.el.style.height=l.h+'px' });
+  if(TH.in) nearEl.innerHTML=''; else strip(nearEl,nearSVG(),9,nearW());
 }
