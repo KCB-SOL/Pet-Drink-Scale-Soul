@@ -12,5 +12,5 @@ once(boot,"S=fresh(); S.diff='easy'; window.save=function(){};\n"+(here/'tran25.
 once('<body>','<body class="b25mau">')
 s=s.replace('</style>','body.b25mau{overflow:hidden}body.b25mau>:not(#b25):not(script){display:none!important}\n'+(here/'tran25.css').read_text(encoding='utf-8')+'</style>',1)
 once('<link rel="manifest" href="./manifest.webmanifest">','')
-a=s.index('<title>'); b=s.index('</title>'); s=s[:a]+'<title>Pet Drink: mẫu màn đánh 2.5D'+s[b:]
+a=s.index('<title>'); b=s.index('</title>'); s=s[:a]+'<title>Pet Drink: mẫu màn đánh 2.5D</title>\n<meta name="claude:search" content="Bản mẫu chơi thử một màn đánh theo lượt của game thú cưng đồ uống Pet Drink, đồ họa 2.5D. Chọn một trong sáu pet, bấm vào trận, bấm nút tròn khi đầy nộ để tung tuyệt chiêu. Cảnh rẫy cà phê đất đỏ, sàn đấu là nong tre.">'+s[b+8:]
 pathlib.Path(sys.argv[1]).write_text(s,encoding='utf-8'); print(len(s))
