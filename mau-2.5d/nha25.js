@@ -119,7 +119,7 @@ function homeScene(){
     if(i>0){ pl(14,WH,`translate3d(${x-7}px,${F0()-WH}px,${ZB+240}px)`,'linear-gradient(90deg,#fff3dc,#e0c090)'); }
     if(!out){ if(!lampX.length) lampX=[320]; for(const l of lampX) LIGHTS.push({x:x+l,y:F0()-WH+70,z:ZB+16,r:120,a:1},{x:x+l,y:F0()-WH+150,z:ZB+30,r:210,a:Z.id==='loft'?.25:.5}); LIGHTS.push({x:x+320,y:F0(),z:50,r:300,a:Z.id==='loft'?.3:.55,f:.36}) }
     FURN[Z.id](x) }); host=null; roomCull();
-  for(const k of ['A','B']) world1.append(U[k].sh,U[k].co); HM.plots.forEach(q=>q.k=''); gardenPaint();
+  for(const k of ['A','B']) world1.append(U[k].sh,U[k].co); HM.plots.forEach(q=>q.k=''); gardenPaint(); if(BA.on) BA.g.forEach((g,i)=>g&&khachDung(g,i));
 }
 /* ---------- đi lại và làm việc ---------- */
 const petAt=()=>zoneIx(U.A.x), zoneIx=x=>Math.max(0,Math.min(NZ-1,Math.floor(x/RW)));
@@ -139,10 +139,10 @@ async function doRoom(i){
     else if(id==='play'){ const b=HM.ball; b.style.opacity=0; await walk(x+300,90); face(u,'happy'); for(let n=0;n<4;n++){ S_('play'); add({img:pic('play'),s:60,life:640,vr:9,path:(p,t)=>{ p.x=u.x+Math.sin(t*3.14)*(n%2?-90:90); p.z=u.z+10; p.y=-TRAY-u.h-24-Math.sin(t*3.140)*190 }}); await sleep(500); await tw(u,{y:-70},100); await tw(u,{y:0},110,'in') } b.style.opacity=1; hearts(u); care('play') }
     else if(id==='loft'){ await walk(x+230,100); await hop(x+215,-62,-54); face(u,'sleepy'); dimTo(.5,700); S_('sleep'); tw(u,{sy:.86,sx:1.08},400); for(let n=0;n<4;n++){ add({img:pic('zz'),x:u.x+50,y:-TRAY-54-u.h,z:u.z+30,vx:26,vy:-60,s:30+n*7,life:1300}); await sleep(620) } dimTo(0,500); face(u,'happy'); tw(u,{sx:1,sy:1},200); await hop(x+250,90,0); care('sleep') }
     else if(id==='gym'){ await walk(x+250,40); const b=HM.bag; for(let n=0;n<5;n++){ await tw(u,{x:x+270,rot:12,sx:1.12},80,'in'); S_('hit'); bump(6); const m={x:x+322,y:-130,z:0}; glow(m,'#ffd24a',70,200); sparks(m,'#fff',7); b.classList.remove('hitb'); void b.offsetWidth; b.classList.add('hitb'); await tw(u,{x:x+226,rot:0,sx:1},170) } num(u,'+1','#ffd93b',34); hearts(u); care('train') }
-    else if(id==='counter'){ await walk(x+330,60); face(u,'happy'); for(let j=0;j<3;j++) add({img:pic('counter'),x:x+330,y:-150,z:-20,vx:(j-1)*110,vy:-150,g:360,s:52,life:900,t:-j*110}); S_('coin'); await tw(u,{y:-50},150); await tw(u,{y:0},130,'in'); hearts(u) }
+    else if(id==='counter'){ HM.busy=false; banMo(); return }
     else if(id==='garden'){ const r=HM.plots.findIndex((q,n)=>plotState(n).kind==='ready'), e=HM.plots.findIndex((q,n)=>plotState(n).kind==='empty'); HM.busy=false; if(r>=0) await plotTap(r); else if(e>=0) await plotTap(e); return }
     else if(id==='street'){ HM.busy=false; return }
-  } finally{ HM.busy=false; if(HM.on){ await sleep(300); face(u,'ok'); Object.assign(u,{rot:0}) } }
+  } finally{ HM.busy=false; if(HM.on&&!BA.on){ await sleep(300); face(u,'ok'); Object.assign(u,{rot:0}) } }
 }
 const hearts=u=>{ for(let i=0;i<6;i++) add({img:pic('heart'),x:u.x+rnd(-46,46),y:-TRAY-u.h*rnd(.5,1),z:u.z+20,vy:-rnd(60,110),s:rnd(18,32),life:950,t:-i*60}) };
 const cropPic=id=>sprite('c:'+id,ITEM[id],96);
@@ -158,18 +158,18 @@ async function sow(seed){
 }
 /* ---------- thanh dưới, đồng hồ chăm sóc ---------- */
 function homeDock(){
-  const e=$q('.rooms'); if(HM.pick!=null){ const inv=invOf(); e.innerHTML=Object.keys(CROP).filter(k=>DB.seedById[k]&&inv.seeds[k]>0).map(k=>`<button class="rm gieo25" data-seed="${k}" data-t="${DB.seedById[k].name}" data-d="${inv.seeds[k]} hạt" aria-label="Gieo ${DB.seedById[k].name}">${ITEM[k]}</button>`).join(''); return }
+  if(BA.on) return banDock(); const e=$q('.rooms'); if(HM.pick!=null){ const inv=invOf(); e.innerHTML=Object.keys(CROP).filter(k=>DB.seedById[k]&&inv.seeds[k]>0).map(k=>`<button class="rm gieo25" data-seed="${k}" data-t="${DB.seedById[k].name}" data-d="${inv.seeds[k]} hạt" aria-label="Gieo ${DB.seedById[k].name}">${ITEM[k]}</button>`).join(''); return }
   e.innerHTML=ZONES.map((Z,i)=>`<button class="rm ${i===HM.z?'on':''}" data-room="${i}" aria-label="${Z.name}">${ICO[Z.id]}</button>`).join('');
 }
 const GA=[['hunger','kitchen'],['energy','loft'],['happy','play'],['clean','wash']];
 function gauges(){ $q('.gau').innerHTML=GA.map(([k,ic])=>{ const v=Math.round(S.pet.care[k]); return `<button class="gg" data-room="${ZONES.findIndex(z=>z.id===ic)}" data-go="1" style="--v:${v};--c:${v<35?'#e8483f':v<65?'#f0a02c':'#58b84e'}" aria-label="${k} ${v}">${ICO[ic]}</button>` }).join('') }
 function homeOpen(){
-  HM.on=true; HM.busy=false; HM.pick=null; HM.wid=(HM.wid||0)+1; TH=OUT.caonguyen; backdrop(); homeScene(); const u=U.A; U.B.pet=null; U.B.el.style.display='none'; U.B.sh.style.opacity=0; face(u,'ok'); Object.assign(u,{gy:0,x:XC(HM.z),z:80,y:0,rot:0,sx:1,sy:1,op:1,down:false}); Object.assign(cam,home,{x:u.x}); homeDock(); gauges();
+  HM.on=true; HM.busy=false; HM.pick=null; HM.wid=(HM.wid||0)+1; TH=OUT.caonguyen; backdrop(); homeScene(); const u=U.A; U.B.pet=null; U.B.el.style.display='none'; U.B.sh.style.opacity=0; face(u,'ok'); Object.assign(u,{gy:0,x:XC(HM.z),z:80,y:0,rot:0,sx:1,sy:1,op:1,down:false}); Object.assign(cam,home,{x:u.x}); homeDock(); gauges(); $q('.side').className='side nut27'; $q('.side').innerHTML=`<button data-m="gear" aria-label="Trang bị">${ICO.giap}</button><button data-m="fash" aria-label="Thời trang">${ICO.mu}</button>`;
 }
 function roomCull(){ const r=W/2*1.4+RW/2+80; HM.rm.forEach((e,i)=>{ const v=Math.abs(XC(i)-cam.x)<r?'':'none'; if(e.style.display!==v) e.style.display=v }) }
 function homeTick(ms){
   if((HM.ct=(HM.ct||0)+ms)>120){ HM.ct=0; roomCull() }
-  const u=U.A, tx=Math.max(port?200:420,Math.min(NZ*RW-(port?200:420),lerp(XC(zoneIx(u.x)),u.x,.55))); cam.x+=(tx-cam.x)*Math.min(1,ms/260); if(petAt()!==HM.z&&!HM.busy&&HM.pick==null) setZone(petAt());
+  const u=U.A, tx=Math.max(port?200:420,Math.min(NZ*RW-(port?200:420),BA.on?RW+(port?250:335):lerp(XC(zoneIx(u.x)),u.x,.55))); cam.x+=(tx-cam.x)*Math.min(1,ms/260); if(petAt()!==HM.z&&!HM.busy&&HM.pick==null) setZone(petAt());
   /* bản mẫu: mọi hạt chín trong khoảng 40 giây, luật thật tính bằng giờ */
   gardenState().slots.forEach(s=>{ if(s) s.start-=ms*DB.seedById[s.seed].hours*36e5/40000 }); if((HM.gt=(HM.gt||0)+ms)>400){ HM.gt=0; gardenPaint() }
 }

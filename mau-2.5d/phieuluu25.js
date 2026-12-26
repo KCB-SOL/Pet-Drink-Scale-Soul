@@ -26,7 +26,7 @@ function islandSVG(i){
    ${bs.slice(0,3).join('')}<g transform="translate(${wide?166:172} ${wide?88:92}) scale(${wide?.62:1})">${lm}</g>${bs.slice(3).join('')}</svg>`;
 }
 const isle=i=>sprite('dao:'+i,islandSVG(i),SM?380:560), mayPic=()=>sprite('mayto','<svg viewBox="0 0 200 200"><path d="M22 138Q2 136 6 114q4-20 28-18Q38 66 72 68q30 2 38 26 28-14 46 6 10 14 6 22 26 4 24 20-2 14-24 12H34q-12 0-12-16z" fill="#fff"/><path d="M22 138q60 16 164 2-2 14-24 14H34q-12 0-12-16z" fill="#c9d8ee"/><path d="M44 108q8-24 32-22" stroke="#e6eefa" stroke-width="7" fill="none" stroke-linecap="round"/></svg>',256);
-const matPic=id=>sprite('m:'+id,itemIcon(id),96);
+const matPic=id=>sprite('m:'+id,veNL(id),96);
 const avPos=i=>{ const x=[.155,.31,.465,.62,.775,.915][i], lo=i%2===0; return {x:Math.min(W-112,W*x+(port?0:14)),y:H*(lo?.53:.31)+Math.sin(T/1300+i*1.7)*5,k:(lo?1.02:.86)*Math.min(1,W/1120)} };
 function mapDraw(ms){
   const c=twc, S0=SC*dpr; c.setTransform(S0,0,0,S0,0,0); AD.hits=[];
@@ -46,14 +46,14 @@ function mapDraw(ms){
     if(on){ const L=regLevel(id); c.fillStyle='rgba(74,33,20,.72)'; c.beginPath(); c.roundRect?c.roundRect(p.x-58,y+20,116,22,11):c.rect(p.x-58,y+20,116,22); c.fill(); for(let j=0;j<5;j++){ c.globalAlpha=j<L?1:.3; c.drawImage(pic('heart'),p.x-51+j*21,y+22,18,18) } c.globalAlpha=1 }
     AD.hits.push({i,x:p.x,y:p.y+s*.08,r:s*.42}) });
   /* đồ của vùng đang chọn */
-  if(!AD.busy&&avMo(AD.sel)){ const p=avPos(AD.sel), L=[...AV[AD.sel].seeds,AV[AD.sel].mat], w=L.length*44+16, x=Math.max(w/2+(p.y<H*.45?8:W*.06),Math.min(W-w/2-8,p.x)), y=p.y-236*p.k*.42-62-(AD.sel===AD.at?64:0), yy=Math.max(104,y); c.fillStyle='#5a2c18'; c.beginPath(); c.roundRect?c.roundRect(x-w/2-3,yy-29,w+6,58,20):c.rect(x-w/2-3,yy-29,w+6,58); c.fill(); c.fillStyle='#fffbe9'; c.beginPath(); c.roundRect?c.roundRect(x-w/2,yy-26,w,52,17):c.rect(x-w/2,yy-26,w,52); c.fill(); L.forEach((k,j)=>c.drawImage(matPic(k),x-w/2+10+j*44,yy-21,42,42)) }
+  if(!AD.busy&&avMo(AD.sel)){ const p=avPos(AD.sel), L=[...AV[AD.sel].seeds,AV[AD.sel].mat], w=L.length*44+16, x=Math.max(w/2+(port?8:226),Math.min(W-w/2-8,p.x)), y=p.y-236*p.k*.42-62-(AD.sel===AD.at?64:0), yy=Math.max(104,y); c.fillStyle='#5a2c18'; c.beginPath(); c.roundRect?c.roundRect(x-w/2-3,yy-29,w+6,58,20):c.rect(x-w/2-3,yy-29,w+6,58); c.fill(); c.fillStyle='#fffbe9'; c.beginPath(); c.roundRect?c.roundRect(x-w/2,yy-26,w,52,17):c.rect(x-w/2,yy-26,w,52); c.fill(); L.forEach((k,j)=>c.drawImage(matPic(k),x-w/2+10+j*44,yy-21,42,42)) }
   const a=avPos(Math.floor(AD.at)), b=avPos(Math.min(5,Math.ceil(AD.at))), t=AD.at%1, s=118, x=lerp(a.x,b.x,t), y=lerp(a.y,b.y,t)-26*lerp(a.k,b.k,t)-Math.sin(t*3.14)*96, br=1+Math.sin(T/330)*.02; if(AD.img){ c.fillStyle='rgba(60,14,24,.35)'; if(!t){ c.beginPath(); c.ellipse(x,y+6,30,9,0,0,TAU); c.fill() } c.save(); c.translate(x,y+12); if(AD.lat) c.scale(-1,1); c.drawImage(AD.img,-s/2,-s*.93*br,s,s*br); c.restore() }
   bank(H*.98,.02,330,.95,6);
 }
-const adSprite=()=>AD.img=sprite('me:'+S.pet.id+S.pet.form,petSVG(S.pet,'happy','av'),260);
+const adSprite=()=>AD.img=sprite('me:'+S.pet.id+S.pet.form+macKey(),petSVG(S.pet,'happy','av'),260);
 function mapScreen(){ AD.map=true; AD.busy=false; adSprite(); root.classList.add('thap'); let i=5; while(i>0&&!avMo(i)) i--; if(!AD.vao){ AD.vao=1; AD.sel=AD.at=0 } mapSign(); mapGo() }
 const mapGo=()=>{ const b=$q('.pick25 .go'); if(b){ b.innerHTML=ICO.toi; b.setAttribute('aria-label','Đi vào vùng') } };
-function mapSign(){ const v=Math.round(S.pet.care.energy), e=$q('.sign'), m=AV[AD.sel]; e.innerHTML=ICO.loft+`<b>${v}</b>`; e.classList.toggle('het25',v<20); e.dataset.t='Năng lượng của pet'; e.dataset.d='Mỗi chuyến tốn 12, cần ít nhất 20. Cho pet ngủ ở gác để hồi.' }
+function mapSign(){ const v=Math.round(S.pet.care.energy), e=$q('.sign'), m=AV[AD.sel]; e.innerHTML=ICO.loft+`<b>${v}</b>`+(S.drink?`<span class="ly27">${lySVG(baseId(S.drink))}</span>`:''); e.classList.toggle('het25',v<20); e.dataset.t='Năng lượng của pet'; e.dataset.d='Mỗi chuyến tốn 12, cần ít nhất 20. Cho pet ngủ ở gác để hồi.' }
 async function mapTap(i){
   if(AD.busy) return; if(i===AD.sel){ if(avMo(i)) return avGo(); }
   if(!avMo(i)){ S_('nav'); for(let n=0;n<3;n++){ await tw(AD.fog,{[i]:.72},90); await tw(AD.fog,{[i]:1},120) } return }
@@ -135,7 +135,7 @@ function roadOpen(){
   if(t.x<200||t.done>t.step) roadNext(420);
 }
 function roadDock(){
-  const t=AD.trip, L=Object.entries(t.bag); $q('.pick25').classList.remove('off'); $q('.pick25').innerHTML=`<div class="gio25">${ICO.ba}${L.map(([k,n])=>`<span>${k==='xu'?ITEM.coin:itemIcon(k)}<b>${n}</b></span>`).join('')}</div>`+(t.done>=5?'':`<button class="go" aria-label="${t.step%2?'Nhặt đồ':'Đánh'}">${AD.busy?ICO.toi:t.step%2?ICO.ba:ICO.swords}</button>`);
+  const t=AD.trip, L=Object.entries(t.bag); $q('.pick25').classList.remove('off'); $q('.pick25').innerHTML=`<div class="gio25">${ICO.ba}${L.map(([k,n])=>`<span>${k==='xu'?ITEM.coin:veNL(k)}<b>${n}</b></span>`).join('')}</div>`+(t.done>=5?'':`<button class="go" aria-label="${t.step%2?'Nhặt đồ':'Đánh'}">${AD.busy?ICO.toi:t.step%2?ICO.ba:ICO.swords}</button>`);
   const e=$q('.sign'); e.innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<t.done?'xg':i===t.step?'dg':''}">${ICO[i<t.done?'xong':AK[i]]}</i>`).join(''); e.dataset.t=AV[t.i].name; e.dataset.d=DB.mapNodes[t.id][t.step][2];
 }
 async function roadWalk(x,z){
@@ -164,15 +164,15 @@ const bossK=id=>.7+.3*Math.min(1,regLevel(id)/DB.regionBossAt);
 async function roadFight(){
   if(AD.busy||fighting) return; AD.busy=true; const id=seq, t=AD.trip, n=t.step, foe=foeOf(n), b=foe._boss; AD.wid++; await fade(1); if(seq!==id){ fade(0); return } AD.on=false; root.classList.remove('duong'); homeCam(); scene();
   putFoe(foe,b?1.42:1.04); setPet('A',S.pet); plate('a',S.pet); full(); fade(0); const k=b?bossK(t.id):1;
-  const won=(await B.run(battleLive(S.pet,foe,b?{mult:t.id==='doitra'?1.55:1.4}:{},b?{mech:b.mech,mechP:b.mechP,mult:b.mult*k,name:b.name,bossSkill:DB.bossSkills[b.name]||null}:{ai:.45+.06*regLevel(t.id)})))==='A';
-  if(won){ t.done=n+1; const c=n===0?Math.floor(t.coin*.3):n===2?Math.floor(t.coin*.3):t.coin-2*Math.floor(t.coin*.3); t.bag.xu=(t.bag.xu||0)+c; if(n<4) lootShow([[ITEM.coin,c]]) }
+  const won=(await B.run(battleLive(S.pet,foe,truocTran(b?{mult:t.id==='doitra'?1.55:1.4}:{}),b?{mech:b.mech,mechP:b.mechP,mult:b.mult*k,name:b.name,bossSkill:DB.bossSkills[b.name]||null}:{ai:.45+.06*regLevel(t.id)})))==='A';
+  sauTran(won); if(won){ t.done=n+1; const c=n===0?Math.floor(t.coin*.3):n===2?Math.floor(t.coin*.3):t.coin-2*Math.floor(t.coin*.3); t.bag.xu=(t.bag.xu||0)+c; if(n<4) lootShow([[ITEM.coin,c]]) }
   await sleep(won?(n<4?1700:900):1300); if(seq!==id) return; if(won&&n===4){ await roadEnd(id); return } await fade(1); if(seq!==id){ fade(0); return } setMode('road'); fade(0);
 }
 /* hết đường: cất đồ vào kho, cộng độ thân, gặp pet hoang đúng tỉ lệ gốc */
 async function roadEnd(id){
   const t=AD.trip, inv=invOf(), i=t.i, lv=regLevel(t.id), mo=i<5&&!avMo(i+1); S.mats=S.mats||{}; Object.entries(t.bag).forEach(([k,n])=>{ if(k==='xu') S.coin+=n; else if(DB.seedById[k]) inv.seeds[k]=(inv.seeds[k]||0)+n; else S.mats[k]=(S.mats[k]||0)+n });
   const gd=gearDropRoll('trip',false); addExp(S.pet,8+ri_(...DB.adv.encounters)); S.pet.bond=clamp(S.pet.bond+1); regState()[t.id].boss++; const rg=regAfterTrip(t.id,[]); if(rg.wild){ S.stash=S.stash||[]; S.stash.push(rg.wild) }
-  lootShow([...Object.entries(t.bag).map(([k,n])=>[k==='xu'?ITEM.coin:itemIcon(k),n]),...(gd?[[gearArt(gd),1]]:[]),...(rg.wild?[[petSVG(rg.wild,'happy','wd'),1]]:[]),...(rg.level>lv?[[ICO.heart,1]]:[])]); AD.trip=null; S_('levelup');
+  lootShow([...Object.entries(t.bag).map(([k,n])=>[k==='xu'?ITEM.coin:veNL(k),n]),...(gd?[[gearArt(gd),1]]:[]),...(rg.wild?[[petSVG(rg.wild,'happy','wd'),1]]:[]),...(rg.level>lv?[[ICO.heart,1]]:[])]); AD.trip=null; S_('levelup');
   await sleep(2900); if(seq!==id) return; if(mo) AD.fog[i+1]=1; await fade(1); if(seq!==id){ fade(0); return } setMode('adv'); fade(0); if(mo){ AD.busy=true; await sleep(500); if(seq!==id+1) return; S_('levelup'); await tw(AD.fog,{[i+1]:0},1300,'io'); AD.busy=false; await mapTap(i+1) }
 }
 function roadTick(ms){

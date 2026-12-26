@@ -40,7 +40,7 @@ function towerDraw(ms){
   /* pet của người chơi */
   const p=pos(TV.pf,RP), im=TV.img, s=126*p.k, hp_=Math.abs(Math.sin(TV.pf*Math.PI))*46, br=1+Math.sin(T/330)*.02; if(im&&p.z>-.3){ c.fillStyle='rgba(60,14,24,.35)'; c.beginPath(); c.ellipse(p.x-6,p.y+3,30*p.k,10*p.k,0,0,TAU); c.fill(); const off=!TV.busy&&ghost(TV.f)&&TV.f>TV.best?-58*p.k:0; c.drawImage(im,p.x-s/2+off,p.y-s*.93*br-hp_+(off?12:0),s,s*br) }
 }
-const petSprite=()=>{ TV.img=sprite('me:'+S.pet.id,petSVG(S.pet,'happy','tw'),260) };
+const petSprite=()=>{ TV.img=sprite('me:'+S.pet.id+macKey(),petSVG(S.pet,'happy','tw'),260) };
 async function climbTo(f){
   if(TV.busy) return; TV.busy=true; const n=Math.abs(f-TV.pf); tw(TV,{look:0},260); TV.f=f; towerSign(); if(n>3){ S_('nav'); await tw(TV,{pf:f},Math.min(2200,300+n*70),'io') } else while(TV.pf!==f){ const t=TV.pf+Math.sign(f-TV.pf); S_('tap'); await tw(TV,{pf:t},330,'lin') } TV.pf=f; TV.busy=false; towerSign();
 }
@@ -54,8 +54,8 @@ const LEVEL={10:1.75,30:1.6,50:1.9,60:1.25,70:1.12,80:1.15,90:1.2,100:1.05,110:1
 async function towerFight(){
   if(TV.busy||fighting) return; TV.busy=true; const id=seq, f=TV.f, foe=makeFloorFoe(f), b=foe._boss; await fade(1); TV.busy=false; if(seq!==id){ fade(0); return } TV.on=false; root.classList.remove('thap'); setTheme(IN[stOf(f)]);
   putFoe(foe,b?(foe._mini?1.2:1.42):1.04); setPet('A',S.pet); plate('a',S.pet); full(); Object.assign(cam,home); fade(0);
-  const pr=foe._scale||1, need=DB.tower.power(f)*pr*(LEVEL[f]||(DB.isBossFloor(f)?1.5:DB.isMiniFloor(f)?1.22:1.12)), won=(await B.run(battleLive(S.pet,foe,{mult:need/petPower(S.pet)},Object.assign({ai:Math.min(1,.3+f/60)},b?{mech:b.mech,mechP:b.mechP,mult:(b.mult||1)*pr,name:b.name,bossSkill:DB.bossSkills[b.name]||null}:{mult:pr,name:foe.name}))))==='A';
-  if(won) loot(f); if(won) TV.best=Math.max(TV.best,f); await sleep(won?2600:1500); if(seq!==id) return; await fade(1); if(seq!==id){ fade(0); return } setMode('tower'); fade(0); if(won&&f<110){ await sleep(350); if(TV.on&&TV.f===f) climbTo(f+1) }
+  const pr=foe._scale||1, need=DB.tower.power(f)*pr*(LEVEL[f]||(DB.isBossFloor(f)?1.5:DB.isMiniFloor(f)?1.22:1.12)), won=(await B.run(battleLive(S.pet,foe,{...truocTran({},f),mult:need/khongDo(()=>petPower(S.pet))},Object.assign({ai:Math.min(1,.3+f/60)},b?{mech:b.mech,mechP:b.mechP,mult:(b.mult||1)*pr,name:b.name,bossSkill:DB.bossSkills[b.name]||null}:{mult:pr,name:foe.name}))))==='A';
+  sauTran(won); if(won) loot(f); if(won) TV.best=Math.max(TV.best,f); await sleep(won?2600:1500); if(seq!==id) return; await fade(1); if(seq!==id){ fade(0); return } setMode('tower'); fade(0); if(won&&f<110){ await sleep(350); if(TV.on&&TV.f===f) climbTo(f+1) }
 }
 function loot(f){ let r; try{ r=floorReward(f) }catch(_){ return } const L=[[ITEM.coin,r.coin],[ITEM.expSeed,r.expSeed],...Object.entries((r.seeds||[]).reduce((o,s)=>(o[s]=(o[s]||0)+1,o),{})).map(([s,n])=>[ITEM[s],n])].filter(x=>x[0]&&x[1]); lootShow(L) }
 function lootShow(L){ const e=$q('.loot'); e.innerHTML=L.map((x,i)=>`<span style="animation-delay:${i*110}ms">${x[0]}<b>+${x[1]}</b></span>`).join(''); e.classList.add('on'); S_('coin'); clearTimeout(lootShow.t); lootShow.t=setTimeout(()=>e.classList.remove('on'),2600/speed) }
