@@ -231,3 +231,15 @@
 #b25.cho25 .sk25:not(.het25){animation:b25cho .7s ease-in-out infinite alternate}
 @keyframes b25cho{to{transform:translateY(-6px)}}
 #b25 .sk25.lac25{animation:b25lac .3s linear !important}@keyframes b25lac{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* phiêu lưu: bản đồ và đường đi */
+#b25[data-mode=adv] .plate,#b25.duong .plate,#b25[data-mode=adv] [data-a=day]{display:none !important}
+#b25 .gio25{display:flex;align-items:center;gap:7px;align-self:center;height:50px;padding:4px 14px 4px 8px;border-radius:25px;background:#fff4dc;border:3px solid #5a2c18;box-shadow:0 4px 0 #5a2c18}
+#b25 .gio25>svg{width:34px;height:34px}#b25 .gio25 span{display:flex;align-items:center;gap:2px;animation:b25in .3s cubic-bezier(.2,1.8,.4,1)}#b25 .gio25 span svg{width:28px;height:28px}#b25 .gio25 b{font-size:15px;font-weight:800}
+#b25.duong .sign{position:absolute;display:flex;gap:4px;left:calc(12px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));pointer-events:auto;background:#5a2c18;color:#fff4dc;border-radius:22px;padding:5px 9px}
+#b25.duong .sign i{width:28px;height:28px;border-radius:50%;padding:4px;background:#8a5a44;opacity:.7}#b25.duong .sign i.dg{background:#ffd24a;color:#5a2c18;opacity:1;box-shadow:0 0 0 2px #fff}#b25.duong .sign i.xg{padding:0;opacity:1}#b25.duong .sign svg{width:100%;height:100%}
+#b25[data-mode=adv] .sign{font-size:20px;background:#5a2c18}#b25 .sign.het25{background:#b8322a !important}#b25 .sign.lac25{animation:b25lac .3s linear 2}
+#b25 .nhat25 img{animation:b25nhat .8s ease-in-out infinite alternate}@keyframes b25nhat{to{transform:translateY(-9px) scale(1.08)}}
+#b25 .quai25 img{transform:scaleX(-1);transform-origin:50% 92%}#b25 .quai25.gam25 img{animation:b25gam .5s ease-in-out infinite alternate}@keyframes b25gam{from{transform:scaleX(-1)}to{transform:scaleX(-1.07) scaleY(1.09)}}
+#b25 .co25{pointer-events:none}
+@media(max-height:430px){#b25 .modes button{width:min(40px,calc((100vh - 92px)/7)) !important;height:min(40px,calc((100vh - 92px)/7)) !important;padding:4px !important}#b25 .gio25{height:42px}#b25 .gio25>svg{width:28px;height:28px}#b25 .gio25 span svg{width:23px;height:23px}#b25.duong .sign i{width:24px;height:24px}}
