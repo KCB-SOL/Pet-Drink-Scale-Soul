@@ -114,7 +114,7 @@ async function bake(u){
   const im=await Promise.all([empty(a.back)?null:a.back,a.base,empty(a.top)?null:a.top,...F.map(m=>u.faces[m])].map(e=>e?shot(e):null)); if(my!==u.gen) return;
   paste(u.back,im[0]); paste(u.base,im[1]); paste(u.top,im[2]); u.pics={}; F.forEach((m,i)=>{ const n=PXS(), c=u.pics[m]=document.createElement('canvas'); c.width=n*MW_; c.height=n*MH_; if(im[i+3]) c.getContext('2d').drawImage(im[i+3],-n*MX_,-n*MY_,n,n) }); u.shown=''; u.tn='';
 }
-const face=(u,m)=>{ u.mood=m };
+const face=(u,m)=>{ u.mood=m==='ok'&&u.side==='A'&&HM.on&&S.pet.ailments.length?'sick':m };
 const showFace=(u,m)=>{ if(u.pics&&u.shown!==m){ u.shown=m; const f=u.pics[m]; if(u.fg.width!==f.width||u.fg.height!==f.height){ u.fg.width=f.width; u.fg.height=f.height } const g=u.fg.getContext('2d'); g.clearRect(0,0,f.width,f.height); g.drawImage(f,0,0) } };
 /* lớp phủ một màu theo đúng bóng dáng: trúng đòn thì sáng, đêm thì sẫm, gần đèn thì ấm */
 const tintTo=(u,c,a)=>{ if(a>.01&&u.tn!==c&&u.pics){ u.tn=c; paste(u.tint,u.base); const g=u.tint.getContext('2d'); if(u.back.width>1) g.drawImage(u.back,0,0); g.globalCompositeOperation='source-in'; g.fillStyle=c; g.fillRect(0,0,PXS(),PXS()); g.globalCompositeOperation='source-over' } u.tint.style.opacity=a };
@@ -403,7 +403,7 @@ function mountUI(){
     if(root.classList.contains('le25')) return;
     if(b.dataset.doi) return; if(b.dataset.ban){ banBam(b); return } if(b.dataset.do||b.dataset.tab||b.dataset.lam){ doBam(b); return }
     if(b.dataset.thu){ if(b.dataset.thu==='mo'){ thu25=true; thuDock() } else thuChieu(b.dataset.thu); return }
-    if(b.dataset.m) setMode(b.dataset.m);
+    if(b.dataset.trang) SO.tab=b.dataset.trang; if(b.dataset.m) setMode(b.dataset.m);
     if(b.dataset.egg) eggPut(b.dataset.egg); if(b.dataset.fuse) eggFuse25(b.dataset.fuse);
     if(b.dataset.got){ const p=EG.got.find(x=>x.id===b.dataset.got); if(p&&!EG.busy){ S.pet=p; me=p.species; setMode('evo') } }
     if(b.dataset.rb){ boss=b.dataset.rb; setMode('boss') }
@@ -450,7 +450,7 @@ function setMode(m){
   if(m==='tower'){ pickDock(); towerOpen(); return }
   if(m==='adv'){ pickDock(); mapScreen(); return }
   if(m==='road'){ roadOpen(); return }
-  if(m==='so'||m==='viec'||m==='cho'){ soMo(m); return }
+  if(m==='so'||m==='viec'||m==='cho'||m==='kn'){ soMo(m); return }
   if(m==='doi'){ TD.on=true; homeCam(); doiMo(); return }
   if(m==='gear'||m==='fash'){ doOpen(m); homeCam(); return }
   TH=m==='boss'?OUT[boss]:OUT.caonguyen; backdrop(); scene(); U.B.pet=null; if(m==='boss'){ $q('.side').className='side bosses'; $q('.side').innerHTML=Object.entries(DB.regionBoss).map(([k,b])=>{ const g=makeGhost(b); return `<button data-rb="${k}" class="${k===boss?'on':''}" aria-label="${b.name}">${petSVG(g,'ok','rb',{industrial:true})}</button>` }).join('') }

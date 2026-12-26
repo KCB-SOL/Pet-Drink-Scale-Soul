@@ -97,16 +97,16 @@ async function banPha(){
 }
 const homeCam25=()=>{ const x=cam.x; homeCam(); home.x=x; Object.assign(cam,{x}) };
 async function banMo(){
-  if(BA.on) return; BA.on=true; BA.busy=false; BA.me=false; BA.ly=null; BA.pha=[]; BA.g=[null,null,null]; BA.ct=0; root.classList.add('ban'); homeCam25(); banSign(); homeDock(); S_('nav'); const u=U.A; HM.wid++; walk(RW+80,96); await sleep(300); for(const i of [1,0,2]){ if(!BA.on) return; khachVao(i); await sleep(800) }
+  if(BA.on) return; capQuan(); BA.on=true; BA.busy=false; BA.me=false; BA.ly=null; BA.pha=[]; BA.g=[null,null,null]; BA.ct=0; root.classList.add('ban'); homeCam25(); banSign(); homeDock(); S_('nav'); const u=U.A; HM.wid++; walk(RW+80,96); await sleep(300); for(const i of [1,0,2]){ if(!BA.on) return; khachVao(i); await sleep(800) }
 }
 function banDong(){ if(!BA.on) return; BA.on=false; BA.busy=false; root.classList.remove('ban','lacban'); if(HM.on) homeCam25(); BA.g.forEach(g=>g&&g.e&&[g.e,g.b,g.t].forEach(e=>e.remove())); BA.g=[null,null,null]; if(HM.on){ face(U.A,'ok'); U.A.rot=0; homeDock() } }
 function banTick(ms){
   BA.g.forEach((g,i)=>{ if(!g||!g.e) return; if(g.st==='ngoi'&&!g.giu){ g.kien-=ms/CHO/kienGhe()*(BA.me?.3:1); if(g.kien<.22) khachMat(g,'sad'); if(g.kien<=0) khachRa(i,false) } khachVe(g,i) });
-  if((BA.ct+=ms)>2600){ BA.ct=0; const i=BA.g.indexOf(null); if(i>=0) khachVao(i); if(!BA.me&&donNay()&&T-BA.cho>7000&&!BA.busy&&!$q('.goi26')) homeDock() }
+  if((BA.ct+=ms*satGuests())>2600){ BA.ct=0; const i=BA.g.indexOf(null); if(i>=0) khachVao(i); if(!BA.me&&donNay()&&T-BA.cho>7000&&!BA.busy&&!$q('.goi26')) homeDock() }
 }
 /* pet uống ly mang theo rồi mới đánh; trang bị cộng chí mạng và miễn nhiễm theo bộ */
 function truocTran(o={},tang=1){ const g=gearBonus(), d=drinkOpt(tang); return Object.assign({team:teamPets()},o,d,{gearCrit:g.crit,gearCleanse:g.cleanse}) }
-function sauTran(won){ thangTran(won); consumeGear(won); if(S.drink) consumeDrink() }
+function sauTran(won){ thangTran(won); consumeGear(won); if(S.drink&&Math.random()>=shopPerks().recipe) consumeDrink() }
 /* đồ của người chơi không được cộng cho đối thủ: tạm cởi khi tính sức của con khác */
 function khongDo(f){ const g=gearState(), e=g.equip; g.equip={weapon:null,armor:null,shield:null,cloak:null}; try{ return f() } finally{ g.equip=e } }
 { const e0=effStats, r0=makeRegionFoe; effStats=p=>p===S.pet?e0(p):khongDo(()=>e0(p)); makeRegionFoe=id=>khongDo(()=>r0(id)) }

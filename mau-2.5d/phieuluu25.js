@@ -150,7 +150,7 @@ async function roadNext(wait=0){
   else { S_('mem'); AD.its.filter(q=>q.n===n&&!q.it.ok).forEach((q,i)=>add({img:pic('star'),x:q.x,y:-60,z:q.z+10,vy:-50,s:30,grow:1,life:800,t:-i*90})) }
 }
 async function pickUp(q){
-  if(AD.busy||q.it.ok||q.n!==AD.trip.step) return; const t=AD.trip, sq=seq, u=U.A; if(!await roadWalk(q.x-34,q.z+6)||q.it.ok) return; q.it.ok=true; q.e.style.visibility='hidden'; const k=q.it.k; t.bag[k]=(t.bag[k]||0)+1; S_('coin');
+  if(AD.busy||q.it.ok||q.n!==AD.trip.step) return; const t=AD.trip, sq=seq, u=U.A; if(!await roadWalk(q.x-34,q.z+6)||q.it.ok) return; q.it.ok=true; q.e.style.visibility='hidden'; const k=q.it.k; const nh=1+(Math.random()<shopPerks().trip); t.bag[k]=(t.bag[k]||0)+nh; if(nh>1) num(u,'×2','#ffe27a',34); S_('coin');
   const img=k==='xu'?sprite('xu',ITEM.coin,96):matPic(k); add({img,s:62,life:620,path:(p,e)=>{ p.x=lerp(q.x,u.x,E.io(e)); p.z=q.z+12; p.y=-50-Math.sin(Math.PI*e)*130-e*40 }}); burst({x:q.x,y:-40,z:q.z},pic('leaf'),6,170,18); face(u,'happy'); tw(u,{y:-44},130).then(()=>tw(u,{y:0},130,'in')); num(u,'+1','#ffd93b',34); roadDock();
   if(t.items[q.n].every(i=>i.ok)){ t.done=q.n+1; coVe(); ring(AX(q.n),stopZ(q.n),'#ffe27a',150,600,14); await sleep(620); if(seq!==sq) return; face(u,'ok'); roadNext(200) } else { await sleep(300); if(seq===sq) face(u,'ok') }
 }

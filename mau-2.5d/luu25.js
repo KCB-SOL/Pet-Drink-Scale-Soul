@@ -11,7 +11,7 @@ function luuDoc(){
   let o=null; try{ o=JSON.parse(localStorage.getItem(LUU.khoa)||'null') }catch(_){ return false } if(!o||o.v!==1||!o.S||!o.S.pet||!o.mine) return false;
   const moi=fresh(); S=safeDeep(o.S); for(const k in moi) if(S[k]===undefined) S[k]=moi[k];
   Object.assign(MINE,safeDeep(o.mine)); me=DEMO[o.me]?o.me:'beano'; if(MINE[me]) S.pet=MINE[me]; else MINE[me]=S.pet;
-  const tim=id=>(S.stash||[]).find(p=>p.id===id); EG.got=(o.got||[]).map(tim).filter(Boolean); EG.slots=(o.slots||[]).concat([null,null,null]).slice(0,3); EG.seen=o.seen; TV.f=TV.pf=o.f||9; TV.best=o.best||0; BA.biet=o.biet||{}; if(o.at!=null) AD.at=AD.sel=o.at; if(OUT[o.boss]) boss=o.boss; return true;
+  const tim=id=>(S.stash||[]).find(p=>p.id===id); EG.got=(o.got||[]).map(tim).filter(Boolean); EG.slots=(o.slots||[]).concat([null,null,null]).slice(0,3); EG.seen=o.seen; TV.f=TV.pf=o.f||9; TV.best=o.best||0; BA.biet=o.biet||{}; if(o.at!=null) AD.at=AD.sel=o.at; if(OUT[o.boss]) boss=o.boss; const gio=(Date.now()-(o.S.last||Date.now()))/36e5; if(gio>.016) simulate(S.pet,gio); return true;
 }
 /* sang ngày, tuần, tháng mới: cùng luật với boot() của bản gốc */
 function ngayMoi(){
@@ -19,7 +19,7 @@ function ngayMoi(){
   if(S.questW.key!==weekKey()){ S.questW={key:weekKey(),prog:{},done:[]}; doi=true } if(S.questM.key!==monthKey()){ S.questM={key:monthKey(),prog:{},done:[]}; doi=true } if(doi) LUU.ban=true; return doi;
 }
 save=()=>{ LUU.ban=true };
-function luuTick(ms){ LUU.phut=(LUU.phut||0)+ms; if(LUU.phut>=60000){ LUU.phut-=60000; statsOf().minutes++; ngayMoi() } if((LUU.t+=ms)>4000&&!fighting){ LUU.t=0; luuGhi(); if(HM.on) baoViec() } }
+function luuTick(ms){ LUU.phut=(LUU.phut||0)+ms; if(LUU.phut>=60000){ LUU.phut-=60000; statsOf().minutes++; ngayMoi(); simulate(S.pet,1/60); if(HM.on&&!HM.busy) gauges() } if((LUU.t+=ms)>4000&&!fighting){ LUU.t=0; luuGhi(); if(HM.on) baoViec() } }
 addEventListener('pagehide',luuGhi); document.addEventListener('visibilitychange',()=>{ if(document.hidden) luuGhi() });
 /* ghi vào sổ: gặp dạng nào của loài nào, bậc hiếm cao nhất */
 function gapPet(p){ if(!p||!DB.species[p.species]) return false; const k=dexKey(p), moi=!S.dex[k]; if(moi){ S.dex[k]=1; S.coin+=DB.dexNewEntryCoin; checkPerks() } noteRarity(p); LUU.ban=true; return moi }
