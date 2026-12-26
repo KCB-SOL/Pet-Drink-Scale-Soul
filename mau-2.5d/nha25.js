@@ -142,6 +142,7 @@ async function doRoom(i){
     else if(id==='counter'){ HM.busy=false; banMo(); return }
     else if(id==='garden'){ const r=HM.plots.findIndex((q,n)=>plotState(n).kind==='ready'), e=HM.plots.findIndex((q,n)=>plotState(n).kind==='empty'); HM.busy=false; if(r>=0) await plotTap(r); else if(e>=0) await plotTap(e); return }
     else if(id==='street'){ HM.busy=false; return }
+    S.stats.careActs=(S.stats.careActs||0)+1; evTick('care'); if(id==='kitchen') evTick('feed'); LUU.ban=true;
   } finally{ HM.busy=false; if(HM.on&&!BA.on){ await sleep(300); face(u,'ok'); Object.assign(u,{rot:0}) } }
 }
 const hearts=u=>{ for(let i=0;i<6;i++) add({img:pic('heart'),x:u.x+rnd(-46,46),y:-TRAY-u.h*rnd(.5,1),z:u.z+20,vy:-rnd(60,110),s:rnd(18,32),life:950,t:-i*60}) };
@@ -164,7 +165,7 @@ function homeDock(){
 const GA=[['hunger','kitchen'],['energy','loft'],['happy','play'],['clean','wash']];
 function gauges(){ $q('.gau').innerHTML=GA.map(([k,ic])=>{ const v=Math.round(S.pet.care[k]); return `<button class="gg" data-room="${ZONES.findIndex(z=>z.id===ic)}" data-go="1" style="--v:${v};--c:${v<35?'#e8483f':v<65?'#f0a02c':'#58b84e'}" aria-label="${k} ${v}">${ICO[ic]}</button>` }).join('') }
 function homeOpen(){
-  HM.on=true; HM.busy=false; HM.pick=null; HM.wid=(HM.wid||0)+1; TH=OUT.caonguyen; backdrop(); homeScene(); const u=U.A; U.B.pet=null; U.B.el.style.display='none'; U.B.sh.style.opacity=0; face(u,'ok'); Object.assign(u,{gy:0,x:XC(HM.z),z:80,y:0,rot:0,sx:1,sy:1,op:1,down:false}); Object.assign(cam,home,{x:u.x}); homeDock(); gauges(); $q('.side').className='side nut27'; $q('.side').innerHTML=`<button data-m="gear" aria-label="Trang bị">${ICO.giap}</button><button data-m="fash" aria-label="Thời trang">${ICO.mu}</button>`;
+  HM.on=true; HM.busy=false; HM.pick=null; HM.wid=(HM.wid||0)+1; TH=OUT.caonguyen; backdrop(); homeScene(); const u=U.A; U.B.pet=null; U.B.el.style.display='none'; U.B.sh.style.opacity=0; face(u,'ok'); Object.assign(u,{gy:0,x:XC(HM.z),z:80,y:0,rot:0,sx:1,sy:1,op:1,down:false}); Object.assign(cam,home,{x:u.x}); homeDock(); gauges(); $q('.side').className='side nut27'; $q('.side').innerHTML=`<button data-m="gear" aria-label="Trang bị">${ICO.giap}</button><button data-m="fash" aria-label="Thời trang">${ICO.mu}</button><button data-m="so" aria-label="Sổ sưu tầm">${ICO.so}</button><button data-m="viec" aria-label="Nhiệm vụ">${ICO.viec}</button>`; baoViec();
 }
 function roomCull(){ const r=W/2*1.4+RW/2+80; HM.rm.forEach((e,i)=>{ const v=Math.abs(XC(i)-cam.x)<r?'':'none'; if(e.style.display!==v) e.style.display=v }) }
 function homeTick(ms){

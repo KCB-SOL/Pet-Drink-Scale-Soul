@@ -91,7 +91,7 @@ async function banPha(){
   add({img:sprite('binh',ICO.binh,160),life:1050,s:78,path:(p,t)=>{ p.x=u.x+34+Math.sin(t*46)*12; p.y=-TRAY-u.h*.72-Math.abs(Math.sin(t*23))*46; p.z=u.z+30; p.rot=Math.sin(t*46)*.5 }}); for(let n=0;n<5;n++){ S_('tap'); await tw(u,{rot:7,sy:1.05},100); await tw(u,{rot:-7,sy:.96},100) } tw(u,{rot:0,sy:1},80); if(seq!==sq||!BA.on) return;
   if(need!==co){ BA.goi=1; S_('lose'); face(u,'sad'); add({k:'puff',x:u.x+30,y:-TRAY-u.h*.8,z:u.z+30,c:'#8a7a6a',s:44,life:700,vy:-50}); if(g&&!me_){ g.kien-=.12; khachMat(g,'sad') } BA.pha=[]; homeDock(); await sleep(750); if(seq!==sq) return; face(u,'ok'); if(g&&!me_&&g.st==='ngoi') khachMat(g,'ok') }
   else if(me_){ craft(id); S.drink=id; BA.biet[id]=1; BA.goi=0; S_('levelup'); add({img:lyPic(id),life:1000,s:86,grow:1,path:(p,t)=>{ p.x=u.x+26*(1-t); p.y=-TRAY-u.h*(1.2-.6*E.in(t)); p.z=u.z+30 }}); await sleep(800); if(seq!==sq) return; hearts(u); num(u,buffText(r.buff).split(' · ')[0],'#8ff08a',30); BA.me=false; BA.ly=null; BA.pha=[]; const n=BA.g.findIndex(q=>q&&q.st==='ngoi'); BA.busy=false; if(n>=0) chonKhach(n) }
-  else { const c0=S.coin; sellDrink(id); BA.biet[id]=1; const an=S.coin-c0; BA.goi=0; add({img:lyPic(id),s:92,life:520,path:(p,t)=>{ p.x=lerp(u.x+30,g.x+30,E.io(t)); p.z=lerp(u.z+20,g.z+24,t); p.y=lerp(-TRAY-u.h*.7,-120,t)-Math.sin(Math.PI*t)*120 }}); await sleep(520); if(seq!==sq) return; khachMat(g,'happy'); S_('coin'); add({img:lyPic(id),x:g.x+34,y:-116,z:g.z+24,s:84,life:900});
+  else { const c0=S.coin; sellDrink(id); BA.biet[id]=1; if(!invOf().recipes.includes(id)){ invOf().recipes.push(id); S.coin+=40 } const an=S.coin-c0; BA.goi=0; add({img:lyPic(id),s:92,life:520,path:(p,t)=>{ p.x=lerp(u.x+30,g.x+30,E.io(t)); p.z=lerp(u.z+20,g.z+24,t); p.y=lerp(-TRAY-u.h*.7,-120,t)-Math.sin(Math.PI*t)*120 }}); await sleep(520); if(seq!==sq) return; khachMat(g,'happy'); S_('coin'); add({img:lyPic(id),x:g.x+34,y:-116,z:g.z+24,s:84,life:900});
     const m={x:g.x,z:g.z,h:150}; for(let j=0;j<6;j++) add({img:pic('heart'),x:g.x+rnd(-50,50),y:-150-rnd(0,70),z:g.z+20,vy:-rnd(60,110),s:rnd(20,34),life:950,t:-j*60}); add({k:'num',x:g.x,y:-250,z:g.z+20,vy:-60,txt:'+'+an,c:'#ffd93b',s:44,life:1100}); for(let j=0;j<5;j++) add({img:sprite('xu',ITEM.coin,96),s:34,life:700,t:-j*70,path:(p,t)=>{ p.x=lerp(g.x,u.x,E.io(t)); p.z=u.z+20; p.y=lerp(-140,-80,t)-Math.sin(Math.PI*t)*110 }}); banSign(); BA.pha=[]; khachRa(i,true); tw(u,{y:-46},140).then(()=>tw(u,{y:0},130,'in')); await sleep(500); face(u,'ok') }
   BA.busy=false; root.classList.remove('lacban'); if(g) g.giu=false; if(BA.on) homeDock(); banSign();
 }
@@ -106,7 +106,7 @@ function banTick(ms){
 }
 /* pet uống ly mang theo rồi mới đánh; trang bị cộng chí mạng và miễn nhiễm theo bộ */
 function truocTran(o={},tang=1){ const g=gearBonus(), d=drinkOpt(tang); return Object.assign({},o,d,{gearCrit:g.crit,gearCleanse:g.cleanse}) }
-function sauTran(won){ consumeGear(won); if(S.drink) consumeDrink() }
+function sauTran(won){ thangTran(won); consumeGear(won); if(S.drink) consumeDrink() }
 /* đồ của người chơi không được cộng cho đối thủ: tạm cởi khi tính sức của con khác */
 function khongDo(f){ const g=gearState(), e=g.equip; g.equip={weapon:null,armor:null,shield:null,cloak:null}; try{ return f() } finally{ g.equip=e } }
 { const e0=effStats, r0=makeRegionFoe; effStats=p=>p===S.pet?e0(p):khongDo(()=>e0(p)); makeRegionFoe=id=>khongDo(()=>r0(id)) }

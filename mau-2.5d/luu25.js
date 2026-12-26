@@ -1,0 +1,26 @@
+/* ==========================================================
+   LƯU TIẾN TRÌNH của bản mẫu: ô nhớ riêng, không đụng bản lưu 'petpocket.v1' của game đang phát hành.
+   Lưu S của bản gốc cùng vài biến chỉ bản 2.5D có. Trình duyệt chặn ô nhớ thì vẫn chơi được, chỉ là không lưu.
+   ========================================================== */
+const LUU={khoa:'petdrink25.v1',ban:false,t:0,ok:true,xoa:false};
+function luuGhi(){
+  if(LUU.xoa||!LUU.san) return; LUU.ban=false; S.last=Date.now();
+  try{ localStorage.setItem(LUU.khoa,JSON.stringify({v:1,S,mine:MINE,me,got:EG.got.slice(-5).map(p=>p.id),slots:EG.slots,seen:EG.seen,f:TV.f,best:TV.best,biet:BA.biet,at:AD.at,boss})); LUU.ok=true }catch(_){ LUU.ok=false }
+}
+function luuDoc(){
+  let o=null; try{ o=JSON.parse(localStorage.getItem(LUU.khoa)||'null') }catch(_){ return false } if(!o||o.v!==1||!o.S||!o.S.pet||!o.mine) return false;
+  const moi=fresh(); S=safeDeep(o.S); for(const k in moi) if(S[k]===undefined) S[k]=moi[k];
+  Object.assign(MINE,safeDeep(o.mine)); me=DEMO[o.me]?o.me:'beano'; if(MINE[me]) S.pet=MINE[me]; else MINE[me]=S.pet;
+  const tim=id=>(S.stash||[]).find(p=>p.id===id); EG.got=(o.got||[]).map(tim).filter(Boolean); EG.slots=(o.slots||[]).concat([null,null,null]).slice(0,3); EG.seen=o.seen; TV.f=TV.pf=o.f||9; TV.best=o.best||0; BA.biet=o.biet||{}; if(o.at!=null) AD.at=AD.sel=o.at; if(OUT[o.boss]) boss=o.boss; return true;
+}
+/* sang ngày, tuần, tháng mới: cùng luật với boot() của bản gốc */
+function ngayMoi(){
+  let doi=false; if(S.quest.date!==today()){ const gap=Math.round((new Date(today())-new Date(S.quest.date))/864e5); if(gap===1&&S.quest.done.length) S.quest.streak++; else if(S.quest.streak>0){ const sv=saverState(); if(!sv.used&&gap<=2) sv.used=true; else S.quest.streak=0 } S.quest.date=today(); S.quest.done=[]; S.pet.todayFeed=S.pet.todayPat=0; S.pet.bond=clamp(S.pet.bond+DB.bondGain.login); towerState(); try{ grantStreak() }catch(_){} doi=true }
+  if(S.questW.key!==weekKey()){ S.questW={key:weekKey(),prog:{},done:[]}; doi=true } if(S.questM.key!==monthKey()){ S.questM={key:monthKey(),prog:{},done:[]}; doi=true } if(doi) LUU.ban=true; return doi;
+}
+save=()=>{ LUU.ban=true };
+function luuTick(ms){ LUU.phut=(LUU.phut||0)+ms; if(LUU.phut>=60000){ LUU.phut-=60000; statsOf().minutes++; ngayMoi() } if((LUU.t+=ms)>4000&&!fighting){ LUU.t=0; luuGhi(); if(HM.on) baoViec() } }
+addEventListener('pagehide',luuGhi); document.addEventListener('visibilitychange',()=>{ if(document.hidden) luuGhi() });
+/* ghi vào sổ: gặp dạng nào của loài nào, bậc hiếm cao nhất */
+function gapPet(p){ if(!p||!DB.species[p.species]) return false; const k=dexKey(p), moi=!S.dex[k]; if(moi){ S.dex[k]=1; S.coin+=DB.dexNewEntryCoin; checkPerks() } noteRarity(p); LUU.ban=true; return moi }
+function thangTran(won){ if(!won) return; S.stats.wins=(S.stats.wins||0)+1; S.pet.hist.win=(S.pet.hist.win||0)+1; evTick('win') }

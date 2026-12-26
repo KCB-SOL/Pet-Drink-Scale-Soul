@@ -171,7 +171,7 @@ async function roadFight(){
 /* hết đường: cất đồ vào kho, cộng độ thân, gặp pet hoang đúng tỉ lệ gốc */
 async function roadEnd(id){
   const t=AD.trip, inv=invOf(), i=t.i, lv=regLevel(t.id), mo=i<5&&!avMo(i+1); S.mats=S.mats||{}; Object.entries(t.bag).forEach(([k,n])=>{ if(k==='xu') S.coin+=n; else if(DB.seedById[k]) inv.seeds[k]=(inv.seeds[k]||0)+n; else S.mats[k]=(S.mats[k]||0)+n });
-  const gd=gearDropRoll('trip',false); addExp(S.pet,8+ri_(...DB.adv.encounters)); S.pet.bond=clamp(S.pet.bond+1); regState()[t.id].boss++; const rg=regAfterTrip(t.id,[]); if(rg.wild){ S.stash=S.stash||[]; S.stash.push(rg.wild) }
+  const gd=gearDropRoll('trip',false); addExp(S.pet,8+ri_(...DB.adv.encounters)); S.pet.bond=clamp(S.pet.bond+1); regState()[t.id].boss++; const rg=regAfterTrip(t.id,[]); if(rg.wild){ S.stash=S.stash||[]; S.stash.push(rg.wild); gapPet(rg.wild) } evTick('trip');
   lootShow([...Object.entries(t.bag).map(([k,n])=>[k==='xu'?ITEM.coin:veNL(k),n]),...(gd?[[gearArt(gd),1]]:[]),...(rg.wild?[[petSVG(rg.wild,'happy','wd'),1]]:[]),...(rg.level>lv?[[ICO.heart,1]]:[])]); AD.trip=null; S_('levelup');
   await sleep(2900); if(seq!==id) return; if(mo) AD.fog[i+1]=1; await fade(1); if(seq!==id){ fade(0); return } setMode('adv'); fade(0); if(mo){ AD.busy=true; await sleep(500); if(seq!==id+1) return; S_('levelup'); await tw(AD.fog,{[i+1]:0},1300,'io'); AD.busy=false; await mapTap(i+1) }
 }

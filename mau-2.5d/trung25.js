@@ -95,7 +95,7 @@ async function eggHatch(i){
   h.shk=1.5; for(let k=0;k<=lv;k++){ const c=out(k); paint(3,c); S_(k===lv?'levelup':'mem'); add({k:'rays',...mid_(),z:h.z-20,c:k===5?RAR.mythic:[c],s:230+k*60,life:760,back:1}); glow(mid_(),c,150+k*26,520); ring(h.x,h.z,c,190+k*36,620,14+k*2); bump(3+k*2.4); h.shk=1.5+k*1.1; tw(h,{s:1.7+k*.07,sx:1.1,sy:.92},110).then(()=>tw(h,{sx:1,sy:1},240,'back')); await sleep(k===lv?760:470+k*50); if(!live()) return }
   tw(h,{sx:.8,sy:1.16},170); await sleep(180); if(!live()) return;
   flash=1; bump(14+lv*4); S_('hatch'); burst(mid_(),sprite('vo:'+e.type,shard(e.type),64),18,480,38); el.remove(); EG.hero=null;
-  S.eggs=S.eggs.filter(x=>x.id!==e.id); EG.slots[i]=null; S.stash=S.stash||[]; S.stash.push(p); S.stats&&(S.stats.hatched=(S.stats.hatched||0)+1); EG.got.push(p);
+  S.eggs=S.eggs.filter(x=>x.id!==e.id); EG.slots[i]=null; S.stash=S.stash||[]; S.stash.push(p); gapPet(p); S.stats&&(S.stats.hatched=(S.stats.hatched||0)+1); EG.got.push(p);
   setPet('B',p,port?1.45:1.75); const u=U.B; Object.assign(u,{x:0,z:110,y:-70,sx:.4,sy:.4}); face(u,'happy'); face(U.A,'happy'); tw(u,{sx:.92,sy:1.12,y:-190},260); hatchFx(lv,cols,u); await sleep(280); await tw(u,{y:0},260,'in'); if(!live()) return; dust(u,12); ring(0,110,cols[0],300,640,24); bump(10+lv*2); tw(u,{sx:1.24,sy:.74},80).then(()=>tw(u,{sx:1,sy:1},360,'back')); if(lv>=3) S_('win');
   await sleep(320); if(!live()) return; title(`<span class="sao25">${times(lv+1,()=>ICO.star)}</span><span style="color:${cols[0]}">${DB.rarityById[p.rarity].name}</span>`);
   for(let j=0;j<2;j++){ await tw(u,{y:-44},150); await tw(u,{y:0},140,'in') } tw(U.A,{y:-40},150).then(()=>tw(U.A,{y:0},140,'in')); await new Promise(r=>{ EG.tap=r; sleep(4200).then(r) }); EG.tap=null; if(!live()) return;
