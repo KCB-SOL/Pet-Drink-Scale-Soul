@@ -43,7 +43,7 @@ function eggScene(){
     bill(V(90,330,`<path d="M45 0v216" stroke="#3f2a20" stroke-width="4"/><path d="M8 262q0-46 37-46t37 46z" fill="#e8583c"/><path d="M20 256q2-30 25-32" stroke="#ffb09a" stroke-width="5" fill="none" stroke-linecap="round"/>`+el_(45,264,24,9,'#fff3b8')),90*k,330*k,x,z-2,232*k);
     const beam=bill(V(220,220,`<path d="M88 0h44l84 214H4z" fill="#ffe08a" opacity=".3"/>`),220*k,220*k,x,z-4,56*k,'den25');
     return {x,z,k,egg,front,dial,beam,key:''} });
-  for(const k of ['A','B']) world1.append(U[k].sh); eggPaint();
+  for(const k of ['A','B']) world1.append(U[k].sh,U[k].co); eggPaint();
 }
 function eggPaint(){
   EG.nests.forEach((n,i)=>{ const e=slotEgg(i), v=e?eggPct(e):0, key=e?e.id+(v>=1):'0'; n.dial.style.setProperty('--v',Math.round(v*100)); if(key===n.key) return; const was=n.key; n.key=key;

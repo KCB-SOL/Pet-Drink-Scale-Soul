@@ -101,7 +101,7 @@
 #b25 .side.rail button{flex:1;height:auto;width:34px;border:0;border-radius:0;box-shadow:inset 0 -2px 0 rgba(60,20,10,.35);padding:0;opacity:.75}
 #b25 .side.rail button.on{opacity:1;box-shadow:inset 0 0 0 4px #fff}
 #b25.danh .modes,#b25.danh .side{opacity:0;pointer-events:none;visibility:hidden}
-#b25 .ctl button:not([data-a=snd]){display:none}#b25.danh .ctl button{display:block}
+#b25:not(.danh) .ctl button:not([data-a=snd]):not([data-a=day]){display:none}#b25[data-mode=tower] [data-a=day],#b25[data-mode=egg] [data-a=day],#b25[data-mode=evo] [data-a=day]{display:none !important}
 #b25[data-mode=home] .plate,#b25.thap .plate{display:none}
 #b25 .gau,#b25 .sign{display:none}
 #b25[data-mode=home] .gau{position:absolute;display:flex;gap:7px;left:calc(12px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));pointer-events:auto}
@@ -156,3 +156,36 @@
 #b25[data-mode=evo] .may25,#b25[data-mode=evo] .sun{opacity:.12 !important}
 #b25 .wal svg{overflow:hidden}#b25 .side.ke25 svg{width:170%;height:170%;margin:-38% 0 0 -35%}
 @media(max-height:430px){#b25 .qt25{width:50px;height:54px}#b25 .gh5{height:36px;width:42px}}
+
+/* ánh sáng và bóng khe */
+#b25 .amb25{position:absolute;inset:0;opacity:0;pointer-events:none}
+#b25 .dusk25,#b25 .night25{width:100%;height:100%;opacity:0}
+#b25 .dusk25{background:linear-gradient(#7a5aa8 0%,#e8786a 34%,#ffb45a 56%,#ffd98a 72%)}
+#b25 .night25{background:linear-gradient(#0a1038 0%,#1c2a66 40%,#3a4a8c 66%,#54609c 80%)}
+#b25 .near25{height:165px}
+#b25 .cast25{translate:var(--shx,-26px) 0 0;opacity:var(--sho,.9)}
+#b25 .wal::after,#b25 .mat25::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(50,14,30,.34),transparent 9%,transparent 91%,rgba(50,14,30,.34)),linear-gradient(transparent 74%,rgba(50,14,30,.36)),linear-gradient(rgba(50,14,30,.26),transparent 14%)}
+#b25 .mat25::after{border-radius:6px;background:linear-gradient(rgba(255,240,210,.16),transparent 22%,transparent 62%,rgba(44,12,24,.42))}
+#b25.dem25 .tubf{filter:brightness(.72)}
+#b25.nhe1 .near25,#b25.nhe1 .hl:nth-of-type(3){visibility:hidden}
+#b25.nhe2 .ao25,#b25.nhe2 .may25,#b25.nhe2 .night25 svg{display:none}
+/* điện thoại cầm dọc: nút chế độ nằm ngang để không che pet, các hàng nút co vừa bề rộng */
+@media(max-width:520px) and (orientation:portrait){
+  #b25 .modes{flex-direction:row;left:0;right:0;justify-content:center;gap:7px;top:calc(122px + env(safe-area-inset-top))}
+  #b25[data-mode=home] .modes,#b25[data-mode=tower] .modes,#b25[data-mode=egg] .modes,#b25[data-mode=evo] .modes{top:calc(68px + env(safe-area-inset-top))}
+  #b25 .modes button{width:44px;height:44px;padding:6px;border-radius:13px}
+  #b25 .side.bosses{top:calc(186px + env(safe-area-inset-top))}
+  #b25 .dk.rooms{flex-wrap:nowrap}#b25[data-mode=home] .dk.rooms:has(.gieo25){flex-wrap:wrap}
+  #b25 .rm{width:calc((100vw - 52px)/8);height:calc((100vw - 52px)/8);max-width:44px;max-height:44px;flex:none}
+  #b25 .dk.pick25{gap:5px}#b25 .pick25 .pk{width:calc((100vw - 118px)/6);height:calc((100vw - 118px)/6);max-width:52px;max-height:52px;flex:none}#b25 .pick25 .go{width:64px;height:64px;padding:14px !important;flex:none;margin-left:3px}
+  #b25[data-mode=egg] .ttl,#b25[data-mode=evo] .ttl{top:17%}
+}
+@media(max-width:520px) and (orientation:portrait){#b25 .side.rail{top:calc(128px + env(safe-area-inset-top));transform:none;height:calc(100% - 250px)}#b25 .side.bosses button{width:38px;height:38px}}
+/* điện thoại nằm ngang trong khung thấp */
+@media(max-height:400px) and (orientation:landscape){
+  #b25 .modes{top:58px;gap:4px}#b25 .modes button{width:38px;height:38px;padding:5px;border-width:2.5px;border-radius:12px}
+  #b25 .dk{bottom:calc(6px + env(safe-area-inset-bottom))}#b25 .rm{width:42px;height:42px;padding:4px !important;border-radius:13px}
+  #b25 .pk{width:44px;height:44px}#b25 .go,#b25 .ult{width:64px;height:64px;padding:14px !important}#b25 .ult{padding:0 !important}#b25 .ult svg{inset:16px}#b25 .sk25{width:44px;height:44px}
+  #b25 .gg{width:42px;height:42px;padding:10px !important}#b25 .side.bosses{top:62px}#b25 .side.bosses button{width:36px;height:36px}
+  #b25 .ctl button{width:40px;height:40px;padding:11px}#b25 .plate.boss .bar25{width:28vw}
+}

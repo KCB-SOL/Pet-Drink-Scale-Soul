@@ -23,13 +23,16 @@ const flr=(x,y,z,w,d,bg)=>{ const e=document.createElement('div'); e.style.cssTe
 /* hộp: x mép trái, z mặt trước, đứng trên sàn (hoặc trên cao y) */
 function box3(x,z,w,h,d,c,inner='',y=0){
   const t=F0()-y-h; pl(d,h,`translate3d(${x}px,${t}px,${z}px) rotateY(90deg)`,c[2]); pl(d,h,`translate3d(${x+w}px,${t}px,${z}px) rotateY(90deg)`,c[2]);
-  flr(x,t,z,w,d,c[1]); return pl(w,h,`translate3d(${x}px,${t}px,${z}px)`,c[0],inner);
+  flr(x,t,z,w,d,c[1]); if(y===0) flr(x-16,F0()-.8,z+26,w+32,40,'radial-gradient(closest-side,rgba(36,8,16,.55),rgba(36,8,16,0))').classList.add('ao25');
+  return pl(w,h,`translate3d(${x}px,${t}px,${z}px)`,c[0],inner,'mat25');
 }
 const bill=(svg,w,h,x,z,y=0,cls='')=>pl(w,h,`translate3d(${x-w/2}px,${F0()-y-h}px,${z}px)`,'none',svg,cls);
-const blob=(x,z,w,d,o=.34)=>flr(x-w/2,F0()-.6,z+d/2,w,d,`radial-gradient(closest-side,rgba(60,20,20,${o}),rgba(60,20,20,0))`);
+/* bóng đồ vật: mảng đổ trượt theo nắng, cộng mảng tiếp xúc sẫm nằm sát chân */
+const blob=(x,z,w,d,o=.34)=>{ const e=flr(x-w/2,F0()-.6,z+d/2,w,d,`radial-gradient(closest-side,rgba(60,20,20,${o+.1}),rgba(60,20,20,${o*.7}) 55%,rgba(60,20,20,0))`); e.classList.add('cast25'); flr(x-w*.4,F0()-.9,z+d*.3,w*.8,d*.5,'radial-gradient(closest-side,rgba(36,8,16,.62),rgba(36,8,16,.4) 55%,rgba(36,8,16,0))').classList.add('ao25'); return e };
 const hot=(e,k)=>{ e.classList.add('hot'); e.dataset.h=k; return e };
-const win=(x,y,w,h,s='#bfe8f7')=>bx(x-8,y-8,w+16,h+16,6,'#8a5a34')+bx(x,y,w,h,2,s)+`<path d="M${x+w*.2} ${y+h}L${x+w*.6} ${y}h${w*.16}L${x+w*.36} ${y+h}z" fill="#fff" opacity=".5"/><path d="M${x+w/2} ${y}v${h}M${x} ${y+h/2}h${w}" stroke="#8a5a34" stroke-width="6"/>`+bx(x-14,y+h+6,w+28,9,3,'#a8713f');
-const lamp=(x,c='#e8583c')=>`<path d="M${x} 0v44" stroke="#5a3a28" stroke-width="4"/><path d="M${x-24} 66q24-42 48 0z" fill="${c}"/><path d="M${x-20} 66h40l60 264h-160z" fill="#ffe9a8" opacity=".17"/>`+el_(x,68,12,6,'#fff3b8');
+const win=(x,y,w,h,s='var(--ws,#bfe8f7)')=>bx(x-8,y-8,w+16,h+16,6,'#8a5a34')+bx(x,y,w,h,2,s)+`<path d="M${x+w*.2} ${y+h}L${x+w*.6} ${y}h${w*.16}L${x+w*.36} ${y+h}z" fill="#fff" opacity=".5"/><path d="M${x+w/2} ${y}v${h}M${x} ${y+h/2}h${w}" stroke="#8a5a34" stroke-width="6"/>`+bx(x-14,y+h+6,w+28,9,3,'#a8713f');
+let lampX=[];
+const lamp=(x,c='#e8583c')=>(lampX.push(x),`<path d="M${x} 0v44" stroke="#5a3a28" stroke-width="4"/><path d="M${x-24} 66q24-42 48 0z" fill="${c}"/><path d="M${x-20} 66h40l60 264h-160z" fill="#ffe9a8" opacity=".17"/>`+el_(x,68,12,6,'#fff3b8'));
 const planks=(a,b,n)=>`repeating-linear-gradient(90deg,${a} 0 ${n-3}px,${b} ${n-3}px ${n}px)`;
 const tile=(a,b,n)=>`repeating-conic-gradient(${a} 0 25%,${b} 0 50%) 0 0/${n*2}px ${n*2}px`;
 const ROOM={
@@ -102,16 +105,19 @@ function gardenPaint(){
 /* ---------- dựng cả dải ---------- */
 function homeScene(){
   world1.innerHTML=''; HM.tub&&HM.tub.remove(); bushes=[]; const G=ground(true); world1.append(flat(G.c,NZ*RW/2,0,G.z0+G.L/2,G.w*2.6,G.L,G.N,G.N));
+  /* đèn đường và đèn từng phòng, sáng khi trời tối */
+  LIGHTS=[226,440].flatMap(q=>[{x:q,y:F0()-219,z:-60,r:170,a:1},{x:q,y:F0(),z:-30,r:200,a:.55,f:.34}]);  LIGHTS.push({x:(NZ-1)*RW+604,y:F0()-150,z:-120,r:170,a:.9});
   const src=[1,2,3].map(i=>'data:image/svg+xml,'+encodeURIComponent(bushSVG(i)));
   [[-380,-120],[-300,60],[-460,-400],[60,-520],[250,-600],[450,-540],[620,-620],...[0,1,2,3,4].map(i=>[(NZ-1)*RW+60+i*130,-470-i%2*90]),[NZ*RW+130,-160],[NZ*RW+190,40],[NZ*RW+280,-360]].forEach((b,i)=>{ const im=document.createElement('img'); im.src=src[i%3]; im.alt=''; im.className='bush'; im.style.cssText=`width:160px;height:136px;left:-80px;top:-136px;transform:translate3d(${b[0]}px,0,${b[1]}px) scale(1.15)`; world1.append(im) });
   pl(NZ*RW,TRAY,`translate3d(0,${-TRAY}px,${ZF}px)`,'linear-gradient(#c98a52,#7f4a28)'); 
-  ZONES.forEach((Z,i)=>{ const R_=ROOM[Z.id], x=i*RW, out=!R_.w; flr(x,F0(),ZF,RW,DEP,R_.f).style.backgroundPosition='0 0';
-    if(!out){ pl(RW,WH,`translate3d(${x}px,${F0()-WH}px,${ZB}px)`,R_.w,V(RW,WH,R_.b()),'wal'); flr(x,F0()-.4,ZB+90,RW,90,'linear-gradient(rgba(60,20,30,.34),transparent)'); }
+  ZONES.forEach((Z,i)=>{ lampX=[]; const R_=ROOM[Z.id], x=i*RW, out=!R_.w; flr(x,F0(),ZF,RW,DEP,R_.f).style.backgroundPosition='0 0';
+    if(!out){ pl(RW,WH,`translate3d(${x}px,${F0()-WH}px,${ZB}px)`,R_.w,V(RW,WH,R_.b()),'wal'); flr(x,F0()-.4,ZB+90,RW,90,'linear-gradient(rgba(44,12,24,.6),rgba(44,12,24,.18) 45%,transparent)'); }
     if(i>0) for(const [dx,c] of [[-7,'#e8d2b0'],[7,'#d9bd94']]) pl(240,WH,`translate3d(${x+dx}px,${F0()-WH}px,${ZB+240}px) rotateY(90deg)`,`linear-gradient(90deg,${c},#b08a60)`);
     if(i>0){ pl(14,WH,`translate3d(${x-7}px,${F0()-WH}px,${ZB+240}px)`,'linear-gradient(90deg,#fff3dc,#e0c090)'); }
+    if(!out){ if(!lampX.length) lampX=[320]; for(const l of lampX) LIGHTS.push({x:x+l,y:F0()-WH+70,z:ZB+16,r:120,a:1},{x:x+l,y:F0()-WH+150,z:ZB+30,r:210,a:Z.id==='loft'?.25:.5}); LIGHTS.push({x:x+320,y:F0(),z:50,r:300,a:Z.id==='loft'?.3:.55,f:.36}) }
     FURN[Z.id](x) });
   flr(RW,F0()-WH,ZB+16,RW*(NZ-2),30,'#a8653a');
-  for(const k of ['A','B']) world1.append(U[k].sh); HM.plots.forEach(q=>q.k=''); gardenPaint();
+  for(const k of ['A','B']) world1.append(U[k].sh,U[k].co); HM.plots.forEach(q=>q.k=''); gardenPaint();
 }
 /* ---------- đi lại và làm việc ---------- */
 const petAt=()=>zoneIx(U.A.x), zoneIx=x=>Math.max(0,Math.min(NZ-1,Math.floor(x/RW)));

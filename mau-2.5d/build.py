@@ -7,7 +7,7 @@ def once(a,b):
     global s
     assert s.count(a)==1,(a,s.count(a)); s=s.replace(a,b)
 doc=lambda n:(here/n).read_text(encoding='utf-8')
-js=doc('tran25.js').replace('/*@GHEP*/',''.join(doc(n+'25.js') for n in ('canh','boss','trung','tienhoa','nha','thap')))
+js=doc('tran25.js').replace('/*@GHEP*/',''.join(doc(n+'25.js') for n in ('canh','sang','boss','trung','tienhoa','nha','thap')))
 # bản mẫu không khởi động phần còn lại của game, không đụng dữ liệu lưu của người chơi
 boot="boot();\nif('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});"
 once(boot,"S=fresh(); S.diff='easy'; save=mount=toast=floaty=say=closeSheet=paintGarden=paintPet=setPose=showBanner=function(){};\n"+js+"\nB25.open();")
