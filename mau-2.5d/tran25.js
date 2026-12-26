@@ -322,7 +322,7 @@ async function play(ev){
 }
 async function finish(win){
   if(ultK) ultEnd(); const w=U[win], l=other(w); uncharge(U.B); dimBase=0; dimTo(0,300); if(bossOf(l)&&!skip) await bossFall(l); l.down=true; face(l,'sick'); face(w,'happy');
-  camTo({x:l.x*.6,z:l.z*.5,d:200,yaw:win==='A'?8:-8},300); slow=.45; await tw(l,{y:-90,rot:(win==='A'?1:-1)*24,x:l.x*1.12},240); await tw(l,{y:0,rot:(win==='A'?1:-1)*10,sx:1.26,sy:.6},150,'in'); slow=1; bump(12); dust(l,14); ring(l.x,l.z,'#fff3cf',220);
+  camTo({x:l.x*.6,z:l.z*.5,d:200,yaw:win==='A'?8:-8},300); slow=.45; await tw(l,{y:-90,rot:(win==='A'?1:-1)*24,x:l.x*1.12},240); await tw(l,{y:0,rot:(win==='A'?1:-1)*10,sx:1.26,sy:.6},150,'in'); slow=1; sanVo(l.x,l.z+26,l.k0>1.2); bump(12); dust(l,14); ring(l.x,l.z,'#fff3cf',220);
   for(let i=0;i<5;i++){ const o=i/5*TAU; add({img:pic('star'),s:26,life:5200,path:(p,t)=>{ p.x=l.x+Math.cos(o+t*26)*56; p.z=l.z+Math.sin(o+t*26)*56; p.y=-TRAY-l.h*.62-16 }}) }
   await sleep(420); S_(win==='A'?'win':'lose'); camTo({x:w.x*.75,z:w.z*.7,d:230,yaw:win==='A'?-6:6},520);
   add({img:pic('star'),x:w.x,y:-TRAY-w.h-112,z:w.z,s:96,grow:1,life:2600,vy:-6});
@@ -406,7 +406,7 @@ function full(){ hp({hp1:1,max1:1,hp2:1,max2:1,b1:[],b2:[]}); delete $q('.plate.
 const MINE={};
 function pickDock(){ $q('.pick25').innerHTML=Object.keys(DEMO).map(k=>`<button class="pk ${k===me?'on':''}" data-sp="${k}" aria-label="${DEMO[k][2]}">${petSVG(MINE[k]=MINE[k]||demoPet(k),'ok','p')}</button>`).join('')+(mode==='home'?'':`<button class="go" aria-label="Vào trận">${ICO.swords}</button>`) }
 /* đặt đối thủ lên sân: boss và quái tháp vẽ theo kiểu hàng công nghiệp */
-function putFoe(f,k=1){ const ind=f._boss||f._indus; setPet('B',f,k,ind?{industrial:true,gear:f._gear}:null); plate('b',f); (f.equipped||[]).forEach(glyph); U.B.el.style.display='' }
+function putFoe(f,k=1){ if(mode==='quick') sanDoi(); sanMoi(); const ind=f._boss||f._indus; setPet('B',f,k,ind?{industrial:true,gear:f._gear}:null); plate('b',f); (f.equipped||[]).forEach(glyph); U.B.el.style.display='' }
 let boss='caonguyen';
 function choose(sp){
   if(mode==='evo'){ if(EV25.busy) return; me=sp; S_('tap'); evoSet(evoStart(sp)); pickDock(); evoBtn(); return }
@@ -461,7 +461,7 @@ const B={
     fighting=false; B.live=null; U.A.wasDown=res.winner==='B'; root.classList.remove('danh'); $q('.fight').classList.add('off'); if(mode!=='tower'){ $q('.pick25').classList.remove('off'); $q('.go').innerHTML=ICO.again } return res.winner;
   },
   async fight(){ if(U.A.down||U.B.down||U.A.wasDown){ choose(me); await sleep(420) } camTo({},300); const f=U.B.pet, b=f._boss; return B.run(battleLive(U.A.pet,f,b?{mult:boss==='doitra'?1.55:1.4}:{},b?{mech:b.mech,mechP:b.mechP,mult:b.mult,name:b.name,bossSkill:DB.bossSkills[b.name]||null}:{ai:.7})) },
-  tick, choose, manual:false, mode:setMode, climbTo, goRoom, tower:towerFight, eggHatch, evoSel, evoGo, get state(){ return {SUN,PERF,LV,setLV,EG,EV25,fighting,mode,parts:parts.length,T,U,cam,HM,TV} }
+  tick, choose, san(id,vo){ FLOOR.pick=id; sanMoi(); if(vo) sanVo(U.B.x,U.B.z+26,vo>1) }, manual:false, mode:setMode, climbTo, goRoom, tower:towerFight, eggHatch, evoSel, evoGo, get state(){ return {SUN,PERF,LV,setLV,EG,EV25,fighting,mode,parts:parts.length,T,U,cam,HM,TV} }
 };
 return B;
 })();
