@@ -385,7 +385,7 @@ function mountUI(){
   document.body.append(root); stage=$q('.st25'); hud=$q('.hud'); cams=[...root.querySelectorAll('.cam3')]; [world1,world2]=[...root.querySelectorAll('.w25')]; [bk,fx]=[...root.querySelectorAll('canvas.fx')]; bkc=bk.getContext('2d'); fxc=fx.getContext('2d'); dimEl=$q('.dim25'); flashEl=$q('.flash');
   $q('.sun').style.cssText='position:absolute;left:62%;top:4%;width:150px;height:150px;border-radius:50%;background:radial-gradient(closest-side,#fffbe0 32%,rgba(255,236,160,.75) 36%,rgba(255,226,150,.25) 65%,transparent)';
   layers=[...root.querySelectorAll('.may25')].map((el,i)=>({el,px:1.5+i,h:150+i*46,dy:-40,vx:5+i*3,x0:300+i*420}));
-  layers.push(...[...root.querySelectorAll('.hl')].map((el,i)=>({el,px:[3,6,10][i],h:[250,230,170][i],dy:[34,48,86][i]})));
+  layers.push(...[...root.querySelectorAll('.hl')].map((el,i)=>({el,px:[3,6,10][i],h:[250,230,170][i],dy:[34,64,86][i]})));
   U={A:makeUnit('A'),B:makeUnit('B')};
   hud.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; try{ sndInit() }catch(_){}
     if(b.dataset.a==='spd'){ speed=speed===1?2:1; b.innerHTML=speed===1?ICO.s1:ICO.s2 }
