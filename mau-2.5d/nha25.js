@@ -151,7 +151,7 @@ const cropPic=id=>sprite('c:'+id,ITEM[id],96);
 async function plotTap(i){
   if(HM.busy) return; const st=plotState(i), q=HM.plots[i]; if(st.kind==='locked'){ S_('nav'); q.el.classList.remove('nod'); void q.el.offsetWidth; q.el.classList.add('nod'); return }
   if(st.kind==='empty'){ HM.pick=i; homeDock(); gardenPaint(); S_('tap'); walk(q.x,70); return }
-  await walk(q.x+(i%4===3?-90:86),70); q.el.classList.remove('nod'); void q.el.offsetWidth; q.el.classList.add('nod');
+  if(!await walk(q.x+(i%4===3?-90:86),70)||HM.busy||plotState(i).kind!==st.kind) return; q.el.classList.remove('nod'); void q.el.offsetWidth; q.el.classList.add('nod');
   if(st.kind==='ready'){ HM.busy=true; const had=haveMat(st.seed); harvest(i); const n=haveMat(st.seed)-had; S_('coin'); face(U.A,'happy'); burst({x:q.x,y:-110,z:q.z+20},pic('leaf'),10,220,22); for(let j=0;j<Math.max(3,n);j++) add({img:cropPic(st.seed),s:54,life:900,t:-j*90,path:(p,t)=>{ p.x=lerp(q.x,U.A.x,E.io(t)); p.z=lerp(q.z+30,U.A.z+10,t); p.y=lerp(-110,-70,t)-Math.sin(Math.PI*t)*150 }}); gardenPaint(); await sleep(820); num(U.A,'+'+n,'#ffd93b',40); await tw(U.A,{y:-56},140); await tw(U.A,{y:0},130,'in'); face(U.A,'ok'); HM.busy=false; homeDock() }
 }
 async function sow(seed){

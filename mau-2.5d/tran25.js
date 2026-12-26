@@ -175,7 +175,7 @@ function tick(ms){
   let dt=Math.min(50,ms); const raw=dt; if(stop>0){ stop-=dt; dt=0 } dt*=speed*slow; T+=dt;
   tweens=tweens.filter(t=>{ const u=clamp01((T-t.t0)/t.ms),e=t.e(u); for(const k in t.to) t.o[k]=lerp(t.from[k],t.to[k],e); if(u>=1){ t.r(); return false } return true });
   sleeps=sleeps.filter(s=>{ if(T>=s.at||skip){ s.r(); return false } return true });
-  if(TV.on){ towerDraw(raw); return } if(AD.map){ mapDraw(raw); return } luuTick(raw); if(TD.k) TD.k(); if(HM.on) homeTick(raw); if(BA.on) banTick(raw); if(AD.on) roadTick(raw); if(EG.on) eggTick(raw); if(U.B.charge) chargeTick(U.B,dt);
+  hdTick(raw); if(TV.on){ towerDraw(raw); return } if(AD.map){ mapDraw(raw); return } luuTick(raw); if(TD.k) TD.k(); if(HM.on) homeTick(raw); if(BA.on) banTick(raw); if(AD.on) roadTick(raw); if(EG.on) eggTick(raw); if(U.B.charge) chargeTick(U.B,dt);
   shake*=Math.pow(.0025,raw/1000); if(shake<.3) shake=0;
   cam.sx=rnd(-1,1)*shake; cam.sy=rnd(-1,1)*shake*.7; cam.sw=calm?0:Math.sin(T/2600)*1.6;
   const yaw=cam.yaw+cam.sw, wt=`translate(${cam.sx}px,${cam.sy}px) translateZ(${cam.d}px) rotateX(${-cam.pitch}deg) rotateY(${yaw}deg) translate3d(${-cam.x}px,${-cam.y}px,${-cam.z}px)${SM?' scale3d(2,2,2)':''}`;
@@ -381,7 +381,7 @@ function mountUI(){
     <div class="cam3"><div class="w25"></div></div><div class="amb25"></div><div class="dim25"></div><canvas class="fx"></canvas><div class="cam3"><div class="w25"></div></div><canvas class="fx"></canvas><div class="lay near25"></div><div class="flash"></div><canvas class="fx tw"></canvas></div><div class="vig"></div><div class="quay25"><svg viewBox="0 0 120 120"><rect x="38" y="14" width="44" height="78" rx="8" fill="#fff4dc" stroke="#5a2c18" stroke-width="5"/><path d="M96 62a40 40 0 01-26 40M70 102l4-13M70 102l13 5" fill="none" stroke="#ffd24a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Xoay ngang máy để chơi</b></div>
     <div class="hud"><div class="plate a" data-t=""><div class="face25"></div><div><div class="bar25"><i class="gh25"></i><i class="h"></i></div><div class="suc25"><i></i></div><div class="bufs"></div></div></div>
       <div class="plate b" data-t=""><div class="face25"></div><div><div class="bar25"><i class="gh25"></i><i class="h"></i></div><div class="suc25"><i></i></div><div class="bufs"></div></div></div>
-      <div class="ctl"><button data-a="spd" aria-label="Tốc độ">${ICO.s1}</button><button data-a="skip" aria-label="Bỏ qua trận">${ICO.skip}</button><button data-a="day" aria-label="Đổi giờ trong ngày">${ICO.day}</button><button data-a="snd" aria-label="Âm thanh">${ICO.snd}</button></div>
+      <div class="ctl"><button data-a="spd" aria-label="Tốc độ">${ICO.s1}</button><button data-a="skip" aria-label="Bỏ qua trận">${ICO.skip}</button><button data-a="day" aria-label="Đổi giờ trong ngày">${ICO.day}</button><button data-a="snd" aria-label="Âm thanh">${ICO.snd}</button><button data-a="hoi" aria-label="Xem hướng dẫn">${ICO.hoi}</button></div>
       <div class="gau"></div><div class="sign" data-t=""></div><div class="ttl"></div><div class="loot"></div>
       <div class="modes">${[['home','home','Nhà'],['quick','swords','Đấu nhanh'],['boss','crown','Đánh boss'],['tower','tower','Leo tháp'],['adv','map','Phiêu lưu'],['egg','egg','Lò ấp'],['evo','evo','Tiến hoá']].map(m=>`<button data-m="${m[0]}" aria-label="${m[2]}">${ICO[m[1]]}</button>`).join('')}</div><div class="side"></div>
       <div class="dk rooms off"></div><div class="dk pick25"></div><div class="dk fight off"></div></div><div class="khung25"></div><div class="so25"></div><div class="fade"></div>`;
@@ -398,6 +398,7 @@ function mountUI(){
     if(b.dataset.a==='tay'){ tay25=!tay25; try{ localStorage.setItem('b25tay',tay25?1:'') }catch(_){} S_('tap'); b.outerHTML=nutTay(); root.classList.toggle('tay25',tay25); if(B.live){ if(!tay25) B.live.f1.tay=null; tayMark() } return }
     if(b.dataset.id&&fighting&&tay25&&B.live) chonTay(b,B.live);
     if(b.dataset.a==='day'){ const n=[.2,.62,.8].find(x=>x>SUN.t+.02)||1.2; SUN.go=n-SUN.t; S_('nav') }
+    if(b.dataset.a==='hoi'){ hdDang()?hdThoi():hdMo(); S_('tap') }
     if(b.dataset.a==='snd'){ mute=!mute; b.style.opacity=mute?.45:1 }
     if(fighting&&!b.closest('.ctl,.fight')) return;
     if(root.classList.contains('le25')) return;
@@ -472,7 +473,7 @@ function touch(){
 }
 async function enter(m){ HM.busy=true; await walk({tower:120,boss:335,quick:530,adv:618,egg:5*RW+400,evo:6*RW+410}[m],40); await tw(U.A,{z:-60,y:-40},200); await fade(1); HM.busy=false; HM.z=zoneIx(U.A.x); setMode(m); fade(0) }
 const B={
-  open(){ me='beano'; S.pet=MINE.beano=demoPet('beano'); mountUI(); const inv=invOf(); Object.keys(CROP).slice(0,10).forEach(k=>{ if(DB.seedById[k]) inv.seeds[k]=6 }); S.coin=800; S.mats={}; DB.mats.forEach(m=>S.mats[m.id]=12); Object.keys(CROP).slice(0,10).forEach(k=>invCrop()[k]=8); [['weapon_steel',5],['armor_steel',1],['shield_steel',1],['weapon_plastic',1],['armor_ceramic',4],['shield_glass',1],['cloak_paper',2],['cloak_steel',1]].forEach(a=>addGear(...a)); Object.assign(gearState().equip,{weapon:'weapon_steel',armor:'armor_ceramic'}); fashState().owned.push('w_apron','h_beret','d_pot'); const g=gardenState(); g.plots=6; [['arabica',.99],['orange',.8],['berry',.5],['green',.2]].forEach(([k,p],i)=>g.slots[i]={seed:k,start:Date.now()-DB.seedById[k].hours*36e5*p}); Object.assign(S.pet.care,{hunger:58,energy:72,happy:64,clean:46}); if(!luuDoc()) S.dex={}; LUU.san=true; ngayMoi(); Object.values(MINE).forEach(p=>S.dex[dexKey(p)]=1); setMode('home') },
+  open(){ me='beano'; S.pet=MINE.beano=demoPet('beano'); mountUI(); const inv=invOf(); Object.keys(CROP).slice(0,10).forEach(k=>{ if(DB.seedById[k]) inv.seeds[k]=6 }); S.coin=800; S.mats={}; DB.mats.forEach(m=>S.mats[m.id]=12); Object.keys(CROP).slice(0,10).forEach(k=>invCrop()[k]=8); [['weapon_steel',5],['armor_steel',1],['shield_steel',1],['weapon_plastic',1],['armor_ceramic',4],['shield_glass',1],['cloak_paper',2],['cloak_steel',1]].forEach(a=>addGear(...a)); Object.assign(gearState().equip,{weapon:'weapon_steel',armor:'armor_ceramic'}); fashState().owned.push('w_apron','h_beret','d_pot'); const g=gardenState(); g.plots=6; [['arabica',.99],['orange',.8],['berry',.5],['green',.2]].forEach(([k,p],i)=>g.slots[i]={seed:k,start:Date.now()-DB.seedById[k].hours*36e5*p}); Object.assign(S.pet.care,{hunger:58,energy:72,happy:64,clean:46}); const co=luuDoc(); if(!co) S.dex={}; hdDung(!co); LUU.san=true; ngayMoi(); Object.values(MINE).forEach(p=>S.dex[dexKey(p)]=1); setMode('home') },
   /* phát một trận bất kỳ: res là kết quả của battleLive(), nên gắn vào game thật chỉ cần gọi hàm này thay playBattle */
   async run(res){
     const c=res.live; B.live=c; fighting=true; skip=false; let i=0; const p=c.f1.pet, uk=c.f1.ult?chieu(p):null;
