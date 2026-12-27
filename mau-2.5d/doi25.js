@@ -56,9 +56,7 @@ function conRa(c,a,b,d2){
   const e=document.createElement('div'); e.className='con27'; e.style.setProperty('--h',RAR[c.rarity][0]); const tr=(c.traits||[]).map(t=>DB.traitById[t]).filter(Boolean), mem=(c.inherited||[]).length;
   e.innerHTML=`<button data-doi="dong" aria-label="Xong"><div><div class="nha27"><img src="${svgPetNho(a)}" alt="">${ICO.heart}<img src="${svgPetNho(b)}" alt=""></div><div class="hai28">${[c,d2].filter(Boolean).map(p=>`<img class="moi27" src="${petTo(p,'happy')}" alt="">`).join('')}</div></div><div><h3>${esc25(c.name)}${d2?' và '+esc25(d2.name):''}</h3><p>${times(rarIx(c.rarity)+1,()=>ICO.star)}<b>${DB.rarityById[c.rarity].name}</b></p><p>${ICO.gen}Đời ${c.gen||0}${c.genBonus?`<b class="cong27">+${Math.round(c.genBonus*100)}% tiềm năng</b>`:''}</p>${tr.length?`<p>${tr.map(t=>`<i>${t.name}</i>`).join('')}</p>`:''}${mem?`<p>${ICO.so}Mang theo ${mem} ký ức của bố mẹ</p>`:''}</div></button>`; root.append(e); S_('coin');
 }
-/* ---------- pet phụ đứng sau pet chính trong trận ---------- */
-function doiVao(){
-  doiRa(); const s=spot('A'); TD.tran=teamPets().map((p,i)=>{ host=null; const e=imb(petTo(p),116,116,s.x-[128,-92,40][i]*(port?.6:1),s.z-[-14,96,170][i],-14,'phu27'); e.p_=p; return e });
-}
-function doiRa(){ TD.tran.forEach(e=>e.remove()); TD.tran=[] }
-function tiepUng(ev){ const e=TD.tran.find(q=>!q.xong&&(ev.m||'').startsWith(q.p_.name)); if(!e) return; e.xong=1; e.firstElementChild.src=petTo(e.p_,'happy'); e.classList.add('ung27'); S_('levelup'); num(U.A,e.p_.name,'#ffe27a',30) }
+/* pet phụ trong trận: xem linh hồn hỗ trợ ở an25.js */
+let doiVao=()=>{};
+let doiRa=()=>{};
+let tiepUng=()=>{};

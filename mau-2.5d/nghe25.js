@@ -35,10 +35,11 @@ const CAYNEN=L=>`<svg class="nen28" viewBox="0 0 100 100" preserveAspectRatio="n
 const viet=t=>t.replace(/SPD/g,'Tốc độ').replace(/DEF/g,'Thủ').replace(/ATK/g,'Công').replace(/INT/g,'Trí lực').replace(/HP/g,'máu').replace(/ < /g,' dưới ').replace(/ > /g,' trên ');
 const skNut=(id,cls,at='')=>{ const s=DB.skillById[id]; return `<button class="qua28 ${tone(id)?'dk2':''} ${cls}" ${at} aria-label="${s.name}">${id==='tackle'?ICO.nam:glyphSVG(id)}</button>` };
 TRANG.skill=()=>{
-  const p=S.pet; learnable(p).forEach(s=>p.skills.includes(s.id)||p.skills.push(s.id)); if(!p.equipped.length) refreshSkills(p); const dem={}, n=skillSlots(p), evo=p.stage==='evo', cu=evo?chieu(p):null; if(!NG.sel||(NG.sel!=='ult'&&!learnableAll(p).includes(NG.sel))) NG.sel=p.equipped[0];
+  const p=S.pet; learnable(p).forEach(s=>p.skills.includes(s.id)||p.skills.push(s.id)); if(!p.equipped.length) refreshSkills(p); const dem={}, n=skillSlots(p), evo=p.stage==='evo', cu=evo?chieu(p):null; if(!NG.sel||(NG.sel!=='ult'&&!AN[NG.sel]&&!learnableAll(p).includes(NG.sel))) NG.sel=p.equipped[0];
   const nut=s=>{ const g=s.species==='all'?'chung':'rieng', k=g+s.stage, v=(VITRI[g][s.stage]||[])[dem[k]=(dem[k]||0)]; dem[k]++; if(!v) return ''; canh.push(v); const co=p.skills.includes(s.id), mang=p.equipped.includes(s.id); return `<span style="left:${v[0]}%;top:${v[1]}%">${skNut(s.id,(co?'':'khoa')+(mang?' mang':'')+(NG.sel===s.id?' on':''),`data-so="sk" data-v="${s.id}"`)}${co?'':`<i>${ICO.o_khoa}</i>`}</span>` };
   const canh=[], qua=learnableAll(p).map(id=>nut(DB.skillById[id])).join(''), cay=`<div class="cay28">${CAYNEN(canh)}<span class="ngon28" style="left:50%;top:11%"><button class="qua28 ult28 ${evo?'':'khoa'} ${NG.sel==='ult'?'on':''}" data-so="sk" data-v="ult" aria-label="Chiêu cuối">${evo?ICO[cu.ic]:ICO.star}</button>${evo?'':`<i>${ICO.o_khoa}</i>`}</span>${qua}</div>`;
-  const o=`<div class="o28">${times(4,i=>{ const id=p.equipped[i]; return i>=n?`<span class="qua28 trong khoa">${ICO.o_khoa}</span>`:id?skNut(id,(NG.sel===id?'on ':'')+(NG.doi?'doi28':''),`data-so="o" data-v="${i}"`):`<span class="qua28 trong">${ICO.plus||''}</span>` })}</div>`;
+  const o=`<div class="o28">${times(4,i=>{ const id=p.equipped[i]; return i>=n?`<span class="qua28 trong khoa">${ICO.o_khoa}</span>`:id?skNut(id,(NG.sel===id?'on ':'')+(NG.doi?'doi28':''),`data-so="o" data-v="${i}"`):`<span class="qua28 trong">${ICO.plus||''}</span>` })}${anO(p)}</div>`; const an_=AN[NG.sel]&&anTrang(p);
+  if(an_) return [an_[0],`<div class="dau28"><img src="${svgPetNho(p)}" alt="">${o}</div>${an_[1]}`];
   let ct; if(NG.sel==='ult'){ const u=evo&&ultOf(p); ct=evo?`<div class="huy28"><b class="vang">${ICO[cu.ic]}</b></div><h3>${cu.ten}</h3><p>Chiêu cuối của nhánh ${esc25(formName(p))}. Đầy nộ thì tung, luôn mang sẵn.</p><p>${u&&viet(u.desc||'')||''}</p>`:`<h3>Chiêu cuối</h3><p>Mở khi ${esc25(p.name)} tiến hoá. Mỗi nhánh một chiêu riêng.</p>` }
   else { const s=DB.skillById[NG.sel], co=p.skills.includes(s.id), mang=p.equipped.includes(s.id), day=p.equipped.length>=n;
     ct=`<div class="huy28"><b class="${tone(s.id)?'dk2':''}">${s.id==='tackle'?ICO.nam:glyphSVG(s.id)}</b></div><h3>${s.name}</h3><div class="so28">${s.pow>0?`<b>${ICO.swords}${Math.round(s.pow*100)}%</b>`:`<b>${ICO[s.type==='heal'?'heart':'giap']}${s.type==='heal'?'Hồi phục':s.type==='debuff'?'Làm yếu':'Trợ lực'}</b>`}<b>${ICO.gym}${s.cost||0}</b></div><p>${viet(s.desc)}</p><div class="cuoi27">${!co?`<p class="mo28">${ICO.o_khoa}Mở ở giai đoạn ${DB.stages[s.stage].name}</p>`:mang?`<button class="nhan26 dem" data-so="thao" data-v="${s.id}" ${p.equipped.length>1?'':'disabled'}>Cất đi</button>`:NG.doi?`<p class="mo28">Chạm ô muốn thay</p>`:`<button class="nhan26" data-so="lap" data-v="${s.id}">${day?'Thay vào':'Mang theo'}</button>`}</div>` }
@@ -75,7 +76,8 @@ function capQuan(){ DB.sellDrink.capDay=12+(shopLvInfo().cap||0) }
 /* ---------- bấm trong sổ ---------- */
 function ngheBam(b){
   const {so:k,v}=b.dataset, p=S.pet; if(k!=='nang') NG.nang=0; if(k!=='lap'&&k!=='o') NG.doi=false;
-  if(k==='sk'){ NG.sel=v; S_('tap') }
+  if(anTrangBam(k,v)){}
+  else if(k==='sk'){ NG.sel=v; S_('tap') }
   else if(k==='o'){ const i=+v; if(NG.doi){ p.equipped[i]=NG.sel; NG.doi=false; S_('levelup') } else { NG.sel=p.equipped[i]; S_('tap') } LUU.ban=true }
   else if(k==='lap'){ if(p.equipped.length>=skillSlots(p)){ NG.doi=true; S_('nav') } else { p.equipped.push(v); S_('levelup'); LUU.ban=true } }
   else if(k==='thao'){ if(p.equipped.length>1){ p.equipped=p.equipped.filter(x=>x!==v); S_('tap'); LUU.ban=true } }

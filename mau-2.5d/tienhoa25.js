@@ -5,27 +5,31 @@
    ========================================================== */
 const EV25={on:false,busy:false,sel:null,cr:[],pet:null};
 const PATHS=()=>[...DB.lifePath,{id:'hidden',name:'Bí ẩn',col:'#8be0ff',hint:'Chưa ai biết',d:'M8.500 9a3.500 3.500 0 117 0c0 2.500-3.500 2.500-3.500 5.500M12 18v.8'}];
+/* nhánh Bí ẩn: không nhắc tới ở đâu cả cho tới khi pet đủ bốn điều kiện của bản gốc, hoặc người chơi đã gặp dạng đó */
+const duBiAn=p=>p.form==='hidden'||DB.evoRules.find(r=>r.path==='hidden').test({...p,ageDays:ageDays(p)}), gapBiAn=sp=>!!(S.dex&&S.dex[sp+':hidden']);
+const DUONG=()=>EV25.pet&&duBiAn(EV25.pet)?PATHS():DB.lifePath;
+{ const g=DB.traitById.mutagen; if(g) g.desc='Trong người bé có gì đó khác lạ...' }
 const NIGHT={sky:['#1b1b4d','#46368a','#9a5aa8','#f0908a'],h:['#6a5aa0','#574a92','#4a5a86','#3d4a74','#38506a'],tree:['#2c3f5e','#35496a','#263652'],strip:'#3b3560',edge:'#4a3f6c',
   g:['#8a78b0','#6a5a96','#53467e','#3a305e'],disc:'rgba(150,130,200,.55)',fur:['rgba(30,20,70,.22)','rgba(220,200,255,.1)'],grit:['rgba(30,20,70,.35)','rgba(230,215,255,.25)','rgba(120,200,190,.3)'],leaf:['#25506a','#2f6a78','#43928c','#7fd0b0'],fruit:['#b9a4ff','#fff',5],lm:'thong',amb:['star','leaf'],rim:['#3d3566','#5a4f8a'],disk:evoDisk};
 function evoDisk(){
   const N=1100,c=document.createElement('canvas'); c.width=c.height=N; const g=c.getContext('2d'),R=N/2; g.translate(R,R);
   const disc=(r,f)=>{ g.beginPath(); g.arc(0,0,r,0,TAU); g.fillStyle=f; g.fill() }, circ=(r,w,s)=>{ g.lineWidth=w; g.strokeStyle=s; g.beginPath(); g.arc(0,0,r,0,TAU); g.stroke() };
   disc(R-2,'#8d82b8'); for(let r=0;r<3;r++) for(let i=0,n=[22,16,9][r];i<n;i++){ const a=i/n*TAU+r*.2,r1=R*[.97,.74,.5][r],r0=R*[.76,.52,.3][r],b=TAU/n-.02; g.fillStyle=['#a99dd0','#9c90c6','#b5aad8'][(i*7+r)%3]; g.beginPath(); g.arc(0,0,r1,a,a+b); g.arc(0,0,r0,a+b,a,true); g.fill() }
-  disc(R*.3,'#7a6eaa'); circ(R*.3,12,'#ffe9a8'); circ(R*.62,8,'rgba(255,233,168,.8)'); PATHS().forEach((L,i,A)=>{ const a=Math.PI+(i+.5)/A.length*Math.PI; g.strokeStyle=L.col; g.lineWidth=14; g.lineCap='round'; g.beginPath(); g.moveTo(Math.cos(a)*R*.34,Math.sin(a)*R*.34); g.lineTo(Math.cos(a)*R*.9,Math.sin(a)*R*.9); g.stroke(); g.beginPath(); g.fillStyle=L.col; g.arc(Math.cos(a)*R*.62,Math.sin(a)*R*.62,24,0,TAU); g.fill() });
+  disc(R*.3,'#7a6eaa'); circ(R*.3,12,'#ffe9a8'); circ(R*.62,8,'rgba(255,233,168,.8)'); DUONG().forEach((L,i,A)=>{ const a=Math.PI+(i+.5)/A.length*Math.PI; g.strokeStyle=L.col; g.lineWidth=14; g.lineCap='round'; g.beginPath(); g.moveTo(Math.cos(a)*R*.34,Math.sin(a)*R*.34); g.lineTo(Math.cos(a)*R*.9,Math.sin(a)*R*.9); g.stroke(); g.beginPath(); g.fillStyle=L.col; g.arc(Math.cos(a)*R*.62,Math.sin(a)*R*.62,24,0,TAU); g.fill() });
   g.fillStyle='#ffe9a8'; for(let i=0;i<8;i++){ g.save(); g.rotate(i/8*TAU); g.beginPath(); g.moveTo(0,-R*.26); g.lineTo(R*.045,-R*.06); g.lineTo(-R*.045,-R*.06); g.fill(); g.restore() }
   const q=g.createLinearGradient(-R,-R,R,R); q.addColorStop(0,'rgba(255,240,255,.35)'); q.addColorStop(.5,'rgba(255,255,255,0)'); q.addColorStop(1,'rgba(20,10,60,.45)'); disc(R-2,q); return c;
 }
-const crAt=i=>{ const a=(i+.5)/7*Math.PI; return port?{x:-Math.cos(a)*178,z:40-Math.sin(a)*330}:{x:-Math.cos(a)*450,z:90-Math.sin(a)*430} };
+const crAt=i=>{ const a=(i+.5)/DUONG().length*Math.PI; return port?{x:-Math.cos(a)*178,z:40-Math.sin(a)*330}:{x:-Math.cos(a)*450,z:90-Math.sin(a)*430} };
 const GEM='M50 4L84 40 74 116 50 140 26 116 16 40z';
 function gemSVG(L,v){ const id='gm'+L.id, y=140-136*v; return V(100,190,`<clipPath id="${id}"><path d="${GEM}"/></clipPath>`+el_(50,168,42,14,'#3d3566')+bx(8,150,84,20,0,'#5a4f8a')+el_(50,150,42,14,'#9c90c6')+el_(50,150,30,9,L.col,'opacity=".55"')+`<path d="${GEM}" fill="${L.id==='hidden'?'#241c48':'#cfc6ee'}"/><g clip-path="url(#${id})">${bx(0,y,100,140,0,L.col)}${el_(50,y,60,5,'#fff','opacity=".65"')}<path d="M50 4L16 40l10 76 24 24z" fill="#fff" opacity=".22"/><path d="M50 4l34 36-10 76-24 24z" fill="#1a0a3a" opacity=".14"/><path d="M16 40l34 12 34-12M50 52v88" stroke="#fff" stroke-width="2.500" fill="none" opacity=".55"/></g><path d="${GEM}" fill="none" stroke="#fff" stroke-width="3.500" stroke-linejoin="round"/><g transform="translate(22 48) scale(2.350)"><path d="${L.d}" fill="none" stroke="#2a1a4a" stroke-width="4.200" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><path d="${L.d}" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></g>`) }
 const topPath=p=>pickLifePath(p,{...p,ageDays:20});
 function evoCrystals(){
-  const p=EV25.pet, k=port?.55:.95; EV25.cr=PATHS().map((L,i)=>{ const {x,z}=crAt(i); blob(x,z,110*k,60*k,.4); const v=L.id==='hidden'?0:lpVal(L,p); return {L,x,z,el:hot(bill(gemSVG(L,v),100*k,190*k,x,z,0,'gem25'),'cry'+i)} }); evoMark();
+  const p=EV25.pet, k=port?.55:.95; EV25.cr=DUONG().map((L,i)=>{ const {x,z}=crAt(i); blob(x,z,110*k,60*k,.4); const v=L.id==='hidden'?1:lpVal(L,p); return {L,x,z,el:hot(bill(gemSVG(L,v),100*k,190*k,x,z,0,'gem25'),'cry'+i)} }); evoMark();
 }
 const evoMark=()=>EV25.cr.forEach(c=>{ c.el.classList.toggle('on',EV25.sel===c.L.id); c.el.classList.toggle('mo',EV25.pet.stage==='baby'||EV25.pet.stage==='teen') });
 function evoScene(){ scene(); evoCrystals() }
 /* số liệu nuôi của pet mẫu: mỗi con nghiêng về một đường khác nhau */
-function evoSeed(p){ const f=DEMO[p.species]?DEMO[p.species][0]:'care', r=()=>rnd(.15,.6), k=id=>id===f?.96:r(); Object.assign(p.hist,{feed:Math.round(160*k('care')),play:0,clean:0,sleep:0,pat:0,train:Math.round(40*k('battle')),win:0,explore:Math.round(30*k('mind')),trip:Math.round(25*k('explorer')),quest:Math.round(60*k('worker'))}); p.care.mental=90; p.bond=Math.round(100*k('soul')); p.born=Date.now()-14*864e5 }
+function evoSeed(p){ const f=DEMO[p.species]?DEMO[p.species][0]:'care', r=()=>rnd(.15,.6), k=id=>id===f?.96:r(); Object.assign(p.hist,{feed:Math.round(160*k('care')),play:0,clean:0,sleep:0,pat:0,train:Math.round(40*k('battle')),win:0,explore:Math.round(30*k('mind')),trip:Math.round(25*k('explorer')),quest:Math.round(60*k('worker'))}); p.care.mental=Math.max(p.care.mental,90); p.bond=Math.max(p.bond||0,Math.round(100*k('soul'))); p.born=Math.min(p.born,Date.now()-14*864e5) }
 function evoSet(p){
   EV25.pet=p; EV25.busy=false; setPet('A',p,port?1:1.2); Object.assign(U.A,{x:0,z:40,y:0}); face(U.A,'ok'); EV25.sel=p.stage==='adult'||p.stage==='evo'?topPath(p):null; evoScene(); evoSign(); evoBtn();
 }
@@ -33,9 +37,9 @@ const evoBtn=()=>{ const g=$q('.go'); if(g) g.innerHTML=ICO.lon };
 function evoSign(){ const e=$q('.sign'), L=PATHS().find(l=>l.id===EV25.sel); e.style.visibility=L?'':'hidden'; if(L){ e.innerHTML=`<svg viewBox="0 0 24 24"><path d="${L.d}" fill="none" stroke="${L.col}" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${L.name}</b>`; e.dataset.t='Con đường '+L.name; e.dataset.d=L.hint } }
 /* bé mới nở thì nuôi tiếp chính nó; còn lại dùng pet đang chọn, lùi về lúc trưởng thành */
 function evoStart(sp){
-  if(!sp&&(S.pet.stage==='baby'||S.pet.stage==='teen')) return S.pet; const p=demoPet(sp||me); if(!sp&&MINE[me]) p.dna=MINE[me].dna; p.stage='adult'; p.form=null; evoSeed(p); return p;
+  if(!sp&&S.pet.stage!=='evo') return S.pet; const p=sp?demoPet(sp):JSON.parse(JSON.stringify(S.pet)); p.stage='adult'; p.form=null; if(!p.hist.quest) evoSeed(p); return p;
 }
-function evoOpen(){ EV25.on=true; TH=NIGHT; backdrop(); U.B.pet=null; U.B.el.style.display='none'; U.B.sh.style.opacity=0; const p=evoStart(); if(p.stage==='baby'&&!p.hist.quest) evoSeed(p); evoSet(p) }
+function evoOpen(){ EV25.on=true; TH=NIGHT; const p=EV25.pet=evoStart(); backdrop(); U.B.pet=null; U.B.el.style.display='none'; U.B.sh.style.opacity=0; if(!p.hist.quest) evoSeed(p); evoSet(p) }
 function evoSel(i){
   const c=EV25.cr[i], u=U.A; if(EV25.busy||!c) return; if(EV25.pet.stage==='baby'||EV25.pet.stage==='teen'){ S_('nav'); return } if(EV25.sel===c.L.id){ evoGo(); return }
   EV25.sel=c.L.id; evoMark(); evoSign(); S_('mem'); glow({x:c.x,y:-90,z:c.z+10},c.L.col,150,420); stream(c,u,8); tw(u,{y:-30,sx:.95,sy:1.06},130).then(()=>tw(u,{y:0,sx:1,sy:1},150,'in'));
@@ -60,7 +64,7 @@ async function evoGo(){
   Object.assign(p,{stage:nw.stage,form:nw.form,level:nw.level}); try{ refreshSkills(p) }catch(_){} if(DEMO[p.species]){ p.skills=DEMO[p.species][1].slice(); p.equipped=p.skills.slice() } gapPet(p); reshape(p); u.body.style.filter=''; u.sx=u.sy=.5; face(u,'happy'); flash=1; bump(grow?10:22); S_('hatch'); add({k:'lines',life:700}); burst(mid(u),pic('star'),grow?8:16,460,30); tw(u,{sx:1,sy:1},360,'back');
   if(!grow){ await evoFx[form](u,col); if(!live()) return } await tw(u,{y:0,rot:0,x:0,z:40},240,'in'); if(!live()) return; dust(u,14); bump(14); ring(u.x,u.z,col,320,700,28); tw(u,{sx:1.26,sy:.74},80).then(()=>tw(u,{sx:1,sy:1},380,'back')); S_('win'); dimTo(.4,500);
   if(!grow){ title(`<span style="color:${light(col)?col:'#fff'}">${formName(p)}</span>`); const ul=ultOf(p); $q('.loot').innerHTML=`<span>${ICO.up}<b>+${Math.max(0,petPower(p)-pw0)}</b></span>`+(ul?`<span class="ten25">${ICO[chieu(p).ic]}<b>${chieu(p).ten}</b></span>`:''); $q('.loot').classList.add('on'); MINE[p.species]=p; me=p.species; S.pet=p }
-  else if(p.stage==='adult'){ evoSeed(p); EV25.sel=topPath(p); evoSign(); evoScene() } evoMark();
+  else if(p.stage==='adult'){ if(!p.hist.quest) evoSeed(p); EV25.sel=topPath(p); evoSign(); evoScene() } evoMark();
   for(let j=0;j<2;j++){ await tw(u,{y:-46},150); await tw(u,{y:0},140,'in') } if(!live()) return; await sleep(grow?200:2500); if(!live()) return; title(); $q('.loot').classList.remove('on'); face(u,'ok'); dimTo(0,500); camTo({},700); root.classList.remove('le25'); pickDock(); evoBtn(); EV25.busy=false;
 }
 /* mỗi con đường một màn ra mắt */

@@ -45,7 +45,7 @@ const phaDuoc=r=>Object.entries(r.mats).every(([k,n])=>haveMat(k)>=n);
 const khachAnh=(g,m)=>g.im[m]||(g.im[m]=svgImg(petSVG(g.p,m,'kh'),300,300));
 const bongAnh=r=>svgImg(V(120,132,`<path d="M10 6h100q8 0 8 8v88q0 8-8 8H72l-12 18-12-18H10q-8 0-8-8V14q0-8 8-8z" fill="#fffbe9" stroke="#5a2c18" stroke-width="4"/><svg x="17" y="10" width="86" height="98" viewBox="0 0 100 120">${inner(lySVG(r))}</svg>`),240,264);
 function khachDung(g,i){
-  host=null; g.e=hot(imb(khachAnh(g,g.m),186,186,g.x,g.z,0,'khach25'),'khach'+i); g.b=hot(imb(bongAnh(g.r),86,95,g.x,g.z+4,0,'bong25'),'khach'+i); g.t=pl(74,10,'none','#5a2c18','<i></i>','kien25'); khachVe(g,i);
+  host=HM.rm[1]; g.e=hot(imb(khachAnh(g,g.m),186,186,g.x,g.z,0,'khach25'),'khach'+i); g.b=hot(imb(bongAnh(g.r),86,95,g.x,g.z+4,0,'bong25'),'khach'+i); g.t=pl(74,10,'none','#5a2c18','<i></i>','kien25'); host=null; khachVe(g,i);
 }
 function khachVe(g,i){
   const y=g.y, on=g.st==='ngoi', s=BA.sel===i&&!BA.me&&on?1.14:1; g.e.style.transform=`translate3d(${g.x-93}px,${F0()-y-172+(g.st==='vao'||g.st==='ra'?-Math.abs(Math.sin(T/90))*16:0)}px,${g.z}px)`;
@@ -105,7 +105,7 @@ function banTick(ms){
   if((BA.ct+=ms*satGuests())>2600){ BA.ct=0; const i=BA.g.indexOf(null); if(i>=0) khachVao(i); if(!BA.me&&donNay()&&T-BA.cho>7000&&!BA.busy&&!$q('.goi26')) homeDock() }
 }
 /* pet uống ly mang theo rồi mới đánh; trang bị cộng chí mạng và miễn nhiễm theo bộ */
-function truocTran(o={},tang=1){ const g=gearBonus(), d=drinkOpt(tang); return Object.assign({team:teamPets()},o,d,{gearCrit:g.crit,gearCleanse:g.cleanse}) }
+function truocTran(o={},tang=1){ const g=gearBonus(), d=drinkOpt(tang); return Object.assign({team:coDoi()?teamPets():[]},o,d,{gearCrit:g.crit,gearCleanse:g.cleanse}) }
 function sauTran(won){ thangTran(won); consumeGear(won); if(S.drink&&Math.random()>=shopPerks().recipe) consumeDrink() }
 /* đồ của người chơi không được cộng cho đối thủ: tạm cởi khi tính sức của con khác */
 function khongDo(f){ const g=gearState(), e=g.equip; g.equip={weapon:null,armor:null,shield:null,cloak:null}; try{ return f() } finally{ g.equip=e } }

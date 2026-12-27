@@ -29,7 +29,7 @@ function relight(u){ if(!u.pet) return; const e=u.art.base, dir=u.side==='A'?1:-
 function lampDraw(c,S0){
   if(!gl_){ gl_=document.createElement('canvas'); gl_.width=gl_.height=128; const g=gl_.getContext('2d'), q=g.createRadialGradient(64,64,0,64,64,64); q.addColorStop(0,'rgba(255,214,130,.95)'); q.addColorStop(.25,'rgba(255,170,80,.42)'); q.addColorStop(1,'rgba(255,130,40,0)'); g.fillStyle=q; g.fillRect(0,0,128,128) }
   const n=outdoor()?clamp01((SUN.n-.15)*1.3):0; let used=false;
-  if(n>.02){ c.globalCompositeOperation='lighter'; LIGHTS.forEach((l,i)=>{ const q=proj(l.x,l.y,l.z), r=l.r*q.k; if(q.x<-r||q.x>W+r) return; used=true; const f=n*(l.a||.8)*(.93+.07*Math.sin(T/90+i*2.3)); c.setTransform(S0,0,0,S0*(l.f||1),q.x*S0,q.y*S0); c.globalAlpha=f; c.drawImage(gl_,-r,-r,r*2,r*2) }); c.globalCompositeOperation='source-over';
+  if(n>.02){ c.globalCompositeOperation='lighter'; LIGHTS.forEach((l,i)=>{ if(HM.on&&xaPhong(l.x)) return; const q=proj(l.x,l.y,l.z), r=l.r*q.k; if(q.x<-r||q.x>W+r) return; used=true; const f=n*(l.a||.8)*(.93+.07*Math.sin(T/90+i*2.3)); c.setTransform(S0,0,0,S0*(l.f||1),q.x*S0,q.y*S0); c.globalAlpha=f; c.drawImage(gl_,-r,-r,r*2,r*2) }); c.globalCompositeOperation='source-over';
     if(SUN.t>.7){ used=true; const x=W*(1.02-(SUN.t-.7)/.3*.9), y=H*(HM.on?.09:.15); c.setTransform(S0,0,0,S0,x*S0,y*S0); c.globalAlpha=n; const g=c.createRadialGradient(0,0,20,0,0,90); g.addColorStop(0,'rgba(200,220,255,.55)'); g.addColorStop(1,'rgba(160,190,255,0)'); c.fillStyle=g; c.fillRect(-90,-90,180,180); c.fillStyle='#f4f7ff'; c.beginPath(); c.arc(0,0,27,0,TAU); c.fill(); c.fillStyle='rgba(170,190,230,.55)'; for(const [a,b,r] of [[-8,-6,6],[9,4,4],[-3,11,3.5]]){ c.beginPath(); c.arc(a,b,r,0,TAU); c.fill() } } }
   return used;
 }

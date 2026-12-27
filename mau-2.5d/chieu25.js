@@ -143,7 +143,7 @@ const chieu=p=>{ const f=p.form||'battle', sp=CHIEU[p.species]?p.species:'beano'
 /* ---------- thử chiêu: xem cả 7 chiêu của con đang chọn mà không cần đánh đầy nộ ---------- */
 let thu25=false;
 const NHANH=Object.keys(DB.ult);
-function thuDock(){ const p=U.A.pet; $q('.pick25').innerHTML=`<button class="pk lui25" data-thu="lui" aria-label="Về chọn pet">${ICO.again}</button>`+NHANH.map(f=>{ const h=chieu({species:p.species,form:f}); return `<button class="pk ch25 ${p.form===f?'on':''}" data-thu="${f}" data-t="${h.ten}" data-d="${DB.ult[f].desc}" aria-label="Thử chiêu ${h.ten}">${ICO[h.ic]}</button>` }).join('') }
+function thuDock(){ const p=U.A.pet; $q('.pick25').innerHTML=`<button class="pk lui25" data-thu="lui" aria-label="Về chọn pet">${ICO.again}</button>`+NHANH.filter(f=>f!=='hidden'||gapBiAn(p.species)).map(f=>{ const h=chieu({species:p.species,form:f}); return `<button class="pk ch25 ${p.form===f?'on':''}" data-thu="${f}" data-t="${h.ten}" data-d="${DB.ult[f].desc}" aria-label="Thử chiêu ${h.ten}">${ICO[h.ic]}</button>` }).join('') }
 async function thuChieu(f){
   if(f==='lui'){ if(!fighting){ thu25=false; pickDock() } return } if(fighting) return; const my=seq;
   fighting=true; if(U.A.down||U.B.down||U.A.wasDown){ fighting=false; choose(me); fighting=true; await sleep(420) }

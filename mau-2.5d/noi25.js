@@ -76,4 +76,4 @@ function choBam(k,v){
   if(k==='xem'){ HM.z=ZONES.findIndex(z=>z.id===NOI[v][0]); setMode('home'); setTimeout(()=>noiCham(v),500) }
 }
 /* khung lễ treo ở mép trên khi ở nhà */
-function khungVe(){ const e=$q('.khung25'), A=S.frame&&FRAME_ART[S.frame]; e.innerHTML=A?leAnh(S.frame):'' }
+function khungVe(){ const e=$q('.khung25'), A=S.frame&&FRAME_ART[S.frame]; e.innerHTML=A?leAnh(S.frame)+leRoi(S.frame):'' }

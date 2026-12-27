@@ -2,7 +2,7 @@
    SỔ CỦA QUÁN: cuốn sổ mở hai trang. Sổ sưu tầm (pet, công thức, thẻ tri thức, thành tựu, chuồng)
    và bảng việc (hành trình, việc ngày, tuần, tháng, kỳ ngộ). Dữ liệu và luật thưởng: của bản gốc.
    ========================================================== */
-{ const d0=dexEntries, ten=(sp,f)=>formName({species:sp,form:f}); dexEntries=()=>{ const L=d0(), co=new Set(L.map(e=>e.key)); DB.speciesList.forEach(sp=>NHANH.forEach(f=>{ if(!co.has(sp+':'+f)) L.push({key:sp+':'+f,sp,label:ten(sp,f),form:f,stage:'evo'}) })); return L } }
+{ const d0=dexEntries, ten=(sp,f)=>formName({species:sp,form:f}); dexEntries=()=>{ const L=d0(), co=new Set(L.map(e=>e.key)); DB.speciesList.forEach(sp=>NHANH.forEach(f=>{ if(!co.has(sp+':'+f)) L.push({key:sp+':'+f,sp,label:ten(sp,f),form:f,stage:'evo'}) })); return L.filter(e=>e.form!=='hidden'||S.dex[e.key]) } }
 const SO={on:false,loai:'so',tab:'pet',sp:'beano',sel:'',vi:'chua',ly:'',vung:'caonguyen',xoa:0,mo:null};
 const OSO='stroke="#5a2c18" stroke-width="1.700" stroke-linejoin="round" stroke-linecap="round"', v24=s=>`<svg viewBox="0 0 24 24">${s}</svg>`;
 Object.assign(ICO,{
@@ -108,4 +108,4 @@ function soBam(b){
   soVe();
 }
 /* mở hộp bí ẩn: hộp lắc, bật nắp, quà bay ra */
-function moHop(i){ const st=encState(), kind=st.boxes[i]; if(!kind) return; st.boxes.splice(i,1); const L=rollBox(kind), d=document.createElement('div'); d.className='mohop26'; d.innerHTML=`<button data-so="dong" aria-label="Nhận quà"><div class="h26">${boxArt(kind)}</div><div class="q26">${L.map((q,j)=>`<span style="--d:${.75+j*.14}s"><i>${q.ic}</i><b>${q.q}</b></span>`).join('')}</div></button>`; $q('.so25').append(d); S_('mem'); setTimeout(()=>S_('levelup'),720); d.onclick=ev=>{ ev.stopPropagation(); d.remove(); soVe() }; LUU.ban=true }
+function moHop(i){ const st=encState(), kind=st.boxes[i]; if(!kind) return; st.boxes.splice(i,1); const L=rollBox(kind), d=document.createElement('div'); d.className='mohop26'; d.innerHTML=`<button data-so="dong" aria-label="Nhận quà"><div class="h26">${boxArt(kind)}</div><div class="q26">${L.map((q,j)=>`<span style="--d:${.75+j*.14}s"><i>${q.ic}</i><b>${q.q}</b></span>`).join('')}</div></button>`; $q('.so25').append(d); S_('mem'); setTimeout(()=>S_('levelup'),720); const an=anRoi(kind); d.onclick=ev=>{ ev.stopPropagation(); d.remove(); an?anHien(an):soVe() }; LUU.ban=true }
