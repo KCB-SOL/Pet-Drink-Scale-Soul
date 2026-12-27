@@ -19,8 +19,8 @@ function ngayMoi(){
   if(S.questW.key!==weekKey()){ S.questW={key:weekKey(),prog:{},done:[]}; doi=true } if(S.questM.key!==monthKey()){ S.questM={key:monthKey(),prog:{},done:[]}; doi=true } if(doi) LUU.ban=true; return doi;
 }
 save=()=>{ LUU.ban=true };
-function luuTick(ms){ LUU.phut=(LUU.phut||0)+ms; if(LUU.phut>=60000){ LUU.phut-=60000; statsOf().minutes++; ngayMoi(); simulate(S.pet,1/60); if(HM.on&&!HM.busy) gauges() } if((LUU.t+=ms)>4000&&!fighting){ LUU.t=0; luuGhi(); if(HM.on) baoViec() } }
+function luuTick(ms){ LUU.phut=(LUU.phut||0)+ms; if(LUU.phut>=60000){ LUU.phut-=60000; statsOf().minutes++; ngayMoi(); simulate(S.pet,1/60); if(HM.on&&!HM.busy) gauges() } if((LUU.t+=ms)>4000&&!fighting){ LUU.t=0; luuGhi(); kyRa(); if(HM.on) baoViec() } }
 addEventListener('pagehide',luuGhi); document.addEventListener('visibilitychange',()=>{ if(document.hidden) luuGhi() });
 /* ghi vào sổ: gặp dạng nào của loài nào, bậc hiếm cao nhất */
 function gapPet(p){ if(!p||!DB.species[p.species]) return false; const k=dexKey(p), moi=!S.dex[k]; if(moi){ S.dex[k]=1; S.coin+=DB.dexNewEntryCoin; checkPerks() } noteRarity(p); LUU.ban=true; return moi }
-function thangTran(won){ if(!won) return; S.stats.wins=(S.stats.wins||0)+1; S.pet.hist.win=(S.pet.hist.win||0)+1; evTick('win') }
+function thangTran(won){ if(!won) return; S.stats.wins=(S.stats.wins||0)+1; S.pet.hist.win=(S.pet.hist.win||0)+1; evTick('win'); if(mode==='boss') S.haBoss=1 }

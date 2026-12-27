@@ -29,9 +29,9 @@ const lyDo=p=>{ const w=breedOk(p); return w?w.replace('chưa Trưởng thành',
 function doiUI(){
   const lai=TD.tab==='lai', T=teamClean(), e=$q('.side'), d=$q('.pick25'), cong=teamPets().reduce((s,p)=>s+Math.round(petPower(p)*DB.team.statShare),0); e.className='side doi28';
   e.innerHTML=`<button data-doi="doi" class="${lai?'':'on'}">${ICO.doi}<b>Tổ đội</b></button><button data-doi="lai" class="${lai?'on':''}">${ICO.heart}<b>Lai tạo</b></button>`;
-  $q('.sign').dataset.t=lai?'Lai tạo':'Tổng sức mạnh'; $q('.sign').dataset.d=''; const why=lai?(lyDo(S.pet)&&S.pet.name+': '+lyDo(S.pet))||(TD.b&&lyDo(TD.b)&&TD.b.name+': '+lyDo(TD.b)):'';
-  $q('.sign').innerHTML=lai?`${ICO.heart}<b>${why||(TD.b?'Chạm bình để lắc':'Chọn bạn cho '+esc25(S.pet.name))}</b>`:`${ICO.swords}<b>${petPower(S.pet)}</b>${cong?`<b class="cong27">+${cong}</b>`:''}`;
-  d.classList.remove('off'); const y=d.scrollLeft; d.innerHTML=khoPet().map(p=>{ const on=lai?p===TD.b:T.includes(p.id), l=lai&&lyDo(p); return `<button class="pk ${on?'on':''} ${l?'mo27':''}" data-doi="p" data-v="${esc25(p.id)}" aria-label="${esc25(p.name)}"><img src="${svgPetNho(p)}" alt="">${l?`<em>${l.startsWith('Gắn')?ICO.heart+l.slice(7):ICO.baby||l}</em>`:''}</button>` }).join('')+(lai?`<button class="go lac28" data-doi="lac" ${TD.b&&!why?'':'disabled'} aria-label="Lắc bình lai tạo">${ICO.heart}</button>`:''); d.scrollLeft=y;
+  $q('.sign').dataset.t=lai?'Lai tạo':'Tổng sức mạnh'; $q('.sign').dataset.d=''; const why=lai?(lyDo(S.pet)&&S.pet.name+': '+lyDo(S.pet))||(TD.b&&lyDo(TD.b)&&TD.b.name+': '+lyDo(TD.b)):'', het=lai&&daLai();
+  $q('.sign').innerHTML=lai?`${het?ICO.mai32:ICO.heart}<b>${het?'Hôm nay lai rồi, mai có lượt mới':why||(TD.b?'Chạm bình để lắc':'Chọn bạn cho '+esc25(S.pet.name))}</b>`:`${ICO.swords}<b>${petPower(S.pet)}</b>${cong?`<b class="cong27">+${cong}</b>`:''}`;
+  d.classList.remove('off'); const y=d.scrollLeft; d.innerHTML=khoPet().map(p=>{ const on=lai?p===TD.b:T.includes(p.id), l=lai&&lyDo(p); return `<button class="pk ${on?'on':''} ${l?'mo27':''}" data-doi="p" data-v="${esc25(p.id)}" aria-label="${esc25(p.name)}"><img src="${svgPetNho(p)}" alt="">${huyF(p)}${l?`<em>${l.startsWith('Gắn')?ICO.heart+l.slice(7):ICO.baby||l}</em>`:''}</button>` }).join('')+(lai?`<button class="go lac28" data-doi="lac" ${TD.b&&!why&&!het?'':'disabled'} aria-label="Lắc bình lai tạo">${ICO.heart}</button>`:''); d.scrollLeft=y;
 }
 function doiBam(k,v){
   if(TD.busy) return; if(k==='doi'||k==='lai'){ TD.tab=k; S_('nav'); doiCanh(); doiUI(); return }
@@ -45,16 +45,16 @@ function doiBam(k,v){
 }
 /* lắc bình: hai con nhảy vào, bình lắc, con mới bật ra */
 async function laiTao(){
-  const a=S.pet, b=TD.b, sq=seq; if(TD.busy||!b||breedOk(a)||breedOk(b)) return; TD.busy=true; $q('.pick25').classList.add('off'); const [ea,eb]=[TD.e.find(e=>e.dataset.h==='me'),TD.e.find(e=>e.dataset.h==='bo')], A={k:0};
+  const a=S.pet, b=TD.b, sq=seq; if(TD.busy||!b||daLai()||breedOk(a)||breedOk(b)) return; TD.busy=true; $q('.pick25').classList.add('off'); const [ea,eb]=[TD.e.find(e=>e.dataset.h==='me'),TD.e.find(e=>e.dataset.h==='bo')], A={k:0};
   const nhay=async(e,x)=>{ const o={t:0}, im=e.firstElementChild; const ve=()=>{ im.style.transform=`translate(${-x*o.t}px,${-Math.sin(Math.PI*Math.min(1,o.t))*190-o.t*120}px) scale(${1-o.t*.75})` }; TD.k=ve; const go=tw(o,{t:1},620,'in'); S_('nav'); await go; ve(); e.style.opacity=0; TD.k=null; for(let i=0;i<6;i++) add({k:'puff',x:rnd(-30,30),y:-TRAY-210,z:40,vy:-60,c:'#fff',s:26,life:420}) };
   await nhay(ea,-240); if(seq!==sq) return; await nhay(eb,240); if(seq!==sq) return; const im=TD.binh; im.classList.add('lac27'); S_('mem');
   for(let n=0;n<7;n++){ for(let j=0;j<4;j++) add({img:pic(j%2?'heart':'star'),x:rnd(-90,90),y:-TRAY-rnd(60,230),z:60,vy:-rnd(50,120),vx:rnd(-50,50),s:rnd(16,32),life:800}); S_('tap'); bump(3+n); await sleep(210); if(seq!==sq) return }
-  im.classList.remove('lac27'); flash=.6; S_('levelup'); const c=breedPair(a,b), doi_=(S.stash||[]).find(p=>p.name===c._twin&&p.parents&&p.parents[0]===a.id); S.stash=S.stash||[]; S.stash.push(c); gapPet(c); if(doi_) gapPet(doi_); S.stats.bestGen=Math.max(S.stats.bestGen||0,c.gen||0); LUU.ban=true;
+  im.classList.remove('lac27'); flash=.6; S_('levelup'); S.laiNgay=today(); const c=breedPair(a,b), doi_=(S.stash||[]).find(p=>p.name===c._twin&&p.parents&&p.parents[0]===a.id); S.stash=S.stash||[]; S.stash.push(c); gapPet(c); if(doi_) gapPet(doi_); S.stats.bestGen=Math.max(S.stats.bestGen||0,c.gen||0); LUU.ban=true;
   glow({x:0,y:-TRAY-160,z:60},RAR[c.rarity][0],320,700); burst({x:0,y:-TRAY-170,z:60},pic('heart'),18,300,26); sparks({x:0,y:-TRAY-170,z:60},'#fff',24); await sleep(360); if(seq!==sq) return; conRa(c,a,b,doi_); TD.busy=false; TD.b=null;
 }
 function conRa(c,a,b,d2){
   const e=document.createElement('div'); e.className='con27'; e.style.setProperty('--h',RAR[c.rarity][0]); const tr=(c.traits||[]).map(t=>DB.traitById[t]).filter(Boolean), mem=(c.inherited||[]).length;
-  e.innerHTML=`<button data-doi="dong" aria-label="Xong"><div><div class="nha27"><img src="${svgPetNho(a)}" alt="">${ICO.heart}<img src="${svgPetNho(b)}" alt=""></div><div class="hai28">${[c,d2].filter(Boolean).map(p=>`<img class="moi27" src="${petTo(p,'happy')}" alt="">`).join('')}</div></div><div><h3>${esc25(c.name)}${d2?' và '+esc25(d2.name):''}</h3><p>${times(rarIx(c.rarity)+1,()=>ICO.star)}<b>${DB.rarityById[c.rarity].name}</b></p><p>${ICO.gen}Đời ${c.gen||0}${c.genBonus?`<b class="cong27">+${Math.round(c.genBonus*100)}% tiềm năng</b>`:''}</p>${tr.length?`<p>${tr.map(t=>`<i>${t.name}</i>`).join('')}</p>`:''}${mem?`<p>${ICO.so}Mang theo ${mem} ký ức của bố mẹ</p>`:''}</div></button>`; root.append(e); S_('coin');
+  e.innerHTML=`<button data-doi="dong" aria-label="Xong"><div><div class="nha27"><img src="${svgPetNho(a)}" alt="">${ICO.heart}<img src="${svgPetNho(b)}" alt=""></div><div class="hai28">${[c,d2].filter(Boolean).map(p=>`<img class="moi27" src="${petTo(p,'happy')}" alt="">`).join('')}</div></div><div><h3>${esc25(c.name)}${d2?' và '+esc25(d2.name):''}</h3><p>${times(rarIx(c.rarity)+1,()=>ICO.star)}<b>${DB.rarityById[c.rarity].name}</b></p><p>${huyF(c)}${c.genBonus?`<b class="cong27">+${Math.round(c.genBonus*100)}% tiềm năng</b>`:''}</p>${tr.length?`<p>${tr.map(t=>`<i>${t.name}</i>`).join('')}</p>`:''}${mem?`<p>${ICO.so}Mang theo ${mem} ký ức của bố mẹ</p>`:''}</div></button>`; root.append(e); S_('coin');
 }
 /* pet phụ trong trận: xem linh hồn hỗ trợ ở an25.js */
 let doiVao=()=>{};
