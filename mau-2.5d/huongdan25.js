@@ -40,7 +40,7 @@ function hdTick(ms){
   if(fighting!==HD.danh){ HD.danh=fighting; if(!fighting) HD.tran++ } if(!hdDang()||(HD.t+=ms)<130) return; HD.t=0;
   const i=S.tut.step, b=BUOC[i], n=b.dem(); if(HD.buoc!==i){ HD.buoc=i; HD.n=n } if(n>HD.n){ S.tut.step++; HD.buoc=-1; LUU.ban=true; S_('levelup'); hdVe(null); HD.t=-900; if(S.tut.step>=BUOC.length) S.tut.done=true; return } HD.n=n;
   const di=HM.on&&!BA.on&&Math.abs(U.A.x-HD.x)>3; HD.x=U.A.x; /* đang đi thì cất bàn tay cho đỡ che */
-  if(di||fighting||HM.busy||root.classList.contains('xoay')||root.classList.contains('le25')||+($q('.fade').style.opacity||0)>0){ hdVe(null); return }
+  if(LT.on||EG.dau||di||fighting||HM.busy||root.classList.contains('xoay')||root.classList.contains('le25')||+($q('.fade').style.opacity||0)>0){ hdVe(null); return }
   /* đi lạc sang màn khác thì chỉ đường về nhà */
   let t; if(SO.on) t=$q('.ve26'); else if(BA.on&&!b.ban) t=$q('.lui26'); else if(mode!=='home'&&mode!==b.o) t=AD.on||EG.busy||EV25.busy?null:troNgan('.modes [data-m=home]'); else t=b.tro(); hdVe(t);
 }

@@ -47,18 +47,18 @@ function eggScene(){
 }
 function eggPaint(){
   EG.nests.forEach((n,i)=>{ const e=slotEgg(i), v=e?eggPct(e):0, key=e?e.id+(v>=1):'0'; n.dial.style.setProperty('--v',Math.round(v*100)); if(key===n.key) return; const was=n.key; n.key=key;
-    n.egg.innerHTML=e?eggSVG(e.type,v>=1?1:0):V(100,130,el_(50,92,24,24,'#fff3dc','opacity=".8"')+'<path d="M50 80v24M38 92h24" stroke="#5a2c18" stroke-width="7" stroke-linecap="round"/>'); n.egg.classList.toggle('ripe',!!e&&v>=1); n.beam.style.opacity=e?1:.25; n.dial.classList.toggle('on',!!e); n.dial.classList.toggle('xong',v>=1);
+    n.egg.innerHTML=e?eggSVG(e.type,v>=1?1:0)+(e.loai?`<img class="loai31" src="${anhLT(e.loai,'adult')}" alt="">`:''):V(100,130,el_(50,92,24,24,'#fff3dc','opacity=".8"')+'<path d="M50 80v24M38 92h24" stroke="#5a2c18" stroke-width="7" stroke-linecap="round"/>'); n.egg.classList.toggle('ripe',!!e&&v>=1); n.beam.style.opacity=e?1:.25; n.dial.classList.toggle('on',!!e); n.dial.classList.toggle('xong',v>=1);
     if(was&&e&&v>=1){ S_('mem'); burst({x:n.x,y:-170*n.k,z:n.z+30},pic('star'),6,160,20) } });
 }
 function eggDock(){
   const st=eggStored(), n=t=>st.filter(e=>e.type===t).length, N=DB.fuseN||5;
-  $q('.rooms').innerHTML=DB.eggs.map(t=>{ const c=n(t.id), nx=DB.eggFuse[t.id]; return `<button class="rm qt25" data-egg="${t.id}" ${c?'':'disabled'} data-t="${t.name}" data-d="ấp ${Math.round(hatchHours(t.id))} giờ" aria-label="Ấp ${t.name}, còn ${c}">${eggSVG(t.id)}<b>${c}</b></button>`+(nx?`<button class="gh5" data-fuse="${t.id}" ${c>=N?'':'disabled'} data-t="Ghép ${N} ${t.name}" data-d="thành 1 ${DB.eggById[nx].name}" aria-label="Ghép ${N} ${t.name}"><b>${N}</b>${ICO.s1}</button>`:'') }).join('');
+  $q('.rooms').innerHTML=`<button class="rm lo31" data-lo="1" data-t="Chọn loài" data-d="xem 6 loài và lộ trình rồi ấp" aria-label="Chọn loài và lộ trình">${ICO.chonbe}</button>`+DB.eggs.map(t=>{ const c=n(t.id), nx=DB.eggFuse[t.id]; return `<button class="rm qt25" data-egg="${t.id}" ${c?'':'disabled'} data-t="${t.name}" data-d="ấp ${Math.round(hatchHours(t.id))} giờ" aria-label="Ấp ${t.name}, còn ${c}">${eggSVG(t.id)}<b>${c}</b></button>`+(nx?`<button class="gh5" data-fuse="${t.id}" ${c>=N?'':'disabled'} data-t="Ghép ${N} ${t.name}" data-d="thành 1 ${DB.eggById[nx].name}" aria-label="Ghép ${N} ${t.name}"><b>${N}</b>${ICO.s1}</button>`:'') }).join('');
 }
 function shelf(){ const e=$q('.side'); e.className='side bosses ke25'; e.innerHTML=EG.got.slice(-5).reverse().map(p=>`<button data-got="${p.id}" style="--c:${RAR[p.rarity][0]}" aria-label="${p.name}, ${DB.rarityById[p.rarity].name}">${petSVG(p,'ok','k')}</button>`).join('') }
 const giveEgg=(t,n=1)=>{ for(let i=0;i<n;i++){ const e={id:uid(),type:t,start:null}; S.eggs.push(e); eggSeen()[e.id]=1 } };
 function eggStock(){ S.eggs=S.eggs||[]; if(eggStored().length) return; giveEgg('common',6); giveEgg('rare',5); giveEgg('ancient',5); giveEgg('golden',2) }
 /* pet đang nuôi đứng cạnh lò xem em mình nở */
-function eggGuest(){ setPet('A',S.pet,port?.62:.8); Object.assign(U.A,port?{x:-140,z:235}:{x:-420,z:120}); U.B.pet=null; U.B.el.style.display='none'; U.B.sh.style.opacity=0 }
+function eggGuest(){ setPet('A',S.pet,port?.62:.8); if(EG.dau){ U.A.el.style.display='none'; U.A.sh.style.opacity=0 } Object.assign(U.A,port?{x:-140,z:235}:{x:-420,z:120}); U.B.pet=null; U.B.el.style.display='none'; U.B.sh.style.opacity=0 }
 function eggOpen(){
   EG.on=true; EG.busy=false; EG.tap=null; EG.hero&&EG.hero.el.remove(); EG.hero=null; TH=GO; backdrop(); eggStock();
   if(!EG.seen){ EG.seen=1; ['rare','ancient'].forEach((t,i)=>{ const e=eggStored().find(x=>x.type===t); e.start=Date.now()-hatchHours(t)*36e5*[1.01,.45][i]; EG.slots[i]=e.id }) }
@@ -85,7 +85,7 @@ async function eggFuse25(type){
 /* ---------- nghi thức nở ---------- */
 async function eggHatch(i){
   const e=slotEgg(i), n=EG.nests[i]; if(EG.busy||!e||eggPct(e)<1) return; EG.busy=true; const my=seq, live=()=>my===seq;
-  const p=makePet({rarity:distPick(eggDist(e))}), lv=rarIx(p.rarity), cols=RAR[p.rarity], out=k=>RAR[DB.rarOrder[k]][0];
+  const p=makePet({rarity:distPick(eggDist(e)),species:e.loai}), lv=rarIx(p.rarity), cols=RAR[p.rarity], out=k=>RAR[DB.rarOrder[k]][0];
   root.classList.add('le25'); const el=document.createElement('div'); el.className='hero25'; el.innerHTML=eggSVG(e.type,0); world2.append(el); n.egg.style.opacity=0;
   const h=EG.hero={el,x:n.x,y:-84*n.k,z:n.z,s:.96*n.k,sx:1,sy:1,rot:0,shk:0}; dimTo(.66,500); camTo({y:-112,d:port?120:210,z:40},700); S_('nav');
   tw(h,{y:-240},300).then(()=>tw(h,{y:0},300,'in')); await tw(h,{x:0,z:110,s:1.7},600,'io'); if(!live()) return; bump(6); dust({x:0,z:110},8); tw(h,{sx:1.14,sy:.86},80).then(()=>tw(h,{sx:1,sy:1},240,'back'));
@@ -95,11 +95,12 @@ async function eggHatch(i){
   h.shk=1.5; for(let k=0;k<=lv;k++){ const c=out(k); paint(3,c); S_(k===lv?'levelup':'mem'); add({k:'rays',...mid_(),z:h.z-20,c:k===5?RAR.mythic:[c],s:230+k*60,life:760,back:1}); glow(mid_(),c,150+k*26,520); ring(h.x,h.z,c,190+k*36,620,14+k*2); bump(3+k*2.4); h.shk=1.5+k*1.1; tw(h,{s:1.7+k*.07,sx:1.1,sy:.92},110).then(()=>tw(h,{sx:1,sy:1},240,'back')); await sleep(k===lv?760:470+k*50); if(!live()) return }
   tw(h,{sx:.8,sy:1.16},170); await sleep(180); if(!live()) return;
   flash=1; bump(14+lv*4); S_('hatch'); burst(mid_(),sprite('vo:'+e.type,shard(e.type),64),18,480,38); el.remove(); EG.hero=null;
-  S.eggs=S.eggs.filter(x=>x.id!==e.id); EG.slots[i]=null; S.stash=S.stash||[]; S.stash.push(p); gapPet(p); S.stats&&(S.stats.hatched=(S.stats.hatched||0)+1); EG.got.push(p);
+  S.eggs=S.eggs.filter(x=>x.id!==e.id); EG.slots[i]=null; S.stash=S.stash||[]; S.stash.push(p); if(e.duong) p.duong=e.duong; p.that=1; gapPet(p); S.stats&&(S.stats.hatched=(S.stats.hatched||0)+1); EG.got.push(p);
   setPet('B',p,port?1.45:1.75); const u=U.B; Object.assign(u,{x:0,z:110,y:-70,sx:.4,sy:.4}); face(u,'happy'); face(U.A,'happy'); tw(u,{sx:.92,sy:1.12,y:-190},260); hatchFx(lv,cols,u); await sleep(280); await tw(u,{y:0},260,'in'); if(!live()) return; dust(u,12); ring(0,110,cols[0],300,640,24); bump(10+lv*2); tw(u,{sx:1.24,sy:.74},80).then(()=>tw(u,{sx:1,sy:1},360,'back')); if(lv>=3) S_('win');
   await sleep(320); if(!live()) return; title(`<span class="sao25">${times(lv+1,()=>ICO.star)}</span><span style="color:${cols[0]}">${DB.rarityById[p.rarity].name}</span>`);
   for(let j=0;j<2;j++){ await tw(u,{y:-44},150); await tw(u,{y:0},140,'in') } tw(U.A,{y:-40},150).then(()=>tw(U.A,{y:0},140,'in')); await new Promise(r=>{ EG.tap=r; sleep(4200).then(r) }); EG.tap=null; if(!live()) return;
-  title(); dimTo(0,400); camTo({},600); face(u,'ok'); await tw(u,{y:-120,x:port?150:460,z:60,sx:.6,sy:.6},420,'io'); if(!live()) return; u.pet=null; u.el.style.display='none'; u.sh.style.opacity=0; shelf(); S_('coin'); n.egg.style.opacity=1; eggStock(); eggDock(); eggPaint(); face(U.A,'ok'); root.classList.remove('le25'); EG.busy=false;
+  title(); if(EG.dau){ root.classList.remove('le25'); EG.busy=false; ltVeNha(p); return }
+  dimTo(0,400); camTo({},600); face(u,'ok'); await tw(u,{y:-120,x:port?150:460,z:60,sx:.6,sy:.6},420,'io'); if(!live()) return; u.pet=null; u.el.style.display='none'; u.sh.style.opacity=0; shelf(); S_('coin'); n.egg.style.opacity=1; eggStock(); eggDock(); eggPaint(); face(U.A,'ok'); root.classList.remove('le25'); EG.busy=false;
 }
 const shard=t=>`<svg viewBox="0 0 16 16"><path d="M2 5l6-4 6 5-3 8-6-1z" fill="${SHELL[t][1]}" stroke="${SHELL[t][2]}"/><path d="M4 5l4-2.500 3 2.500z" fill="#fff" opacity=".7"/></svg>`;
 /* mỗi độ hiếm thêm một tầng hiệu ứng */

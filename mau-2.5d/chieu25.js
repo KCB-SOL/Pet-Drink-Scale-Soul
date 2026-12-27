@@ -140,7 +140,7 @@ ICO.tuyet=`<svg viewBox="0 0 32 32"><path d="M16 3v26M5 9.500l22 13M27 9.500l-22
 /* chiêu của một pet: loài lạ thì mượn bộ Beano */
 const chieu=p=>{ const f=p.form||'battle', sp=CHIEU[p.species]?p.species:'beano', q=CHIEU[sp][f]||CHIEU[sp].battle; return {ten:q[0],c:q[1],c2:q[2],ic:sp+'_'+(CHIEU[sp][f]?f:'battle'),dien:q[4]} };
 
-/* ---------- thử chiêu: xem cả 7 chiêu của con đang chọn mà không cần đánh đầy nộ ---------- */
+/* ---------- thử chiêu: xem các chiêu cuối của con đang chọn mà không cần đánh đầy nộ ---------- */
 let thu25=false;
 const NHANH=Object.keys(DB.ult);
 function thuDock(){ const p=U.A.pet; $q('.pick25').innerHTML=`<button class="pk lui25" data-thu="lui" aria-label="Về chọn pet">${ICO.again}</button>`+NHANH.filter(f=>f!=='hidden'||gapBiAn(p.species)).map(f=>{ const h=chieu({species:p.species,form:f}); return `<button class="pk ch25 ${p.form===f?'on':''}" data-thu="${f}" data-t="${h.ten}" data-d="${DB.ult[f].desc}" aria-label="Thử chiêu ${h.ten}">${ICO[h.ic]}</button>` }).join('') }
