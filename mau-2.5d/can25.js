@@ -89,7 +89,13 @@ async function anMon(v,n){
 /* ---------- mục 23, 25: vé tháp, độ khó, sức thật ---------- */
 const KHO={easy:['Dễ',1],mid:['Vừa',2],hard:['Khó',3]}, KHOA=Object.keys(DB.diff);
 const thapTot=()=>{ TV.best=Math.max(TV.best||0,towerState().best||0); towerState().best=TV.best; towerState().floor=Math.min(110,TV.best+1); return TV.best };
-const thapSuc=f=>{ const g=TV.sucF===f?TV.sucG:(TV.sucF=f,TV.sucG=khongDo(()=>makeFloorFoe(f))), b=g._boss; return Math.round(DB.tower.power(f)*(DB.tower.pressure?DB.tower.pressure(f):1)*(b&&b.mult||1)*DB.diff[diffNow()].mult) };
+/* CÂN LẠI THÁP (30/12/2026). Đo bằng trận mô phỏng: bản cũ có boss và phó boss đòi sức gấp 1,3 tới 2 lần tầng ngay cạnh,
+   còn tầng 65 khó hơn tầng 110. DICH là sức cần để thắng khoảng 8/10 trận sau khi cân, HE là hệ số nhân lên đối thủ để ra đúng mức đó. */
+const HE={5:[.74,140],10:[.64,190],15:[.88,205],20:[.81,285],25:[.92,315],30:[.72,405],35:[.92,440],40:[1.05,480],45:[.62,520],50:[.7,590],55:[.93,630],60:[.97,720],65:[.6,750],70:[.98,850],75:[.82,830],80:[.79,930],85:[1,865],90:[1,935],95:[1.1,790],100:[1,995],105:[1.07,820],110:[1,1110]};
+const thapHe=f=>HE[f]?HE[f][0]:f>65&&f<80?1-.19*(f-65)/13:1;
+const thapSuc=f=>Math.round((HE[f]?HE[f][1]:DB.tower.power(f)*thapHe(f))*DB.diff[diffNow()].mult);
+/* giá bán: phần nguyên liệu mua ở chợ được tính vào giá, nên món nào cũng có lãi. Đồ hái ngoài vườn vẫn lãi nhất */
+const BU_VON=.8; { const d0=drinkPrice; drinkPrice=r=>d0(r)+Math.round(BU_VON*vonLy(r)) }
 const bacKho=()=>Math.max(1,KHOA.indexOf(diffNow())+1);
 VH.kho=()=>{ S.diff=KHOA[(KHOA.indexOf(diffNow())+1)%KHOA.length]; S_('tap'); LUU.ban=true; bao34(ICO.ot34,`${DB.diff[S.diff].name}: đối thủ x${DB.diff[S.diff].mult}, xu x${DB.diff[S.diff].reward||1}`); if(TV.on) towerSign() };
 VH.ve=()=>{ const t=towerState(), C=DB.tower.ticket, con=C.buyCapDay-t.boughtToday; hop(`<h3>Vé leo tháp</h3><div class="to34">${ICO.ve34}<b>${t.tickets}</b></div><p>Mỗi lần thử tầng mới tốn 1 vé, trên tầng 80 tốn 2. Tầng đã qua thì đánh lại miễn phí, không có thưởng.</p><p>Xong 2 việc ở quán được 1 vé.</p><div class="cuoi34"><button class="nut34" data-h="muave" ${con>0&&S.coin>=C.buyCost?'':'disabled'}>${ITEM.coin}${C.buyCost}<small>Mua 1 vé, còn ${con} lượt hôm nay</small></button></div>`) };
@@ -112,3 +118,10 @@ function hoang34(rg){ if(!rg.wild) return null; if(!wildFull()){ S.stash=S.stash
 /* mục 57: bán bớt đồ thừa, món đang mặc thì giữ */
 function banDo(id){ const o=gearOwn(id); if(!o||gearFree(id,null)<1) return 0; const g=sellPrice(id); o.n--; if(o.n<=0) delete gearState().owned[id]; S.coin+=g; LUU.ban=true; return g }
 function canTick(){ lonBao(); khayVe(); xepTick() }
+/* thuốc ủ ấm: chọn đúng quả, chỉ quả đó bớt 4 giờ. Chưa chọn quả thì chưa mất xu */
+const dangAp=()=>eggActive().filter(e=>eggPct(e)<1), conGio=e=>{ const m=Math.max(1,Math.ceil((1-eggPct(e))*hatchHours(e.type)*60)); return m>=60?Math.floor(m/60)+' giờ'+(m%60?' '+m%60+' phút':''):m+' phút' };
+const amCon=()=>DB.potionById.warm.capDay-(potState().used.warm||0), amLoi=()=>amCon()<1?'Hết lượt hôm nay':S.coin<DB.potionById.warm.cost?'Chưa đủ xu':'';
+function amUong(id){ const e=dangAp().find(x=>x.id===id), p=DB.potionById.warm; if(!e||amLoi()) return false; e.start-=4*36e5; S.coin-=p.cost; potState().used.warm=(potState().used.warm||0)+1; LUU.ban=true; S_('coin'); if(EG.on) eggPaint(); return true }
+function amXem(id){ const e=dangAp().find(x=>x.id===id); if(!e) return; const t=DB.eggById[e.type], p=DB.potionById.warm, l=amLoi(); hop(`<h3>${t.name}</h3><div class="am25"><i>${eggSVG(e.type)}</i><p>Còn <b>${conGio(e)}</b> nữa là nở.</p></div><button class="nut34" data-h="am" data-v="${id}" ${l?'disabled':''}><i>${ITEM.potWarm}</i>${l||`Bớt 4 giờ, ${p.cost} xu`}</button><p><small>Thuốc chỉ tác dụng lên quả này. Hôm nay còn ${amCon()} lượt.</small></p>`) }
+VH.am=id=>{ if(!amUong(id)) return; const e=dangAp().find(x=>x.id===id); bao34(ITEM.potWarm,e?'Bớt 4 giờ, còn '+conGio(e):'Trứng sắp nở'); if(e&&EG.on) amXem(id); else { hopDong(true); if(SO.on) soVe() } };
+function amChon(){ const L=dangAp(); if(!L.length||amLoi()) return; hop(`<h3>Ủ ấm quả nào?</h3><div class="chonam25">${L.map(e=>`<button data-h="am" data-v="${e.id}" aria-label="Ủ ấm ${DB.eggById[e.type].name}">${eggSVG(e.type)}<b>${DB.eggById[e.type].name}</b><small>còn ${conGio(e)}</small></button>`).join('')}</div><p><small>Chỉ quả được chọn bớt 4 giờ.</small></p>`) }
