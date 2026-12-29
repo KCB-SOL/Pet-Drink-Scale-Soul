@@ -22,7 +22,7 @@ function anGan(p,id){ [...khoPet(),S.pet].forEach(q=>{ if(q&&q.an===id) q.an=nul
 /* hộp bạc hoặc vàng: còn chiêu chưa có thì chắc chắn ra một chiêu */
 function anRoi(kind){ if(kind==='thuong') return null; const L=Object.keys(AN).filter(k=>!anCo().includes(k)); if(!L.length) return null; const id=pick(L); S.an.push(id); LUU.ban=true; return id }
 /* bản chơi thử tặng sẵn một hộp bạc, một hộp vàng để thử ngay */
-function anTang(){ if(S.an25) return; S.an25=1; anCo(); encState().boxes.unshift('vang','hiem') }
+function anTang(){ if(PHAT){ anCo(); return } if(S.an25) return; S.an25=1; anCo(); encState().boxes.unshift('vang','hiem') }
 
 /* ---------- luật trong trận ---------- */
 { const act0=act; act=(at,df,L,turn)=>{

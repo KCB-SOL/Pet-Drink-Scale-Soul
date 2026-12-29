@@ -2,16 +2,18 @@
    LƯU TIẾN TRÌNH của bản mẫu: ô nhớ riêng, không đụng bản lưu 'petpocket.v1' của game đang phát hành.
    Lưu S của bản gốc cùng vài biến chỉ bản 2.5D có. Trình duyệt chặn ô nhớ thì vẫn chơi được, chỉ là không lưu.
    ========================================================== */
+/* bản phát hành: build.py đổi thành true. Bỏ quán thử, chế độ thử, bảng xếp hạng (mở ở bản sau) */
+const PHAT=false, BANSO='2.0.0';
 const LUU={khoa:'petdrink25.v1',ban:false,t:0,ok:true,xoa:false};
 function luuGhi(){
-  if(LUU.xoa||!LUU.san) return; LUU.ban=false; S.last=Date.now();
+  if(LUU.xoa||!LUU.san||SAVE_STALE) return; LUU.ban=false; S.last=Date.now();
   try{ localStorage.setItem(LUU.khoa,JSON.stringify({v:1,S,mine:MINE,me,got:EG.got.slice(-5).map(p=>p.id),slots:EG.slots,seen:EG.seen,f:TV.f,best:TV.best,biet:BA.biet,at:AD.at,boss})); LUU.ok=true }catch(_){ LUU.ok=false }
 }
 /* bản v21: mở lần đầu thì chơi lại từ đầu như người mới; bản đang chơi được cất ở ô riêng, lấy lại trong Cài đặt, Sao lưu */
 const LANMOI='v21';
-function choiLai(){ try{ const k=LUU.khoa; if(localStorage.getItem(k+'.lan')===LANMOI) return; const cu=localStorage.getItem(k); if(cu){ localStorage.setItem(k+'.'+LANMOI,cu); localStorage.removeItem(k); LUU.cat=1 } localStorage.setItem(k+'.lan',LANMOI) }catch(_){} }
+function choiLai(){ if(PHAT) return; try{ const k=LUU.khoa; if(localStorage.getItem(k+'.lan')===LANMOI) return; const cu=localStorage.getItem(k); if(cu){ localStorage.setItem(k+'.'+LANMOI,cu); localStorage.removeItem(k); LUU.cat=1 } localStorage.setItem(k+'.lan',LANMOI) }catch(_){} }
 /* hai quán tách riêng: 'thu' mở sẵn mọi tính năng để kiểm, 'moi' chơi từ đầu đúng luật. Mở lần đầu là quán thử */
-let CHE='thu'; try{ CHE=localStorage.getItem('petdrink25.che')||'thu' }catch(_){}
+let CHE=PHAT?'moi':'thu'; if(!PHAT) try{ CHE=localStorage.getItem('petdrink25.che')||'thu' }catch(_){}
 const KHOA0=LUU.khoa;
 function doiQuan(k){ luuGhi(); try{ localStorage.setItem('petdrink25.che',k); LUU.xoa=true; location.reload() }catch(_){ LUU.xoa=false; bao34(null,'Máy không cho lưu, chưa đổi được',1) } }
 function moDu(){
@@ -19,9 +21,11 @@ function moDu(){
   towerState().tickets=20; advState().passes=20; TV.best=towerState().best=30; TV.f=TV.pf=31; S.cores=3; anCo().push(...Object.keys(AN).filter(id=>!anCo().includes(id))); encState().boxes.push('thuong','hiem','vang'); S.tut={step:99,done:true}; S.dk=DB.terms.v; S.onboarded=true; LUU.ban=true;
 }
 const chaoDu=()=>hop(`<h3>Bản thử, đã mở đủ tính năng</h3><p>Có sẵn 6 bé lớn, đầy kho, 20.000 xu, tháp tới tầng 31, cả 6 vùng. Muốn xem người mới sẽ thấy gì thì chơi từ đầu, hai quán lưu riêng.</p><div class="cuoi34"><button class="nut34 phu34" data-h="quan43" data-v="moi">Chơi từ đầu</button><button class="nut34" data-h="dong">Vào quán thử</button></div>`,'rong34');
+/* mã quán: đứng yên từ ngày đầu, để bảng xếp hạng mở sau này nhận ra đúng quán. Không chứa gì về người chơi */
+const maQuan=()=>{ if(!S.maQuan){ const b=new Uint8Array(12); (window.crypto||{getRandomValues:x=>x.forEach((_,i)=>x[i]=Math.random()*256)}).getRandomValues(b); S.maQuan=[...b].map(x=>x.toString(16).padStart(2,'0')).join(''); S.vao25=today(); LUU.ban=true } return S.maQuan };
 function luuDoc(){
   choiLai(); if(CHE==='thu') LUU.khoa=KHOA0+'.thu'; let o=null; try{ o=JSON.parse(localStorage.getItem(LUU.khoa)||'null') }catch(_){ return false } if(!o||o.v!==1||!o.S||!o.S.pet||!o.mine) return false;
-  tuaDat(o.S.tua); const moi=fresh(); S=safeDeep(o.S); for(const k in moi) if(S[k]===undefined) S[k]=moi[k];
+  if(PHAT){ o.S.thu=0; o.S.tua=0; o.S.troi=0; o.S.skThu=0 } tuaDat(o.S.tua); const moi=fresh(); S=safeDeep(o.S); for(const k in moi) if(S[k]===undefined) S[k]=moi[k];
   if(S.moi||S.tuGoc) for(const k in MINE) delete MINE[k]; Object.assign(MINE,safeDeep(o.mine)); me=MINE[o.me]||DEMO[o.me]?o.me:'beano'; if(MINE[me]) S.pet=MINE[me]; else MINE[me]=S.pet;
   const tim=id=>(S.stash||[]).find(p=>p.id===id); EG.got=(o.got||[]).map(tim).filter(Boolean); EG.slots=(o.slots||[]).concat([null,null,null]).slice(0,3); EG.seen=o.seen; TV.f=TV.pf=o.f||9; TV.best=o.best||0; BA.biet=o.biet||{}; if(o.at!=null) AD.at=AD.sel=o.at; if(OUT[o.boss]) boss=o.boss; const gio=(Date.now()-(o.S.last||Date.now()))/36e5; if(gio>.016) simulate(S.pet,gio); return true;
 }

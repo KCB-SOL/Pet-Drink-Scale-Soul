@@ -43,13 +43,14 @@ function mapDraw(ms){
   /* đồ của vùng đang chọn */
   if(!AD.busy&&avMo(AD.sel)){ const p=avPos(AD.sel), L=[...AV[AD.sel].seeds,AV[AD.sel].mat], w=L.length*44+16, x=Math.max(w/2+12,Math.min(W-w/2-12,p.x-(p.y<150?95:0))), y=p.y-236*p.k*.42-62-(AD.sel===AD.at?64:0), yy=y<60?p.y+236*p.k*.36+76:y; c.fillStyle='#5a2c18'; c.beginPath(); c.roundRect?c.roundRect(x-w/2-3,yy-29,w+6,58,20):c.rect(x-w/2-3,yy-29,w+6,58); c.fill(); c.fillStyle='#fffbe9'; c.beginPath(); c.roundRect?c.roundRect(x-w/2,yy-26,w,52,17):c.rect(x-w/2,yy-26,w,52); c.fill(); L.forEach((k,j)=>c.drawImage(matPic(k),x-w/2+10+j*44,yy-21,42,42)) }
   const a=avPos(Math.floor(AD.at)), b=avPos(Math.min(5,Math.ceil(AD.at))), t=AD.at%1, s=118, x=lerp(a.x,b.x,t), y=lerp(a.y,b.y,t)-26*lerp(a.k,b.k,t)-Math.sin(t*3.14)*96, br=1+Math.sin(T/330)*.02; if(AD.img){ c.fillStyle='rgba(60,14,24,.35)'; if(!t){ c.beginPath(); c.ellipse(x,y+6,30,9,0,0,TAU); c.fill() } c.save(); c.translate(x,y+12); if(AD.lat) c.scale(-1,1); c.drawImage(AD.img,-s/2,-s*.93*br,s,s*br); c.restore() }
-  bandoTen(c);
+  bandoMay(c); bandoTen(c);
 }
 const adSprite=()=>AD.img=sprite('me:'+S.pet.id+S.pet.form+macKey(),petSVG(S.pet,'happy','av'),260);
 function mapScreen(){ AD.map=true; AD.busy=false; adSprite(); root.classList.add('thap'); let i=5; while(i>0&&!avMo(i)) i--; if(!AD.vao){ AD.vao=1; AD.sel=AD.at=0 } mapSign(); mapGo() }
 const mapGo=()=>{ const b=$q('.pick25 .go'); if(b){ b.innerHTML=ICO.toi; b.setAttribute('aria-label','Đi vào vùng') } };
 function mapSign(){ const v=Math.round(S.pet.care.energy), e=$q('.sign'), m=AV[AD.sel]; e.innerHTML=ICO.loft+`<b>${v}</b><button data-h="vung" aria-label="Chuyện vùng này">${ICO.so}</button><button data-h="luot" aria-label="Lượt đi">${ICO.luot34}<b>${advState().passes}</b></button>`+(S.drink?`<span class="ly27">${lySVG(baseId(S.drink))}</span>`:''); e.classList.toggle('het25',v<20); e.dataset.t='Năng lượng của pet'; e.dataset.d='Mỗi chuyến tốn 12, cần ít nhất 20. Cho pet ngủ ở gác để hồi.' }
 async function mapTap(i){
+  if(typeof i==='string') return mayTap(+i[1]);
   if(AD.busy) return; if(i===AD.sel){ if(avMo(i)) return avGo(); }
   if(!avMo(i)){ S_('nav'); for(let n=0;n<3;n++){ await tw(AD.fog,{[i]:.72},90); await tw(AD.fog,{[i]:1},120) } return }
   AD.sel=i; AD.busy=true; S_('tap'); mapSign(); while(AD.at!==i){ const n=AD.at+Math.sign(i-AD.at), at=AD.at; AD.lat=n<at; await tw(AD,{at:n},380,'io'); AD.at=n } AD.lat=false; AD.busy=false;
