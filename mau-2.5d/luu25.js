@@ -10,8 +10,17 @@ function luuGhi(){
 /* bản v21: mở lần đầu thì chơi lại từ đầu như người mới; bản đang chơi được cất ở ô riêng, lấy lại trong Cài đặt, Sao lưu */
 const LANMOI='v21';
 function choiLai(){ try{ const k=LUU.khoa; if(localStorage.getItem(k+'.lan')===LANMOI) return; const cu=localStorage.getItem(k); if(cu){ localStorage.setItem(k+'.'+LANMOI,cu); localStorage.removeItem(k); LUU.cat=1 } localStorage.setItem(k+'.lan',LANMOI) }catch(_){} }
+/* hai quán tách riêng: 'thu' mở sẵn mọi tính năng để kiểm, 'moi' chơi từ đầu đúng luật. Mở lần đầu là quán thử */
+let CHE='thu'; try{ CHE=localStorage.getItem('petdrink25.che')||'thu' }catch(_){}
+const KHOA0=LUU.khoa;
+function doiQuan(k){ luuGhi(); try{ localStorage.setItem('petdrink25.che',k); LUU.xoa=true; location.reload() }catch(_){ LUU.xoa=false; bao34(null,'Máy không cho lưu, chưa đổi được',1) } }
+function moDu(){
+  LUU.du=1; S.coin=20000; Object.keys(DEMO).forEach(k=>{ if(!MINE[k]) MINE[k]=demoPet(k) }); DB.mats.forEach(m=>S.mats[m.id]=40); Object.keys(CROP).forEach(k=>{ invCrop()[k]=20; if(DB.seedById[k]) invOf().seeds[k]=10 }); invOf().expSeed=40; DB.gear.forEach(g=>addGear(g.id,1));
+  towerState().tickets=20; advState().passes=20; TV.best=towerState().best=30; TV.f=TV.pf=31; S.cores=3; anCo().push(...Object.keys(AN).filter(id=>!anCo().includes(id))); encState().boxes.push('thuong','hiem','vang'); S.tut={step:99,done:true}; S.dk=DB.terms.v; S.onboarded=true; LUU.ban=true;
+}
+const chaoDu=()=>hop(`<h3>Bản thử, đã mở đủ tính năng</h3><p>Có sẵn 6 bé lớn, đầy kho, 20.000 xu, tháp tới tầng 31, cả 6 vùng. Muốn xem người mới sẽ thấy gì thì chơi từ đầu, hai quán lưu riêng.</p><div class="cuoi34"><button class="nut34 phu34" data-h="quan43" data-v="moi">Chơi từ đầu</button><button class="nut34" data-h="dong">Vào quán thử</button></div>`,'rong34');
 function luuDoc(){
-  choiLai(); let o=null; try{ o=JSON.parse(localStorage.getItem(LUU.khoa)||'null') }catch(_){ return false } if(!o||o.v!==1||!o.S||!o.S.pet||!o.mine) return false;
+  choiLai(); if(CHE==='thu') LUU.khoa=KHOA0+'.thu'; let o=null; try{ o=JSON.parse(localStorage.getItem(LUU.khoa)||'null') }catch(_){ return false } if(!o||o.v!==1||!o.S||!o.S.pet||!o.mine) return false;
   tuaDat(o.S.tua); const moi=fresh(); S=safeDeep(o.S); for(const k in moi) if(S[k]===undefined) S[k]=moi[k];
   if(S.moi||S.tuGoc) for(const k in MINE) delete MINE[k]; Object.assign(MINE,safeDeep(o.mine)); me=MINE[o.me]||DEMO[o.me]?o.me:'beano'; if(MINE[me]) S.pet=MINE[me]; else MINE[me]=S.pet;
   const tim=id=>(S.stash||[]).find(p=>p.id===id); EG.got=(o.got||[]).map(tim).filter(Boolean); EG.slots=(o.slots||[]).concat([null,null,null]).slice(0,3); EG.seen=o.seen; TV.f=TV.pf=o.f||9; TV.best=o.best||0; BA.biet=o.biet||{}; if(o.at!=null) AD.at=AD.sel=o.at; if(OUT[o.boss]) boss=o.boss; const gio=(Date.now()-(o.S.last||Date.now()))/36e5; if(gio>.016) simulate(S.pet,gio); return true;

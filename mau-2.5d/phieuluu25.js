@@ -6,7 +6,7 @@
 const AV=DB.maps.slice(0,6), AK=['swords','ba','swords','ba','crown'];
 const AD={map:false,on:false,sel:0,at:0,hop:0,busy:false,trip:null,fog:{},hits:[],its:[],len:3300,wid:0};
 const dai=()=>HM.on||AD.on;
-const avTrips=i=>regState()[AV[i].id].trips, avMo=i=>i===0||avTrips(i-1)>0;
+const avTrips=i=>regState()[AV[i].id].trips, avMo=i=>i===0||!!S.thu||avTrips(i-1)>0;
 Object.assign(ICO,{
   map:'<svg viewBox="0 0 24 24"><path d="M2 6l6-3 8 3 6-3v15l-6 3-8-3-6 3z" fill="#ffe2a8" stroke="#5a2c18" stroke-width="1.600" stroke-linejoin="round"/><path d="M8 3v15M16 6v15" stroke="#5a2c18" stroke-width="1.200"/><path d="M4.500 14q3-5 6-2t6-4" fill="none" stroke="#e8483f" stroke-width="1.800" stroke-dasharray="2 1.600"/><path d="M18 5l3 3M21 5l-3 3" stroke="#e8483f" stroke-width="1.800"/></svg>',
   ba:'<svg viewBox="0 0 24 24"><path d="M7 11Q7 3 12 3t5 8" fill="none" stroke="#5a2c18" stroke-width="2.200"/><path d="M2.500 10h19l-2.500 11h-14z" fill="#e8b46a" stroke="#5a2c18" stroke-width="1.700" stroke-linejoin="round"/><path d="M4 14.500h16M8 10.500l1 10M12 10.500v10M16 10.500l-1 10" stroke="#a8713f" stroke-width="1.400"/></svg>',
@@ -27,17 +27,12 @@ function islandSVG(i){
 }
 const isle=i=>sprite('dao:'+i,islandSVG(i),SM?380:560), mayPic=()=>sprite('mayto','<svg viewBox="0 0 200 200"><path d="M22 138Q2 136 6 114q4-20 28-18Q38 66 72 68q30 2 38 26 28-14 46 6 10 14 6 22 26 4 24 20-2 14-24 12H34q-12 0-12-16z" fill="#fff"/><path d="M22 138q60 16 164 2-2 14-24 14H34q-12 0-12-16z" fill="#c9d8ee"/><path d="M44 108q8-24 32-22" stroke="#e6eefa" stroke-width="7" fill="none" stroke-linecap="round"/></svg>',256);
 const matPic=id=>sprite('m:'+id,veNL(id),96);
-const avPos=i=>{ const x=[.155,.31,.465,.62,.775,.915][i], lo=i%2===0; return {x:Math.min(W-112,W*x+(port?0:14)),y:H*(lo?.53:.31)+Math.sin(T/1300+i*1.7)*5,k:(lo?1.02:.86)*Math.min(1,W/1120)} };
+const avPos=i=>{ const p=(W>1250?CHO43:CHO43N)[AV[i].id]; return {x:W*p[0],y:H*p[1]+Math.sin(T/1300+i*1.7)*4,k:W>1250?.78:.74} };
 function mapDraw(ms){
   const c=twc, S0=SC*dpr; c.setTransform(S0,0,0,S0,0,0); AD.hits=[];
-  const g=c.createLinearGradient(0,0,0,H); [['#3f97d4',0],['#8fd0ea',.42],['#ffe9b8',.72],['#ffd0a0',1]].forEach(a=>g.addColorStop(a[1],a[0])); c.fillStyle=g; c.fillRect(0,0,W,H);
-  c.fillStyle='rgba(255,250,220,.5)'; c.beginPath(); c.arc(W*.86,H*.1,58,0,TAU); c.fill(); c.fillStyle='#fffbe0'; c.beginPath(); c.arc(W*.86,H*.1,38,0,TAU); c.fill();
-  const M=mayPic(), bank=(y,v,s,a,n)=>{ c.globalAlpha=a; for(let i=0;i<n;i++){ const w=W+s, x=((i*w/n+T*v)%w)-s*.8, q=s*(.8+i%3*.16); c.drawImage(M,x,y+(i%2)*14-q*.5,q,q) } c.globalAlpha=1 };
-  bank(H*.2,.006,190,.55,4); bank(H*.72,.01,300,.6,6);
-  /* đường mây nối các đảo */
-  for(let i=0;i<5;i++){ const a=avPos(i), b=avPos(i+1), on=avMo(i+1); for(let j=1;j<9;j++){ const t=j/9, x=lerp(a.x,b.x,t), y=lerp(a.y,b.y,t)+20-Math.sin(t*3.14)*34, r=on?6.5:4.5; c.globalAlpha=on?1:.55; c.fillStyle='#4a2114'; c.beginPath(); c.ellipse(x,y+3,r+1.5,r*.6+1.5,0,0,TAU); c.fill(); c.fillStyle=on?'#ffd24a':'#fff'; c.beginPath(); c.ellipse(x,y,r,r*.62,0,0,TAU); c.fill() } } c.globalAlpha=1;
+  const M=mayPic(); bandoNen(c);
   [1,3,5,0,2,4].forEach(i=>{ const p=avPos(i), s=236*p.k, on=avMo(i), sel=AD.sel===i, id=AV[i].id; const fg=AD.fog[i]==null?(AD.fog[i]=on?0:1):AD.fog[i];
-    c.fillStyle='rgba(60,60,110,.16)'; c.beginPath(); c.ellipse(p.x,p.y+s*.78,s*.3,s*.07,0,0,TAU); c.fill();
+    c.fillStyle='rgba(60,60,110,.16)'; c.beginPath(); c.ellipse(p.x,p.y+s*.7,s*.3,s*.07,0,0,TAU); c.fill();
     if(sel){ c.globalAlpha=.55+.25*Math.sin(T/220); c.drawImage(halo('#ffe27a'),p.x-s*.78,p.y-s*.6,s*1.56,s*1.2); c.globalAlpha=1 }
     c.drawImage(isle(i),p.x-s/2,p.y-s*.42,s,s); if(on||fg<1){ const L=regLevel(id); if(L>=DB.regionBossAt){ const w=34; c.drawImage(pic('crown'),p.x+s*.3,p.y-s*.36,w,w) } }
     if(fg>.01){ c.globalAlpha=fg; [[-.3,-.02,.66],[.28,.03,.62],[-.02,-.2,.7],[-.06,.17,.6]].forEach((m,j)=>{ const d=(1-fg)*s*.7, q=s*m[2]; c.drawImage(M,p.x+(m[0]+Math.sin(T/1700+j+i)*.03)*s+Math.sign(m[0])*d-q/2,p.y+m[1]*s-q/2-d*.2,q,q) }); c.globalAlpha=1 }
@@ -46,9 +41,9 @@ function mapDraw(ms){
     if(on){ const L=regLevel(id); c.fillStyle='rgba(74,33,20,.72)'; c.beginPath(); c.roundRect?c.roundRect(p.x-58,y+20,116,22,11):c.rect(p.x-58,y+20,116,22); c.fill(); for(let j=0;j<5;j++){ c.globalAlpha=j<L?1:.3; c.drawImage(pic('heart'),p.x-51+j*21,y+22,18,18) } c.globalAlpha=1 }
     AD.hits.push({i,x:p.x,y:p.y+s*.08,r:s*.42}) });
   /* đồ của vùng đang chọn */
-  if(!AD.busy&&avMo(AD.sel)){ const p=avPos(AD.sel), L=[...AV[AD.sel].seeds,AV[AD.sel].mat], w=L.length*44+16, x=Math.max(w/2+(port?8:226),Math.min(W-w/2-8,p.x)), y=p.y-236*p.k*.42-62-(AD.sel===AD.at?64:0), yy=Math.max(104,y); c.fillStyle='#5a2c18'; c.beginPath(); c.roundRect?c.roundRect(x-w/2-3,yy-29,w+6,58,20):c.rect(x-w/2-3,yy-29,w+6,58); c.fill(); c.fillStyle='#fffbe9'; c.beginPath(); c.roundRect?c.roundRect(x-w/2,yy-26,w,52,17):c.rect(x-w/2,yy-26,w,52); c.fill(); L.forEach((k,j)=>c.drawImage(matPic(k),x-w/2+10+j*44,yy-21,42,42)) }
+  if(!AD.busy&&avMo(AD.sel)){ const p=avPos(AD.sel), L=[...AV[AD.sel].seeds,AV[AD.sel].mat], w=L.length*44+16, x=Math.max(w/2+12,Math.min(W-w/2-12,p.x-(p.y<150?95:0))), y=p.y-236*p.k*.42-62-(AD.sel===AD.at?64:0), yy=y<60?p.y+236*p.k*.36+76:y; c.fillStyle='#5a2c18'; c.beginPath(); c.roundRect?c.roundRect(x-w/2-3,yy-29,w+6,58,20):c.rect(x-w/2-3,yy-29,w+6,58); c.fill(); c.fillStyle='#fffbe9'; c.beginPath(); c.roundRect?c.roundRect(x-w/2,yy-26,w,52,17):c.rect(x-w/2,yy-26,w,52); c.fill(); L.forEach((k,j)=>c.drawImage(matPic(k),x-w/2+10+j*44,yy-21,42,42)) }
   const a=avPos(Math.floor(AD.at)), b=avPos(Math.min(5,Math.ceil(AD.at))), t=AD.at%1, s=118, x=lerp(a.x,b.x,t), y=lerp(a.y,b.y,t)-26*lerp(a.k,b.k,t)-Math.sin(t*3.14)*96, br=1+Math.sin(T/330)*.02; if(AD.img){ c.fillStyle='rgba(60,14,24,.35)'; if(!t){ c.beginPath(); c.ellipse(x,y+6,30,9,0,0,TAU); c.fill() } c.save(); c.translate(x,y+12); if(AD.lat) c.scale(-1,1); c.drawImage(AD.img,-s/2,-s*.93*br,s,s*br); c.restore() }
-  bank(H*.98,.02,330,.95,6);
+  bandoTen(c);
 }
 const adSprite=()=>AD.img=sprite('me:'+S.pet.id+S.pet.form+macKey(),petSVG(S.pet,'happy','av'),260);
 function mapScreen(){ AD.map=true; AD.busy=false; adSprite(); root.classList.add('thap'); let i=5; while(i>0&&!avMo(i)) i--; if(!AD.vao){ AD.vao=1; AD.sel=AD.at=0 } mapSign(); mapGo() }

@@ -31,7 +31,7 @@ const D0=Date, TUA={n:0};
 function tuaDat(n){ TUA.n=n||0; if(TUA.n&&Date===D0) window.Date=class extends D0{ constructor(...a){ if(a.length) super(...a); else super(D0.now()+TUA.n*864e5) } static now(){ return D0.now()+TUA.n*864e5 } } }
 function thuHTML(){
   const N=(k,ic,t)=>`<button class="o34" data-h="thu" data-v="${k}"><i>${ic}</i><b>${t}</b></button>`;
-  return `<h3>Chế độ thử</h3><p>Để anh em mình kiểm nhanh những phần phải chờ nhiều ngày. Bản phát hành không có mục này.</p><div class="gach34"><b>Bỏ qua điều kiện</b><button class="nut34 phu34 mua42" data-h="thu" data-v="mua">${S.troi?'Tạnh mưa':'Cho mưa đêm'}</button><button class="gat34 ${S.thu?'on':''}" data-h="thu" data-v="bat" role="switch" aria-checked="${!!S.thu}" aria-label="Bỏ qua điều kiện"></button></div>
+  return `<h3>Chế độ thử</h3><p class="quan43">Đang ở quán ${CHE==='thu'?'thử, mở đủ tính năng':'chơi từ đầu'}. Bản phát hành không có mục này.<button class="nut34 phu34 mua42" data-h="quan43" data-v="${CHE==='thu'?'moi':'thu'}">${CHE==='thu'?'Chơi từ đầu':'Về quán thử'}</button></p><div class="gach34"><b>Bỏ qua điều kiện</b><button class="nut34 phu34 mua42" data-h="thu" data-v="mua">${S.troi?'Tạnh mưa':'Cho mưa đêm'}</button><button class="gat34 ${S.thu?'on':''}" data-h="thu" data-v="bat" role="switch" aria-checked="${!!S.thu}" aria-label="Bỏ qua điều kiện"></button></div>
     <div class="luoi34">${N('ngay',ICO.tuoi34,'Qua 1 ngày')}${N('tuan',ICO.tuoi34,'Qua 7 ngày')}${N('cap',ICO.up,'Bé thêm 5 cấp')}${N('xu',ITEM.coin,'Thêm 3.000 xu')}${N('kho',ICO.thung,'Đầy kho đồ')}${N('sau',ICO.doi,'Đủ 6 bé lớn')}${N('ve',ICO.ve34,'Thêm vé, lượt đi')}${N('tang',ICO.tower,'Tới tầng 29')}</div><p><small>Đang tua ${TUA.n} ngày so với giờ máy.</small></p>`;
 }
 VH.thu=(v)=>{
