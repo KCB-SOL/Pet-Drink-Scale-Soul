@@ -31,13 +31,14 @@ const D0=Date, TUA={n:0};
 function tuaDat(n){ TUA.n=n||0; if(TUA.n&&Date===D0) window.Date=class extends D0{ constructor(...a){ if(a.length) super(...a); else super(D0.now()+TUA.n*864e5) } static now(){ return D0.now()+TUA.n*864e5 } } }
 function thuHTML(){
   const N=(k,ic,t)=>`<button class="o34" data-h="thu" data-v="${k}"><i>${ic}</i><b>${t}</b></button>`;
-  return `<h3>Chế độ thử</h3><p>Để anh em mình kiểm nhanh những phần phải chờ nhiều ngày. Bản phát hành không có mục này.</p><div class="gach34"><b>Bỏ qua điều kiện</b><button class="gat34 ${S.thu?'on':''}" data-h="thu" data-v="bat" role="switch" aria-checked="${!!S.thu}" aria-label="Bỏ qua điều kiện"></button></div>
+  return `<h3>Chế độ thử</h3><p>Để anh em mình kiểm nhanh những phần phải chờ nhiều ngày. Bản phát hành không có mục này.</p><div class="gach34"><b>Bỏ qua điều kiện</b><button class="nut34 phu34 mua42" data-h="thu" data-v="mua">${S.troi?'Tạnh mưa':'Cho mưa đêm'}</button><button class="gat34 ${S.thu?'on':''}" data-h="thu" data-v="bat" role="switch" aria-checked="${!!S.thu}" aria-label="Bỏ qua điều kiện"></button></div>
     <div class="luoi34">${N('ngay',ICO.tuoi34,'Qua 1 ngày')}${N('tuan',ICO.tuoi34,'Qua 7 ngày')}${N('cap',ICO.up,'Bé thêm 5 cấp')}${N('xu',ITEM.coin,'Thêm 3.000 xu')}${N('kho',ICO.thung,'Đầy kho đồ')}${N('sau',ICO.doi,'Đủ 6 bé lớn')}${N('ve',ICO.ve34,'Thêm vé, lượt đi')}${N('tang',ICO.tower,'Tới tầng 29')}</div><p><small>Đang tua ${TUA.n} ngày so với giờ máy.</small></p>`;
 }
 VH.thu=(v)=>{
   const p=S.pet; S_('tap');
   if(v==='mo'){ hop(thuHTML(),'rong34'); return }
   if(v==='bat'){ S.thu=S.thu?0:1; if(mode==='home') homeOpenNut() }
+  if(v==='mua'){ S.troi=S.troi?null:'rain'; if(S.troi){ SUN.go=0; SUN.t=.64 } bao34(ICO.mai32,S.troi?'Trời mưa, quán lên đèn':'Trời theo lịch như cũ') }
   if(v==='ngay'||v==='tuan'){ const n=v==='ngay'?1:7; for(let i=0;i<n;i++){ S.tua=(S.tua||0)+1; tuaDat(S.tua); ngayMoi(); try{ quanNgay() }catch(_){} } bao34(ICO.tuoi34,`Hôm nay là ${new Date().toLocaleDateString('vi-VN')}`) }
   if(v==='cap'){ const t=Math.min(30,p.level+5); p.level=S.thu?t:Math.min(lvCap(p),t); p.exp=0; coreState(); bao34(ICO.up,`${esc25(p.name)} cấp ${p.level}${p.level<t?', đụng trần':''}`) }
   if(v==='xu'){ S.coin+=3000; bao34(ITEM.coin,'+3.000 xu') }

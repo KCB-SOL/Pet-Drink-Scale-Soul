@@ -15,16 +15,23 @@ function nguoiMoi(){
   const g=gardenState(), inv=invOf(); g.slots[0]={seed:'arabica',start:Date.now()-DB.seedById.arabica.hours*36e5}; inv.seeds={arabica:2,orange:2}; inv.expSeed=3; Object.assign(p.care,{hunger:55,energy:80,happy:70,clean:70}); ['sugar','ice','milk'].forEach(k=>S.mats[k]=6); invCrop().arabica=2; invCrop().orange=2; S.an25=1; LUU.ban=true;
 }
 /* ---------- mục 46: mở dần theo ngày hoặc theo việc đã làm, luật và lời của bản gốc ---------- */
-const KHOAM={quick:'battle',boss:'battle',tower:'battle',adv:'adv',road:'adv',egg:'egg',gear:'gear',fash:'fash',cho:'shop',doi:'team'};
-const khoaDef=m=>{ const k=KHOAM[m]; return k&&(DB.unlockNav[k]||DB.unlockSub[k]) };
-function khoaM(m){ if(!S.moi||S.thu||S.dau||EG.dau) return null; const d=khoaDef(m); if(!d||isOpenDef(d)) return null; if(hdDang()&&BUOC[S.tut.step].o===m) return null; return d }
+const KHOAM={quick:'quick',tower:'tower',boss:'adv',adv:'adv',road:'adv',egg:'egg',gear:'gear',fash:'fash',cho:'shop',doi:'team',hang:'hang'};
+/* tầng nói thẳng: tuần đầu mở từng thứ một. Ngày đầu phần hướng dẫn đi từ nuôi, vườn, bán hàng tới trận đấu đầu tiên */
+const NV_=DB.unlockNav, SB_=DB.unlockSub, MO42={
+  quick:{name:'Đấu đơn',day:2,alt:()=>!hdDang(),altT:'hoặc xong phần làm quen',line:'Có bạn rủ mình ra sân. Đánh thử nhé?',ic:'swords'},
+  tower:{name:'Leo tháp',day:2,alt:()=>(statsOf().wins||0)>=3,altT:'hoặc thắng 3 trận',line:NV_.battle.line,ic:'tower'},
+  shop:{...NV_.shop,name:'Cửa hàng',day:3,ic:'cho'}, adv:{...SB_.adv,day:4,ic:'map'}, egg:{...NV_.egg,day:5,ic:'egg'},
+  gear:{...SB_.gear,day:6,ic:'giap'}, team:{...SB_.team,day:6,ic:'doi'}, fash:{...SB_.fash,day:7,ic:'mu'}, hang:{name:'Bảng xếp hạng',day:7,alt:()=>thapTot()>=10,altT:'hoặc qua tầng 10',line:'Mình muốn xem quán khác nuôi tới đâu rồi.',ic:'crown'} };
+const khoaDef=m=>MO42[KHOAM[m]], moDS=()=>{ if(!S.mo42) S.mo42=S.daMo?Object.keys(MO42).filter(k=>isOpenDef(MO42[k])):[]; return S.mo42 };
+function khoaM(m){ if(!S.moi||S.thu||S.dau||EG.dau) return null; const d=khoaDef(m); if(!d||moDS().includes(KHOAM[m])) return null; if(hdDang()&&BUOC[S.tut.step].o===m) return null; return d }
 function khoaVe(){ root.querySelectorAll('.modes [data-m],.side [data-m]').forEach(b=>{ if(b.dataset.m!=='home') b.classList.toggle('khoa38',!!khoaM(b.dataset.m)) }) }
-{ const s0=setMode; setMode=m=>{ const d=khoaM(m); if(d){ S_('nav'); bao34(ICO.o_khoa,`${d.name}: ngày ${d.day}${d.altT?', '+d.altT:''}`,1); return } s0(m); khoaVe() }
+{ const s0=setMode; setMode=m=>{ const d=khoaM(m); if(d){ S_('nav'); bao34(ICO.o_khoa,isOpenDef(d)?`${d.name}: sắp mở, chờ chút nhé`:`${d.name}: ngày ${d.day}${d.altT?', '+d.altT:''}`,1); return } s0(m); khoaVe() }
   const g0=goRoom; goRoom=(i,then)=>g0(i,then) }
 /* vừa mở thêm phần nào thì bé nói một câu */
+let moLuc=0;
 function moKiem(){
-  if(!S.moi||S.dau||S.thu) return; const A=['battle','shop','egg'].map(k=>['n:'+k,DB.unlockNav[k]]).concat(Object.keys(DB.unlockSub).map(k=>['s:'+k,DB.unlockSub[k]])); S.daMo=S.daMo||A.filter(a=>isOpenDef(a[1])).map(a=>a[0]);
-  const m=A.find(([k,d])=>!S.daMo.includes(k)&&isOpenDef(d)); if(m&&ranh34()){ S.daMo.push(m[0]); LUU.ban=true; khoaVe(); const ic=Object.keys(KHOAM).find(k=>m[0].endsWith(':'+KHOAM[k])), IC={quick:'swords',adv:'map',egg:'egg',gear:'giap',fash:'mu',cho:'cho',doi:'doi'}; S_('levelup'); hop(`<h3>Mở thêm: ${m[1].name}</h3><div class="to34">${ICO[IC[ic]]||ICO.star}</div><p>“${esc25(m[1].line||'Có chỗ mới để đi rồi!')}”</p><div class="cuoi34"><button class="nut34" data-h="dong">Hay quá</button></div>`) }
+  if(!S.moi||S.dau||S.thu||hdDang()||Date.now()-moLuc<25e3) return; const k=Object.keys(MO42).find(k=>!moDS().includes(k)&&isOpenDef(MO42[k])); if(!k||!ranh34()) return;
+  const d=MO42[k]; moLuc=Date.now(); moDS().push(k); LUU.ban=true; khoaVe(); S_('levelup'); hop(`<h3>Mở thêm: ${d.name}</h3><div class="to34">${ICO[d.ic]||ICO.star}</div><p>“${esc25(d.line||'Có chỗ mới để đi rồi!')}”</p><div class="cuoi34"><button class="nut34" data-h="dong">Hay quá</button></div>`);
 }
 /* ---------- trứng: lấy từ rương, chuỗi việc, thám hiểm, hoặc mua bằng xu như bản gốc ---------- */
 eggStock=()=>{ S.eggs=S.eggs||[]; if(!S.thu||eggStored().length) return; giveEgg('common',6); giveEgg('rare',5); giveEgg('ancient',5); giveEgg('golden',2) };

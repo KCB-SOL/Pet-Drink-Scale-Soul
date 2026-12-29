@@ -95,7 +95,7 @@ function anTrang(p){
   const h=AN[NG.sel], co=anCo().includes(h.id), ai=co&&anMang(h.id), day=anId(p);
   const tr=`<h3 class="tan30">Kỹ năng ẩn <b>${anCo().length}/8</b></h3><div class="luoi30">${Object.values(AN).map(q=>{ const c=anCo().includes(q.id), m=c&&anMang(q.id); return `<button data-so="an" data-v="${q.id}" class="${q.id===h.id?'on':''}" aria-label="${c?q.ten:'Chưa có'}">${thoi(q.id,c?'':'mo30x')}${m?`<img src="${svgPetNho(m)}" alt="">`:''}<b>${c?q.ten:'?'}</b></button>` }).join('')}</div>`;
   const ct=co?`<div class="huy30">${thoi(h.id)}</div><h3>${h.ten}</h3><p>${h.he}: ${h.y} Tự bấm, mỗi trận một lần.</p><div class="cuoi27">${ai===p?`<button class="nhan26 dem" data-so="ango" data-v="${h.id}">Gỡ ra</button>`:`<button class="nhan26" data-so="angan" data-v="${h.id}">${ai?`Chuyển từ ${esc25(ai.name)}`:day?`Thay cho ${AN[day].ten}`:`Gắn cho ${esc25(p.name)}`}</button>`}</div>`
-    :`<div class="huy30">${thoi(h.id,'mo30x')}</div><h3>Chưa có</h3><p>Rơi từ hộp bạc và hộp vàng trong Kỳ ngộ.</p><div class="hop30">${boxArt('hiem',1)}${boxArt('vang',1)}</div>`;
+    :`<div class="huy30">${thoi(h.id,'mo30x')}</div><h3>? ? ?</h3><p>“${AN42[h.id]}”</p>`;
   return [tr,ct];
 }
 function anTrangBam(k,v){ if(k==='an') NG.sel=v; else if(k==='angan') anGan(S.pet,v); else if(k==='ango') S.pet.an=null; else return false; S_(k==='angan'?'levelup':'tap'); LUU.ban=true; return true }
