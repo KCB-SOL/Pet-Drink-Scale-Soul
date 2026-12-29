@@ -108,6 +108,6 @@ function sauCham(tr){
 }
 function benhTick(ms){ if(!S.pet.ailments.length||HM.busy||BA.on) return; if((NG.t=(NG.t||0)+ms)<2300) return; NG.t=0; const u=U.A; add({img:pic('b_'+S.pet.ailments[0].id),x:u.x+44,y:-TRAY-u.h-6,z:u.z+20,vy:-34,s:40,life:1500,grow:1}) }
 function nvDung(){
-  const st=shopState(), i=ZONES.findIndex(z=>z.id==='counter'), j=ZONES.findIndex(z=>z.id==='street'), X={qc:[i,112,-190,100],barista:[i,326,-190,104],cashier:[i,512,-190,100],server:[i,598,95,0],manager:[i,584,-205,0],shipper:[j,232,30,20]};
+  const st=shopState(), i=ZONES.findIndex(z=>z.id==='counter'), j=ZONES.findIndex(z=>z.id==='street'), dong=['pourover','espresso','grinder','icemaker','gooseneck','blender'].filter(bayRoi).length>1, cao=dong?136:102, X={qc:[i,166,-190,cao],barista:[i,284,-190,cao],manager:[i,398,-190,cao],cashier:[i,508,-190,cao],server:[i,592,-40,0],shipper:[j,232,30,20]};
   DB.shopRoles.forEach((r,n)=>{ const p=petById(st.roles[r.id]); if(!p||p===S.pet) return; const [zi,x,z,y]=X[r.id], s=r.id==='shipper'?120:134; host=HM.rm[zi]; if(r.id==='shipper') bill(ICO.vt_shipper.replace('<svg ','<svg width="150" height="150" '),150,150,zi*RW+x,z-6,0,'nvl28'); const e=imb(petTo(p,'happy'),s,s,zi*RW+x-(r.id==='shipper'?4:0),z,y+(r.id==='shipper'?34:0)-s*.1,'nvl28'); e.firstElementChild.style.animationDelay=-n*.37+'s'; bill(V(40,40,el_(20,20,18,18,'#fff4dc','stroke="#5a2c18" stroke-width="3"')+`<svg x="8" y="8" width="24" height="24" viewBox="0 0 24 24">${inner(ICO[VTIC[r.id]])}</svg>`),40,40,zi*RW+x+44,z+4,y+(r.id==='shipper'?34:0)+4) }); host=null;
 }

@@ -11,7 +11,7 @@ function thoai(L,o={},sau){
 function thoaiXong(){ const e=$q('.thoai35'); if(e) e.remove(); const f=TH35.sau; TH35.sau=null; if(f) f() }
 const matNPC=()=>anhSo.am00||(anhSo.am00=svgImg(petSVG(npcPet(),'ok','am'),420,420)), matBoss=p=>{ const k='tb'+(p.name||p.id); return anhSo[k]||(anhSo[k]=svgImg(petSVG(p,'sick','tb',{industrial:true}),420,420)) };
 function thoaiVe(){
-  const e=$q('.thoai35'), l=TH35.L[TH35.i], w=l.who, ten=w==='npc'?DB.npc.name:w==='pet'?S.pet.name:TH35.ten, im=w==='npc'?matNPC():w==='boss'&&TH35.boss?matBoss(TH35.boss):petTo(S.pet,/\?$/.test(l.text)?'ok':'happy');
+  const e=$q('.thoai35'), l=TH35.L[TH35.i], w=l.who, ten=w==='dan'?l.ten:w==='npc'?DB.npc.name:w==='pet'?S.pet.name:TH35.ten, im=w==='dan'?l.im:w==='npc'?matNPC():w==='boss'&&TH35.boss?matBoss(TH35.boss):petTo(S.pet,/\?$/.test(l.text)?'ok':'happy');
   e.innerHTML=`<img class="${w==='pet'?'trai35':'phai35'}" src="${im}" alt=""><div class="${w==='pet'?'ltrai35':'lphai35'}"><b>${esc25(ten)}</b><p>${esc25(l.text)}</p><span>${TH35.L.map((_,i)=>`<u class="${i<=TH35.i?'c':''}"></u>`).join('')}</span></div>${TH35.L.length>2?'<button class="bo35">Bỏ qua</button>':''}`;
 }
 const meoVe=(t,x,nut='Nhớ rồi')=>hop(`<h3>${t}</h3><div class="meo35">${ICO.den}<div><b>${x.t}</b><p>${x.d}</p></div></div><div class="cuoi34"><button class="nut34" data-h="dong">${nut}</button></div>`,'rong34');

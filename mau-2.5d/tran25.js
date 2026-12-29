@@ -462,7 +462,7 @@ function setMode(m){
   if(m==='tower'){ pickDock(); towerOpen(); return }
   if(m==='adv'){ pickDock(); mapScreen(); return }
   if(m==='road'){ roadOpen(); return }
-  if(m==='so'||m==='viec'||m==='cho'||m==='kn'||m==='truyen'||m==='hang'){ soMo(m); if(m==='hang') tai39(); return }
+  if(m==='so'||m==='viec'||m==='cho'||m==='kn'||m==='truyen'||m==='hang'||m==='sotc'){ soMo(m); if(m==='hang') tai39(); return }
   if(m==='doi'){ TD.on=true; homeCam(); doiMo(); return }
   if(m==='gear'||m==='fash'){ doOpen(m); homeCam(); return }
   TH=m==='boss'?OUT[boss]:OUT.caonguyen; backdrop(); scene(); U.B.pet=null; if(m==='boss'){ $q('.side').className='side bosses'; $q('.side').innerHTML=Object.entries(DB.regionBoss).map(([k,b])=>{ const g=makeGhost(b); return `<button data-rb="${k}" class="${k===boss?'on':''}" aria-label="${b.name}">${petSVG(g,'ok','rb',{industrial:true})}</button>` }).join('') }

@@ -53,7 +53,7 @@ function mapDraw(ms){
 const adSprite=()=>AD.img=sprite('me:'+S.pet.id+S.pet.form+macKey(),petSVG(S.pet,'happy','av'),260);
 function mapScreen(){ AD.map=true; AD.busy=false; adSprite(); root.classList.add('thap'); let i=5; while(i>0&&!avMo(i)) i--; if(!AD.vao){ AD.vao=1; AD.sel=AD.at=0 } mapSign(); mapGo() }
 const mapGo=()=>{ const b=$q('.pick25 .go'); if(b){ b.innerHTML=ICO.toi; b.setAttribute('aria-label','Đi vào vùng') } };
-function mapSign(){ const v=Math.round(S.pet.care.energy), e=$q('.sign'), m=AV[AD.sel]; e.innerHTML=ICO.loft+`<b>${v}</b><button data-h="luot" aria-label="Lượt đi">${ICO.luot34}<b>${advState().passes}</b></button>`+(S.drink?`<span class="ly27">${lySVG(baseId(S.drink))}</span>`:''); e.classList.toggle('het25',v<20); e.dataset.t='Năng lượng của pet'; e.dataset.d='Mỗi chuyến tốn 12, cần ít nhất 20. Cho pet ngủ ở gác để hồi.' }
+function mapSign(){ const v=Math.round(S.pet.care.energy), e=$q('.sign'), m=AV[AD.sel]; e.innerHTML=ICO.loft+`<b>${v}</b><button data-h="vung" aria-label="Chuyện vùng này">${ICO.so}</button><button data-h="luot" aria-label="Lượt đi">${ICO.luot34}<b>${advState().passes}</b></button>`+(S.drink?`<span class="ly27">${lySVG(baseId(S.drink))}</span>`:''); e.classList.toggle('het25',v<20); e.dataset.t='Năng lượng của pet'; e.dataset.d='Mỗi chuyến tốn 12, cần ít nhất 20. Cho pet ngủ ở gác để hồi.' }
 async function mapTap(i){
   if(AD.busy) return; if(i===AD.sel){ if(avMo(i)) return avGo(); }
   if(!avMo(i)){ S_('nav'); for(let n=0;n<3;n++){ await tw(AD.fog,{[i]:.72},90); await tw(AD.fog,{[i]:1},120) } return }
@@ -132,7 +132,7 @@ function coVe(){ const t=AD.trip; AD.co.forEach((e,i)=>{ const k=i<t.done?'xong'
 function roadCull(){ const r=W/2*1.5+260; (AD.all||[]).forEach(e=>{ const v=Math.abs(e.x_-cam.x)<r?'':'none'; if(e.style.display!==v) e.style.display=v }) }
 function roadOpen(){
   const t=AD.trip; AD.on=true; AD.busy=false; AD.wid++; root.classList.add('duong'); TH=OUT[t.id]; backdrop(); roadScene(); const u=U.A; U.B.pet=null; U.B.el.style.display='none'; U.B.sh.style.opacity=0; setPet('A',S.pet,.86); Object.assign(u,{gy:0,face_:1,x:t.x,z:roadZ(t.x),y:0}); Object.assign(cam,home,{x:Math.max(W*.42,Math.min(AD.len-W*.42,t.x))}); roadDock();
-  if(t.x<200||t.done>t.step) roadNext(420);
+  if(t.x<200||t.done>t.step){ const L=t.x<200&&!t.done&&keVung(t.id); if(L){ AD.busy=true; const sq=seq; setTimeout(()=>{ if(seq===sq) L(()=>{ if(seq===sq) roadNext(120) }) },500) } else roadNext(420) }
 }
 function roadDock(){
   const t=AD.trip, L=Object.entries(t.bag); $q('.pick25').classList.remove('off'); $q('.pick25').innerHTML=`<div class="gio25">${ICO.ba}${L.map(([k,n])=>`<span>${k==='xu'?ITEM.coin:veNL(k)}<b>${n}</b></span>`).join('')}</div>`+(t.done>=5?'':`<button class="go" aria-label="${t.step%2?'Nhặt đồ':'Đánh'}">${AD.busy?ICO.toi:t.step%2?ICO.ba:ICO.swords}</button>`);
@@ -152,7 +152,7 @@ async function roadNext(wait=0){
 async function pickUp(q){
   if(AD.busy||q.it.ok||q.n!==AD.trip.step) return; const t=AD.trip, sq=seq, u=U.A; if(!await roadWalk(q.x-34,q.z+6)||q.it.ok) return; q.it.ok=true; q.e.style.visibility='hidden'; const k=q.it.k; const nh=1+(Math.random()<shopPerks().trip); t.bag[k]=(t.bag[k]||0)+nh; if(nh>1) num(u,'×2','#ffe27a',34); S_('coin');
   const img=k==='xu'?sprite('xu',ITEM.coin,96):matPic(k); add({img,s:62,life:620,path:(p,e)=>{ p.x=lerp(q.x,u.x,E.io(e)); p.z=q.z+12; p.y=-50-Math.sin(Math.PI*e)*130-e*40 }}); burst({x:q.x,y:-40,z:q.z},pic('leaf'),6,170,18); face(u,'happy'); tw(u,{y:-44},130).then(()=>tw(u,{y:0},130,'in')); num(u,'+1','#ffd93b',34); roadDock();
-  if(t.items[q.n].every(i=>i.ok)){ t.done=q.n+1; coVe(); ring(AX(q.n),stopZ(q.n),'#ffe27a',150,600,14); await sleep(620); if(seq!==sq) return; face(u,'ok'); roadNext(200) } else { await sleep(300); if(seq===sq) face(u,'ok') }
+  if(t.items[q.n].every(i=>i.ok)){ t.done=q.n+1; coVe(); ring(AX(q.n),stopZ(q.n),'#ffe27a',150,600,14); await sleep(620); if(seq!==sq) return; await gocMoi(t); if(seq!==sq) return; face(u,'ok'); roadNext(200) } else { await sleep(300); if(seq===sq) face(u,'ok') }
 }
 /* nút tròn: chặng nhặt đồ thì nhặt hộ hết, chặng quái thì vào trận */
 async function roadGo(){

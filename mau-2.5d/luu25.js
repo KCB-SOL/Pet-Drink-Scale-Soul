@@ -7,8 +7,11 @@ function luuGhi(){
   if(LUU.xoa||!LUU.san) return; LUU.ban=false; S.last=Date.now();
   try{ localStorage.setItem(LUU.khoa,JSON.stringify({v:1,S,mine:MINE,me,got:EG.got.slice(-5).map(p=>p.id),slots:EG.slots,seen:EG.seen,f:TV.f,best:TV.best,biet:BA.biet,at:AD.at,boss})); LUU.ok=true }catch(_){ LUU.ok=false }
 }
+/* bản v21: mở lần đầu thì chơi lại từ đầu như người mới; bản đang chơi được cất ở ô riêng, lấy lại trong Cài đặt, Sao lưu */
+const LANMOI='v21';
+function choiLai(){ try{ const k=LUU.khoa; if(localStorage.getItem(k+'.lan')===LANMOI) return; const cu=localStorage.getItem(k); if(cu){ localStorage.setItem(k+'.'+LANMOI,cu); localStorage.removeItem(k); LUU.cat=1 } localStorage.setItem(k+'.lan',LANMOI) }catch(_){} }
 function luuDoc(){
-  let o=null; try{ o=JSON.parse(localStorage.getItem(LUU.khoa)||'null') }catch(_){ return false } if(!o||o.v!==1||!o.S||!o.S.pet||!o.mine) return false;
+  choiLai(); let o=null; try{ o=JSON.parse(localStorage.getItem(LUU.khoa)||'null') }catch(_){ return false } if(!o||o.v!==1||!o.S||!o.S.pet||!o.mine) return false;
   tuaDat(o.S.tua); const moi=fresh(); S=safeDeep(o.S); for(const k in moi) if(S[k]===undefined) S[k]=moi[k];
   if(S.moi||S.tuGoc) for(const k in MINE) delete MINE[k]; Object.assign(MINE,safeDeep(o.mine)); me=MINE[o.me]||DEMO[o.me]?o.me:'beano'; if(MINE[me]) S.pet=MINE[me]; else MINE[me]=S.pet;
   const tim=id=>(S.stash||[]).find(p=>p.id===id); EG.got=(o.got||[]).map(tim).filter(Boolean); EG.slots=(o.slots||[]).concat([null,null,null]).slice(0,3); EG.seen=o.seen; TV.f=TV.pf=o.f||9; TV.best=o.best||0; BA.biet=o.biet||{}; if(o.at!=null) AD.at=AD.sel=o.at; if(OUT[o.boss]) boss=o.boss; const gio=(Date.now()-(o.S.last||Date.now()))/36e5; if(gio>.016) simulate(S.pet,gio); return true;

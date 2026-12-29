@@ -78,7 +78,7 @@ function banDock(){
 }
 function banSign(){ const e=$q('.sign'); e.innerHTML=`${ITEM.coin}<b>${S.coin}</b><span>${ICO.counter}<b>${sellState().n}/${DB.sellDrink.capDay}</b></span>`; e.dataset.t='Bán ở quán'; e.dataset.d=`Mỗi ngày bán tối đa ${DB.sellDrink.capDay} ly` }
 function banBam(b){
-  const k=b.dataset.ban; if(k==='thoat'){ banDong(); return } if(k==='vuon'){ banDong(); goRoom(NZ-1); return } if(BA.busy) return;
+  const k=b.dataset.ban; if(k==='thoat'){ banDong(); chotCa(); return } if(k==='vuon'){ banDong(); goRoom(NZ-1); return } if(BA.busy) return;
   if(k==='me'){ BA.me=true; BA.ly=null; BA.pha=[]; S_('tap') } else if(k==='khach'){ BA.me=false; const n=BA.g.findIndex(q=>q&&q.st==='ngoi'); if(n>=0){ chonKhach(n); return } }
   else if(k==='ly'){ BA.ly=b.dataset.id; bayKhay(BA.ly); S_('tap') } else if(k==='bo'){ BA.pha.splice(+b.dataset.j,1); S_('tap') }
   else if(k==='nl'){ const id=donNay(); if(!id||BA.pha.length>=unitsOf(DB.recipeById[id]).length){ S_('nav'); return } BA.pha.push(b.dataset.k); BA.cho=T; S_('feed') }
@@ -97,7 +97,7 @@ async function banPha(){
 }
 const homeCam25=()=>{ const x=cam.x; homeCam(); home.x=x; Object.assign(cam,{x}) };
 async function banMo(){
-  if(BA.on) return; capQuan(); BA.on=true; BA.busy=false; BA.me=false; BA.ly=null; BA.pha=[]; BA.g=[null,null,null]; BA.ct=0; root.classList.add('ban'); homeCam25(); banSign(); homeDock(); S_('nav'); const u=U.A; HM.wid++; walk(RW+80,96); await sleep(300); for(const i of [1,0,2]){ if(!BA.on) return; khachVao(i); await sleep(800) }
+  if(BA.on) return; capQuan(); BA.on=true; BA.ca={n:0,thu:0,von:0,mon:{}}; BA.busy=false; BA.me=false; BA.ly=null; BA.pha=[]; BA.g=[null,null,null]; BA.ct=0; root.classList.add('ban'); homeCam25(); banSign(); homeDock(); S_('nav'); const u=U.A; HM.wid++; walk(RW+80,96); await sleep(300); for(const i of [1,0,2]){ if(!BA.on) return; khachVao(i); await sleep(800) }
 }
 function banDong(){ if(!BA.on) return; BA.on=false; BA.busy=false; root.classList.remove('ban','lacban'); if(HM.on) homeCam25(); BA.g.forEach(g=>g&&g.e&&[g.e,g.b,g.t].forEach(e=>e.remove())); BA.g=[null,null,null]; if(HM.on){ face(U.A,'ok'); U.A.rot=0; homeDock() } }
 function banTick(ms){
