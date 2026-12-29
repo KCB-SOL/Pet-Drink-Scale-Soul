@@ -106,7 +106,8 @@ function banTick(ms){ if(BA.ke) return;
   if((BA.ct+=ms*satGuests())>2600){ BA.ct=0; const i=BA.g.indexOf(null); if(i>=0) khachVao(i); if(!BA.me&&donNay()&&T-BA.cho>7000&&!BA.busy&&!$q('.goi26')) homeDock() }
 }
 /* pet uống ly mang theo rồi mới đánh; trang bị cộng chí mạng và miễn nhiễm theo bộ */
-function truocTran(o={},tang=1){ const g=gearBonus(), d=drinkOpt(tang); return Object.assign({team:coDoi()?teamPets():[]},o,d,{gearCrit:g.crit,gearCleanse:g.cleanse}) }
+/* o.yeu: nhóm vị mà boss vùng sợ. Ly đúng nhóm thì gây thêm 25%, như lời mô tả boss; bản gốc chỉ tính cho boss tháp */
+function truocTran(o={},tang=1){ const g=gearBonus(), d=drinkOpt(tang); if(o.yeu){ const l=drinkBuffFor(tang); if(l&&!l.synth&&l.r.group===o.yeu) d.weakBonus=DB.weakBonusMult } return Object.assign({team:coDoi()?teamPets():[]},o,d,{gearCrit:g.crit,gearCleanse:g.cleanse}) }
 function sauTran(won){ thangTran(won); consumeGear(won); if(S.drink&&Math.random()>=shopPerks().recipe) consumeDrink() }
 /* đồ của người chơi không được cộng cho đối thủ: tạm cởi khi tính sức của con khác */
 function khongDo(f){ const g=gearState(), e=g.equip; g.equip={weapon:null,armor:null,shield:null,cloak:null}; try{ return f() } finally{ g.equip=e } }
