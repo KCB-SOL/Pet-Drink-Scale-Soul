@@ -106,7 +106,7 @@ function thuongBoss(id,won){
 }
 /* mục 32: mỗi chuyến phiêu lưu tốn một lượt */
 VH.luot=()=>{ const a=advState(); hop(`<h3>Lượt phiêu lưu</h3><div class="to34">${ICO.luot34}<b>${a.passes}</b></div><p>Mỗi chuyến đi tốn 1 lượt. Xong 3 việc ở quán được 1 lượt, tối đa ${DB.adv.pass.capDay} lượt mỗi ngày.</p><div class="cuoi34"><button class="nut34" data-h="toiviec">${ICO.viec}Tới bảng việc</button></div>`) };
-VH.toiviec=()=>{ hopDong(true); SO.tab='d'; setMode('viec') };
+VH.toiviec=()=>{ hopDong(true); SO.xin='d'; setMode('viec') };
 /* mục 30: chuồng tối đa 3 pet hoang; đầy thì nhận hộp gỗ thay vào */
 function hoang34(rg){ if(!rg.wild) return null; if(!wildFull()){ S.stash=S.stash||[]; S.stash.push(rg.wild); gapPet(rg.wild); return [petSVG(rg.wild,'happy','wd'),1] } rg.wild=null; encState().boxes.push('thuong'); bao34(ICO.home,`Chuồng đủ ${DB.wildMax} pet hoang, nhận hộp gỗ`); return [boxArt('thuong',1),1] }
 /* mục 57: bán bớt đồ thừa, món đang mặc thì giữ */
