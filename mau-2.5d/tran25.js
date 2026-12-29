@@ -136,7 +136,9 @@ const bump=(v)=>{ if(!calm) shake=Math.max(shake,v) };
 
 const shellDraw=(c,s,col,a)=>{ const g=c.createRadialGradient(-s*.3,-s*.35,s*.1,0,0,s); g.addColorStop(0,'rgba(255,255,255,.5)'); g.addColorStop(.55,col+'22'); g.addColorStop(.9,col+'aa'); g.addColorStop(1,col+'00'); c.globalAlpha=a; c.fillStyle=g; c.beginPath(); c.arc(0,0,Math.max(1,s),0,TAU); c.fill() };
 /* quầng sáng vẽ sẵn theo màu, khỏi tạo chuyển sắc mới cho từng hạt ở mỗi khung hình */
-const HALO={}, halo=k=>HALO[k]||(HALO[k]=(()=>{ const n=128,c=document.createElement('canvas'); c.width=c.height=n; const x=c.getContext('2d'), g=x.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2), C=k.length===4?k.replace(/\w/g,'$&$&'):k; g.addColorStop(0,'#fff'); g.addColorStop(.3,C+'cc'); g.addColorStop(1,C+'00'); x.fillStyle=g; x.fillRect(0,0,n,n); return c })());
+/* mọi kiểu màu về #rrggbb để ghép được độ trong. hsl(...)+'00' thì Safari bỏ qua phần đuôi, quầng sáng thành ô vuông đặc */
+const MAU6=document.createElement('canvas').getContext('2d'), mau6=k=>{ MAU6.fillStyle='#ffffff'; MAU6.fillStyle=k; return MAU6.fillStyle };
+const HALO={}, halo=k=>HALO[k]||(HALO[k]=(()=>{ const n=128,c=document.createElement('canvas'); c.width=c.height=n; const x=c.getContext('2d'), g=x.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2), C=mau6(k); g.addColorStop(0,'#fff'); g.addColorStop(.3,C+'cc'); g.addColorStop(1,C+'00'); x.fillStyle=g; x.fillRect(0,0,n,n); return c })());
 /* lớp phủ kín màn hình: trong suốt thì tắt hẳn để máy khỏi trộn màu vô ích */
 const veil=(e,a)=>{ a=Math.round(a*200)/200; if(e.va===a) return; e.va=a; e.style.opacity=a; e.style.visibility=a?'':'hidden' };
 function draw(dt){

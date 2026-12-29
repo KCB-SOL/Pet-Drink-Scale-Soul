@@ -79,7 +79,7 @@ PK.hon30=(c,p,u,q)=>{ const s=p.s*q.k*(1+(p.phong||0)), a=p.a; if(s<2) return; c
 doiRa=()=>{ HON.splice(0).forEach(p=>p.life=0) };
 doiVao=()=>{
   doiRa(); if(!coDoi()||skip) return; const L=teamPets();
-  L.forEach((q,i)=>{ const c=MAUHON[q.species]||`hsl(${q.dna.hue},85%,72%)`, o=i/L.length*TAU; let duoi=0;
+  L.forEach((q,i)=>{ const c=MAUHON[q.species]||mau6(`hsl(${q.dna.hue},85%,72%)`), o=i/L.length*TAU; let duoi=0;
     const p={k:'hon30',img:anhHon(q),c,ten:q.name,t:0,life:1e9,x:U.A.x,y:-200,z:0,vx:0,vy:0,vz:0,g:0,s:port?44:58,rot:0,vr:0,a:1,orb:U.A,phong:0};
     p.path=()=>{ const u=U.A, w=T/1150+o, R=u.w*.62+(port?34:62); let x=u.x+Math.cos(w)*R, z=u.z+Math.sin(w)*R*.75, y=-TRAY-u.h*.62+u.y*.5+Math.sin(T/420+o*2)*16;
       if(p.ung){ const t=(T-p.ung)/900, k=Math.sin(Math.PI*clamp01(t)); x=lerp(x,u.x+(port?20:46),k); y=lerp(y,-TRAY-u.h-74,k); z=lerp(z,u.z+40,k); p.phong=k*.7; if(t>=1){ p.ung=0; p.phong=0; p.xong=1; p.a=.45 } }

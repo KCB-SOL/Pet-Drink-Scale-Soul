@@ -21704,7 +21704,7 @@ PK.hon30=(c,p,u,q)=>{ const s=p.s*q.k*(1+(p.phong||0)), a=p.a; if(s<2) return; c
 doiRa=()=>{ HON.splice(0).forEach(p=>p.life=0) };
 doiVao=()=>{
   doiRa(); if(!coDoi()||skip) return; const L=teamPets();
-  L.forEach((q,i)=>{ const c=MAUHON[q.species]||`hsl(${q.dna.hue},85%,72%)`, o=i/L.length*TAU; let duoi=0;
+  L.forEach((q,i)=>{ const c=MAUHON[q.species]||mau6(`hsl(${q.dna.hue},85%,72%)`), o=i/L.length*TAU; let duoi=0;
     const p={k:'hon30',img:anhHon(q),c,ten:q.name,t:0,life:1e9,x:U.A.x,y:-200,z:0,vx:0,vy:0,vz:0,g:0,s:port?44:58,rot:0,vr:0,a:1,orb:U.A,phong:0};
     p.path=()=>{ const u=U.A, w=T/1150+o, R=u.w*.62+(port?34:62); let x=u.x+Math.cos(w)*R, z=u.z+Math.sin(w)*R*.75, y=-TRAY-u.h*.62+u.y*.5+Math.sin(T/420+o*2)*16;
       if(p.ung){ const t=(T-p.ung)/900, k=Math.sin(Math.PI*clamp01(t)); x=lerp(x,u.x+(port?20:46),k); y=lerp(y,-TRAY-u.h-74,k); z=lerp(z,u.z+40,k); p.phong=k*.7; if(t>=1){ p.ung=0; p.phong=0; p.xong=1; p.a=.45 } }
@@ -23024,7 +23024,9 @@ const bump=(v)=>{ if(!calm) shake=Math.max(shake,v) };
 
 const shellDraw=(c,s,col,a)=>{ const g=c.createRadialGradient(-s*.3,-s*.35,s*.1,0,0,s); g.addColorStop(0,'rgba(255,255,255,.5)'); g.addColorStop(.55,col+'22'); g.addColorStop(.9,col+'aa'); g.addColorStop(1,col+'00'); c.globalAlpha=a; c.fillStyle=g; c.beginPath(); c.arc(0,0,Math.max(1,s),0,TAU); c.fill() };
 /* quầng sáng vẽ sẵn theo màu, khỏi tạo chuyển sắc mới cho từng hạt ở mỗi khung hình */
-const HALO={}, halo=k=>HALO[k]||(HALO[k]=(()=>{ const n=128,c=document.createElement('canvas'); c.width=c.height=n; const x=c.getContext('2d'), g=x.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2), C=k.length===4?k.replace(/\w/g,'$&$&'):k; g.addColorStop(0,'#fff'); g.addColorStop(.3,C+'cc'); g.addColorStop(1,C+'00'); x.fillStyle=g; x.fillRect(0,0,n,n); return c })());
+/* mọi kiểu màu về #rrggbb để ghép được độ trong. hsl(...)+'00' thì Safari bỏ qua phần đuôi, quầng sáng thành ô vuông đặc */
+const MAU6=document.createElement('canvas').getContext('2d'), mau6=k=>{ MAU6.fillStyle='#ffffff'; MAU6.fillStyle=k; return MAU6.fillStyle };
+const HALO={}, halo=k=>HALO[k]||(HALO[k]=(()=>{ const n=128,c=document.createElement('canvas'); c.width=c.height=n; const x=c.getContext('2d'), g=x.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2), C=mau6(k); g.addColorStop(0,'#fff'); g.addColorStop(.3,C+'cc'); g.addColorStop(1,C+'00'); x.fillStyle=g; x.fillRect(0,0,n,n); return c })());
 /* lớp phủ kín màn hình: trong suốt thì tắt hẳn để máy khỏi trộn màu vô ích */
 const veil=(e,a)=>{ a=Math.round(a*200)/200; if(e.va===a) return; e.va=a; e.style.opacity=a; e.style.visibility=a?'':'hidden' };
 function draw(dt){
