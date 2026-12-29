@@ -160,7 +160,7 @@ const bossK=id=>.7+.3*Math.min(1,regLevel(id)/DB.regionBossAt);
 async function roadFight(){
   if(AD.busy||fighting) return; AD.busy=true; const id=seq, t=AD.trip, n=t.step, foe=foeOf(n), b=foe._boss; AD.wid++; await fade(1); if(seq!==id){ fade(0); return } AD.on=false; root.classList.remove('duong'); homeCam(); scene();
   putFoe(foe,b?1.42:1.04); setPet('A',S.pet); plate('a',S.pet); full(); fade(0); const k=b?bossK(t.id):1; if(b){ await truocBoss('v:'+t.id,foe); if(seq!==id) return }
-  const won=(await B.run(battleLive(S.pet,foe,truocTran(b?{mult:bossV(t.id)}:{}),b?{mech:b.mech,mechP:b.mechP,mult:b.mult*k,name:b.name,bossSkill:DB.bossSkills[b.name]||null}:{mult:foe._he||1,ai:.45+.06*regLevel(t.id)})))==='A';
+  const won=(await B.run(battleLive(S.pet,foe,truocTran(b?{mult:bossV(t.id),yeu:b.weak}:{}),b?{mech:b.mech,mechP:b.mechP,mult:b.mult*k,name:b.name,bossSkill:DB.bossSkills[b.name]||null}:{mult:foe._he||1,ai:.45+.06*regLevel(t.id)})))==='A';
   sauTran(won); if(won){ t.done=n+1; const c=n===0?Math.floor(t.coin*.3):n===2?Math.floor(t.coin*.3):t.coin-2*Math.floor(t.coin*.3); t.bag.xu=(t.bag.xu||0)+c; if(n<4) lootShow([[ITEM.coin,c]]) }
   await sleep(won?(n<4?1700:900):1300); if(seq!==id) return; if(won&&n===4){ await roadEnd(id); return } await fade(1); if(seq!==id){ fade(0); return } setMode('road'); fade(0);
 }
