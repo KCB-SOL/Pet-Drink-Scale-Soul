@@ -603,3 +603,13 @@
 #b25 .hop44{display:block;margin:4px auto;animation:hop44 1.4s infinite}#b25 .hop44 svg{width:128px;height:128px}@keyframes hop44{0%,60%,100%{transform:none}68%{transform:rotate(-8deg) scale(1.06)}78%{transform:rotate(8deg) scale(1.06)}88%{transform:rotate(-4deg)}}#b25 .luoi44{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:8px;margin:8px 0}#b25 .luoi44 span{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fffdf4;border:3px solid #e2c48c;border-radius:14px;padding:6px 4px;animation:b26qua .4s cubic-bezier(.2,1.7,.4,1) var(--d) backwards}#b25 .luoi44 .to44{grid-row:span 2;background:#efe0ff;border-color:#a774e0}#b25 .luoi44 i svg{width:44px;height:44px;display:block}#b25 .luoi44 .to44 i svg{width:92px;height:108px}#b25 .luoi44 b{font-size:14px;line-height:1.2;text-align:center}#b25 .luoi44 small{font-size:12px;line-height:1.2;text-align:center}
 @media(max-height:430px){#b25 .hop44 svg{width:92px;height:92px}#b25 .luoi44 i svg{width:32px;height:32px}#b25 .luoi44 .to44 i svg{width:66px;height:78px}#b25 .luoi44 span{padding:3px}#b25 .luoi44 b{font-size:12.5px}#b25 .luoi44 small{font-size:11px}}
 #b25 .hop44{background:none;border:0;padding:0}
+/* chọn ổ, chọn trứng để ủ ấm */
+#b25 .dial25.ochon25{outline:5px solid #ffd24a;outline-offset:3px;border-radius:50%}
+#b25 .rooms.moi25 .qt25:not(:disabled){animation:moi25 .9s ease-in-out infinite alternate}
+@keyframes moi25{to{transform:translateY(-7px)}}
+#b25 .am25{display:flex;align-items:center;justify-content:center;gap:14px}
+#b25 .am25 i,#b25 .chonam25 svg{width:64px;height:78px;display:block}
+#b25 .am25 svg{width:100%;height:100%}
+#b25 .chonam25{display:flex;gap:10px;justify-content:center}
+#b25 .chonam25 button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 12px;min-width:112px;border-radius:16px;border:3px solid #e2c48f;background:#fffaf0;color:#5a2c18;font:inherit;font-weight:800}
+#b25 .chonam25 small{font-weight:600;opacity:.8}

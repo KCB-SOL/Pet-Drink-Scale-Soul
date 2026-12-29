@@ -2,7 +2,7 @@
    Trang chính lấy mạng trước nên có mạng là luôn nhận bản mới; mạng chậm quá 4 giây hoặc mất mạng thì dùng bản đã cất.
    Nhạc và hình lấy bản đã cất trước. KHI RA BẢN MỚI: tăng VER.
    Chỉ dọn ô của chính game này, không đụng ô 'petdrink-…' của bản 1.x nếu hai bản nằm cạnh nhau. */
-const VER='2.0.0', TEN='petdrink25-', C=TEN+VER;
+const VER='2.0.0-2', TEN='petdrink25-', C=TEN+VER;
 const CAN=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-180.png'], THEM=['./nhac-lofi.mp3'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(CAN.map(u=>new Request(u,{cache:'reload'}))).then(()=>Promise.all(THEM.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{}))))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(TEN)&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));

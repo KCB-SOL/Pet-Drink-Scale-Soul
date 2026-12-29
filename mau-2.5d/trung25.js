@@ -62,7 +62,9 @@ function eggGuest(){ setPet('A',S.pet,port?.62:.8); if(EG.dau){ U.A.el.style.dis
 function eggOpen(){
   EG.on=true; EG.busy=false; EG.tap=null; EG.hero&&EG.hero.el.remove(); EG.hero=null; TH=GO; backdrop(); eggStock();
   if(!EG.seen&&S.thu&&eggStored().length>9){ EG.seen=1; ['rare','ancient'].forEach((t,i)=>{ const e=eggStored().find(x=>x.type===t); e.start=Date.now()-hatchHours(t)*36e5*[1.01,.45][i]; EG.slots[i]=e.id }) }
-  eggGuest(); eggScene(); eggDock(); shelf();
+  /* trứng đang ấp từ bản lưu cũ chưa có ổ thì xếp vào ổ trống */
+  eggActive().filter(e=>!EG.slots.includes(e.id)).forEach(e=>{ const i=EG.slots.findIndex((_,n)=>!slotEgg(n)); if(i>=0) EG.slots[i]=e.id });
+  eggGuest(); eggScene(); eggDock(); shelf(); oChon(null);
 }
 function eggTick(ms){
   /* trứng nở theo giờ thật; chế độ thử thì 8 đến 20 giây */
@@ -71,7 +73,7 @@ function eggTick(ms){
     if(EG.tap&&(h.p=(h.p||0)+ms)>900){ h.p=0; ring(h.x,h.z,'#fff3cf',190,800,10); tw(h,{rot:-5},90).then(()=>tw(h,{rot:5},120)).then(()=>tw(h,{rot:0},90)) } }
 }
 async function eggPut(type){
-  const i=EG.slots.findIndex((_,n)=>!slotEgg(n)); if(i<0||EG.busy){ S_('nav'); return }
+  const i=EG.o!=null&&!slotEgg(EG.o)?EG.o:EG.slots.findIndex((_,n)=>!slotEgg(n)); if(i<0||EG.busy){ S_('nav'); if(i<0) bao34(ICO.egg,'Ba ổ đều đang ấp',1); return } oChon(null);
   const act=new Set(eggActive().map(e=>e.id)); eggIncubate(type); const e=eggActive().find(x=>!act.has(x.id)); if(!e) return; EG.slots[i]=e.id; const n=EG.nests[i]; eggDock(); eggPaint();
   n.egg.classList.remove('roi25'); void n.egg.offsetWidth; n.egg.classList.add('roi25'); S_('tap'); await sleep(260); for(let j=0;j<8;j++) add({k:'puff',x:n.x+rnd(-60,60),y:-100*n.k,z:n.z+30,vx:rnd(-60,60),vy:-40,c:'#ffd98a',s:18,life:420});
 }
@@ -115,7 +117,9 @@ function hatchFx(lv,cols,u){
 /* chữ lớn giữa màn, chỉ hiện ở khoảnh khắc chính */
 function title(h){ const e=$q('.ttl'); if(h){ e.innerHTML=h; e.classList.add('on') } else e.classList.remove('on') }
 function eggTap(k){ if(EG.tap){ EG.tap(); return } if(EG.busy||!k||!k.startsWith('nest')) return; const i=+k.slice(4), e=slotEgg(i), n=EG.nests[i];
-  if(e&&eggPct(e)>=1) eggHatch(i); else if(e){ S_('tap'); n.egg.classList.remove('lac25'); void n.egg.offsetWidth; n.egg.classList.add('lac25') } else { const t=eggStored()[0]; if(t) eggPut(t.type) } }
+  if(e&&eggPct(e)>=1) eggHatch(i); else if(e){ S_('tap'); n.egg.classList.remove('lac25'); void n.egg.offsetWidth; n.egg.classList.add('lac25'); amXem(e.id) } else { S_('tap'); const co=eggStored().length; oChon(co?i:null); bao34(ICO.egg,co?'Chọn trứng để đặt vào ổ này':'Trong kho chưa có trứng',!co) } }
+/* bấm ổ trống là chọn ổ, người chơi tự chọn quả: không tự lấy quả nào thay họ */
+function oChon(i){ EG.o=i; EG.nests.forEach((n,j)=>n.dial.classList.toggle('ochon25',j===i)); $q('.rooms').classList.toggle('moi25',i!=null) }
 /* ---------- hai kiểu hạt mới: tia sáng xoay và cột sáng ---------- */
 const PK={
   rays(c,p,u,q){ const R=p.s*q.k*Math.min(1,p.t/220), a=Math.min(1,(1-u)*2.5)*.75; c.rotate(T/2600); const n=14; for(let i=0;i<n;i++){ const col=p.c[i%p.c.length], g=c.createRadialGradient(0,0,R*.08,0,0,R); g.addColorStop(0,col); g.addColorStop(1,col+'00'); c.globalAlpha=a*(i%2?.55:1); c.fillStyle=g; const o=i/n*TAU; c.beginPath(); c.moveTo(0,0); c.lineTo(Math.cos(o-.12)*R,Math.sin(o-.12)*R); c.lineTo(Math.cos(o+.12)*R,Math.sin(o+.12)*R); c.fill() } },

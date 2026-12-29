@@ -40,5 +40,7 @@ const QUAI={
 /* sức quái dò theo pet của người chơi, như luật tháp và boss vùng */
 function quaiFoe(name,k=.8){
   const q=QUAI[name]||QUAI['Mọt hạt'], p=khongDo(()=>tunePet(Math.round(petPower(S.pet)*k),{species:q[0],rarity:'common'}));
-  p.name=name; p._quai=name; p.stage='adult'; p.form=null; p.traits=[]; Object.assign(p.dna,{hue:q[1],sat:q[2],light:q[3],pattern:0,size:1}); return p;
+  const dich=petPower(p); p.name=name; p._quai=name; p.stage='adult'; p.form=null; p.traits=[]; p._he=Math.min(1,dich/(petPower(p)||1)); /* vẽ dáng trưởng thành nhưng sức giữ như đã dò: trước đây bé sơ sinh gặp quái mạnh gấp đôi mình */ Object.assign(p.dna,{hue:q[1],sat:q[2],light:q[3],pattern:0,size:1}); return p;
 }
+/* sức hai trận quái trên đường so với bé; và phần nới cho bé khi gặp boss vùng */
+const QUAI_K=[.95,1.08], bossV=id=>id==='doitra'?1.75:1.4;

@@ -61,7 +61,7 @@ const ri_=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 function rollTrip(i){
   const m=AV[i], seeds={}, L=[]; m.seeds.forEach(s=>{ if(Math.random()<.75){ const n=ri_(1,3); for(let j=0;j<n;j++) L.push(s) } }); for(let j=ri_(1,3);j>0;j--) L.push(m.mat); L.sort(()=>Math.random()-.5); while(L.length<2) L.push('xu');
   const h=Math.ceil(L.length/2), names=[...(DB.critters[m.feature])].filter(n=>QUAI[n]).sort(()=>Math.random()-.5);
-  return {i,id:m.id,step:0,done:0,x:120,items:{1:L.slice(0,h).map(k=>({k})),3:L.slice(h).map(k=>({k}))},foes:{0:quaiFoe(names[0],.96),2:quaiFoe(names[1],1.06),4:null},bag:{},coin:Math.round(ri_(18,34)*perkOf('coin'))};
+  return {i,id:m.id,step:0,done:0,x:120,items:{1:L.slice(0,h).map(k=>({k})),3:L.slice(h).map(k=>({k}))},foes:{0:quaiFoe(names[0],QUAI_K[0]),2:quaiFoe(names[1],QUAI_K[1]),4:null},bag:{},coin:Math.round(ri_(18,34)*perkOf('coin'))};
 }
 async function avGo(){
   if(AD.busy||fighting) return; const i=AD.sel; if(!avMo(i)) return; const co=AD.trip&&AD.trip.i===i; if(!co&&!S.thu&&advState().passes<1){ S_('nav'); VH.luot(); return } if(!co&&S.pet.care.energy<20&&!S.thu){ S_('nav'); const e=$q('.sign'); e.classList.remove('lac25'); void e.offsetWidth; e.classList.add('lac25'); return }
@@ -160,7 +160,7 @@ const bossK=id=>.7+.3*Math.min(1,regLevel(id)/DB.regionBossAt);
 async function roadFight(){
   if(AD.busy||fighting) return; AD.busy=true; const id=seq, t=AD.trip, n=t.step, foe=foeOf(n), b=foe._boss; AD.wid++; await fade(1); if(seq!==id){ fade(0); return } AD.on=false; root.classList.remove('duong'); homeCam(); scene();
   putFoe(foe,b?1.42:1.04); setPet('A',S.pet); plate('a',S.pet); full(); fade(0); const k=b?bossK(t.id):1; if(b){ await truocBoss('v:'+t.id,foe); if(seq!==id) return }
-  const won=(await B.run(battleLive(S.pet,foe,truocTran(b?{mult:t.id==='doitra'?1.55:1.4}:{}),b?{mech:b.mech,mechP:b.mechP,mult:b.mult*k,name:b.name,bossSkill:DB.bossSkills[b.name]||null}:{ai:.45+.06*regLevel(t.id)})))==='A';
+  const won=(await B.run(battleLive(S.pet,foe,truocTran(b?{mult:bossV(t.id)}:{}),b?{mech:b.mech,mechP:b.mechP,mult:b.mult*k,name:b.name,bossSkill:DB.bossSkills[b.name]||null}:{mult:foe._he||1,ai:.45+.06*regLevel(t.id)})))==='A';
   sauTran(won); if(won){ t.done=n+1; const c=n===0?Math.floor(t.coin*.3):n===2?Math.floor(t.coin*.3):t.coin-2*Math.floor(t.coin*.3); t.bag.xu=(t.bag.xu||0)+c; if(n<4) lootShow([[ITEM.coin,c]]) }
   await sleep(won?(n<4?1700:900):1300); if(seq!==id) return; if(won&&n===4){ await roadEnd(id); return } await fade(1); if(seq!==id){ fade(0); return } setMode('road'); fade(0);
 }

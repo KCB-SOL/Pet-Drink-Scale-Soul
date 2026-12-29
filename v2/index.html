@@ -2892,6 +2892,16 @@ body.b25mau{overflow:hidden}body.b25mau>:not(#b25):not(script){display:none!impo
 #b25 .hop44{display:block;margin:4px auto;animation:hop44 1.4s infinite}#b25 .hop44 svg{width:128px;height:128px}@keyframes hop44{0%,60%,100%{transform:none}68%{transform:rotate(-8deg) scale(1.06)}78%{transform:rotate(8deg) scale(1.06)}88%{transform:rotate(-4deg)}}#b25 .luoi44{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:8px;margin:8px 0}#b25 .luoi44 span{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fffdf4;border:3px solid #e2c48c;border-radius:14px;padding:6px 4px;animation:b26qua .4s cubic-bezier(.2,1.7,.4,1) var(--d) backwards}#b25 .luoi44 .to44{grid-row:span 2;background:#efe0ff;border-color:#a774e0}#b25 .luoi44 i svg{width:44px;height:44px;display:block}#b25 .luoi44 .to44 i svg{width:92px;height:108px}#b25 .luoi44 b{font-size:14px;line-height:1.2;text-align:center}#b25 .luoi44 small{font-size:12px;line-height:1.2;text-align:center}
 @media(max-height:430px){#b25 .hop44 svg{width:92px;height:92px}#b25 .luoi44 i svg{width:32px;height:32px}#b25 .luoi44 .to44 i svg{width:66px;height:78px}#b25 .luoi44 span{padding:3px}#b25 .luoi44 b{font-size:12.5px}#b25 .luoi44 small{font-size:11px}}
 #b25 .hop44{background:none;border:0;padding:0}
+/* chọn ổ, chọn trứng để ủ ấm */
+#b25 .dial25.ochon25{outline:5px solid #ffd24a;outline-offset:3px;border-radius:50%}
+#b25 .rooms.moi25 .qt25:not(:disabled){animation:moi25 .9s ease-in-out infinite alternate}
+@keyframes moi25{to{transform:translateY(-7px)}}
+#b25 .am25{display:flex;align-items:center;justify-content:center;gap:14px}
+#b25 .am25 i,#b25 .chonam25 svg{width:64px;height:78px;display:block}
+#b25 .am25 svg{width:100%;height:100%}
+#b25 .chonam25{display:flex;gap:10px;justify-content:center}
+#b25 .chonam25 button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 12px;min-width:112px;border-radius:16px;border:3px solid #e2c48f;background:#fffaf0;color:#5a2c18;font:inherit;font-weight:800}
+#b25 .chonam25 small{font-weight:600;opacity:.8}
 </style>
 </head>
 <body class="b25mau">
@@ -19970,7 +19980,9 @@ function eggGuest(){ setPet('A',S.pet,port?.62:.8); if(EG.dau){ U.A.el.style.dis
 function eggOpen(){
   EG.on=true; EG.busy=false; EG.tap=null; EG.hero&&EG.hero.el.remove(); EG.hero=null; TH=GO; backdrop(); eggStock();
   if(!EG.seen&&S.thu&&eggStored().length>9){ EG.seen=1; ['rare','ancient'].forEach((t,i)=>{ const e=eggStored().find(x=>x.type===t); e.start=Date.now()-hatchHours(t)*36e5*[1.01,.45][i]; EG.slots[i]=e.id }) }
-  eggGuest(); eggScene(); eggDock(); shelf();
+  /* trứng đang ấp từ bản lưu cũ chưa có ổ thì xếp vào ổ trống */
+  eggActive().filter(e=>!EG.slots.includes(e.id)).forEach(e=>{ const i=EG.slots.findIndex((_,n)=>!slotEgg(n)); if(i>=0) EG.slots[i]=e.id });
+  eggGuest(); eggScene(); eggDock(); shelf(); oChon(null);
 }
 function eggTick(ms){
   /* trứng nở theo giờ thật; chế độ thử thì 8 đến 20 giây */
@@ -19979,7 +19991,7 @@ function eggTick(ms){
     if(EG.tap&&(h.p=(h.p||0)+ms)>900){ h.p=0; ring(h.x,h.z,'#fff3cf',190,800,10); tw(h,{rot:-5},90).then(()=>tw(h,{rot:5},120)).then(()=>tw(h,{rot:0},90)) } }
 }
 async function eggPut(type){
-  const i=EG.slots.findIndex((_,n)=>!slotEgg(n)); if(i<0||EG.busy){ S_('nav'); return }
+  const i=EG.o!=null&&!slotEgg(EG.o)?EG.o:EG.slots.findIndex((_,n)=>!slotEgg(n)); if(i<0||EG.busy){ S_('nav'); if(i<0) bao34(ICO.egg,'Ba ổ đều đang ấp',1); return } oChon(null);
   const act=new Set(eggActive().map(e=>e.id)); eggIncubate(type); const e=eggActive().find(x=>!act.has(x.id)); if(!e) return; EG.slots[i]=e.id; const n=EG.nests[i]; eggDock(); eggPaint();
   n.egg.classList.remove('roi25'); void n.egg.offsetWidth; n.egg.classList.add('roi25'); S_('tap'); await sleep(260); for(let j=0;j<8;j++) add({k:'puff',x:n.x+rnd(-60,60),y:-100*n.k,z:n.z+30,vx:rnd(-60,60),vy:-40,c:'#ffd98a',s:18,life:420});
 }
@@ -20023,7 +20035,9 @@ function hatchFx(lv,cols,u){
 /* chữ lớn giữa màn, chỉ hiện ở khoảnh khắc chính */
 function title(h){ const e=$q('.ttl'); if(h){ e.innerHTML=h; e.classList.add('on') } else e.classList.remove('on') }
 function eggTap(k){ if(EG.tap){ EG.tap(); return } if(EG.busy||!k||!k.startsWith('nest')) return; const i=+k.slice(4), e=slotEgg(i), n=EG.nests[i];
-  if(e&&eggPct(e)>=1) eggHatch(i); else if(e){ S_('tap'); n.egg.classList.remove('lac25'); void n.egg.offsetWidth; n.egg.classList.add('lac25') } else { const t=eggStored()[0]; if(t) eggPut(t.type) } }
+  if(e&&eggPct(e)>=1) eggHatch(i); else if(e){ S_('tap'); n.egg.classList.remove('lac25'); void n.egg.offsetWidth; n.egg.classList.add('lac25'); amXem(e.id) } else { S_('tap'); const co=eggStored().length; oChon(co?i:null); bao34(ICO.egg,co?'Chọn trứng để đặt vào ổ này':'Trong kho chưa có trứng',!co) } }
+/* bấm ổ trống là chọn ổ, người chơi tự chọn quả: không tự lấy quả nào thay họ */
+function oChon(i){ EG.o=i; EG.nests.forEach((n,j)=>n.dial.classList.toggle('ochon25',j===i)); $q('.rooms').classList.toggle('moi25',i!=null) }
 /* ---------- hai kiểu hạt mới: tia sáng xoay và cột sáng ---------- */
 const PK={
   rays(c,p,u,q){ const R=p.s*q.k*Math.min(1,p.t/220), a=Math.min(1,(1-u)*2.5)*.75; c.rotate(T/2600); const n=14; for(let i=0;i<n;i++){ const col=p.c[i%p.c.length], g=c.createRadialGradient(0,0,R*.08,0,0,R); g.addColorStop(0,col); g.addColorStop(1,col+'00'); c.globalAlpha=a*(i%2?.55:1); c.fillStyle=g; const o=i/n*TAU; c.beginPath(); c.moveTo(0,0); c.lineTo(Math.cos(o-.12)*R,Math.sin(o-.12)*R); c.lineTo(Math.cos(o+.12)*R,Math.sin(o+.12)*R); c.fill() } },
@@ -20709,7 +20723,7 @@ async function towerFight(){
   if(TV.busy||fighting) return; const f=TV.f, moi=f>TV.best, tl=towerState(), gia=DB.tower.ticketCost(f); if(f>TV.best+1){ S_('nav'); bao34(ICO.o_khoa,`Qua tầng ${TV.best+1} trước đã`,1); climbTo(TV.best+1); return } if(moi&&met34(10)) return; if(moi&&!S.thu&&tl.tickets<gia){ S_('nav'); VH.ve(); return } if(moi&&!S.thu) tl.tickets-=gia; if(moi) S.pet.care.energy=clamp(S.pet.care.energy-6); LUU.ban=true;
   TV.busy=true; const id=seq, foe=khongDo(()=>makeFloorFoe(f)), b=foe._boss; await fade(1); TV.busy=false; if(seq!==id){ fade(0); return } TV.on=false; root.classList.remove('thap'); setTheme(IN[stOf(f)]);
   putFoe(foe,b?(foe._mini?1.2:1.42):1.04); setPet('A',S.pet); plate('a',S.pet); full(); Object.assign(cam,home); fade(0); if(b){ await truocBoss('t:'+f,foe); if(seq!==id) return }
-  const pr=(DB.tower.pressure?DB.tower.pressure(f):1)*(foe._scale||1), won=(await B.run(battleLive(S.pet,foe,{...truocTran({},f),autoPassive:automaPassive(),regionFit:petFitsFloor(S.pet,f)},Object.assign({ai:Math.min(1,.3+f/60)},b?{mech:b.mech,mechP:b.mechP,mult:(b.mult||1)*pr,name:b.name,bossSkill:DB.bossSkills[b.name]||null}:{mult:pr,name:foe.name}))))==='A';
+  const pr=(DB.tower.pressure?DB.tower.pressure(f):1)*(foe._scale||1)*thapHe(f), won=(await B.run(battleLive(S.pet,foe,{...truocTran({},f),autoPassive:automaPassive(),regionFit:petFitsFloor(S.pet,f)},Object.assign({ai:Math.min(1,.3+f/60)},b?{mech:b.mech,mechP:b.mechP,mult:(b.mult||1)*pr,name:b.name,bossSkill:DB.bossSkills[b.name]||null}:{mult:pr,name:foe.name}))))==='A';
   sauTran(won); if(won&&moi){ TV.best=f; towerState().best=f; towerState().floor=Math.min(110,f+1); S.pet.bond=clamp(S.pet.bond+1); if(b){ sqMark&&sqGhi34(f); lifeAdd('boss','Hạ '+b.name) } loot(f); exp34(18+f) } else if(!won&&moi){ exp34(6); if(b) sqGhi34(f,1) } await sleep(won?2600:1500); if(seq!==id) return; await fade(1); if(seq!==id){ fade(0); return } setMode('tower'); fade(0); if(won&&f<110){ await sleep(350); if(TV.on&&TV.f===f) climbTo(f+1); if(moi||keChua(f)) quaTang35(f) }
 }
 function loot(f){ let r; try{ r=floorReward(f) }catch(_){ return } const L=[[ITEM.coin,r.coin],[ITEM.expSeed,r.expSeed],...(r.gear?[[gearArt(r.gear),1]]:[]),...(r.core?[[ICO.loi34,1]]:[]),...(r.goldEgg?[[eggSVG('golden'),1]]:[]),...Object.entries((r.seeds||[]).reduce((o,s)=>(o[s]=(o[s]||0)+1,o),{})).map(([s,n])=>[ITEM[s],n])].filter(x=>x[0]&&x[1]); lootShow(L) }
@@ -20756,8 +20770,10 @@ const QUAI={
 /* sức quái dò theo pet của người chơi, như luật tháp và boss vùng */
 function quaiFoe(name,k=.8){
   const q=QUAI[name]||QUAI['Mọt hạt'], p=khongDo(()=>tunePet(Math.round(petPower(S.pet)*k),{species:q[0],rarity:'common'}));
-  p.name=name; p._quai=name; p.stage='adult'; p.form=null; p.traits=[]; Object.assign(p.dna,{hue:q[1],sat:q[2],light:q[3],pattern:0,size:1}); return p;
+  const dich=petPower(p); p.name=name; p._quai=name; p.stage='adult'; p.form=null; p.traits=[]; p._he=Math.min(1,dich/(petPower(p)||1)); /* vẽ dáng trưởng thành nhưng sức giữ như đã dò: trước đây bé sơ sinh gặp quái mạnh gấp đôi mình */ Object.assign(p.dna,{hue:q[1],sat:q[2],light:q[3],pattern:0,size:1}); return p;
 }
+/* sức hai trận quái trên đường so với bé; và phần nới cho bé khi gặp boss vùng */
+const QUAI_K=[.95,1.08], bossV=id=>id==='doitra'?1.75:1.4;
 /* ==========================================================
    PHIÊU LƯU: bản đồ 6 đảo nguyên liệu trên biển mây, rồi con đường 5 chặng trong từng vùng.
    Vùng, tên chặng, hạt giống, nguyên liệu, năng lượng, độ thân, boss: lấy từ DB.maps, DB.mapNodes, DB.region, DB.regionBoss.
@@ -20821,7 +20837,7 @@ const ri_=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 function rollTrip(i){
   const m=AV[i], seeds={}, L=[]; m.seeds.forEach(s=>{ if(Math.random()<.75){ const n=ri_(1,3); for(let j=0;j<n;j++) L.push(s) } }); for(let j=ri_(1,3);j>0;j--) L.push(m.mat); L.sort(()=>Math.random()-.5); while(L.length<2) L.push('xu');
   const h=Math.ceil(L.length/2), names=[...(DB.critters[m.feature])].filter(n=>QUAI[n]).sort(()=>Math.random()-.5);
-  return {i,id:m.id,step:0,done:0,x:120,items:{1:L.slice(0,h).map(k=>({k})),3:L.slice(h).map(k=>({k}))},foes:{0:quaiFoe(names[0],.96),2:quaiFoe(names[1],1.06),4:null},bag:{},coin:Math.round(ri_(18,34)*perkOf('coin'))};
+  return {i,id:m.id,step:0,done:0,x:120,items:{1:L.slice(0,h).map(k=>({k})),3:L.slice(h).map(k=>({k}))},foes:{0:quaiFoe(names[0],QUAI_K[0]),2:quaiFoe(names[1],QUAI_K[1]),4:null},bag:{},coin:Math.round(ri_(18,34)*perkOf('coin'))};
 }
 async function avGo(){
   if(AD.busy||fighting) return; const i=AD.sel; if(!avMo(i)) return; const co=AD.trip&&AD.trip.i===i; if(!co&&!S.thu&&advState().passes<1){ S_('nav'); VH.luot(); return } if(!co&&S.pet.care.energy<20&&!S.thu){ S_('nav'); const e=$q('.sign'); e.classList.remove('lac25'); void e.offsetWidth; e.classList.add('lac25'); return }
@@ -20920,7 +20936,7 @@ const bossK=id=>.7+.3*Math.min(1,regLevel(id)/DB.regionBossAt);
 async function roadFight(){
   if(AD.busy||fighting) return; AD.busy=true; const id=seq, t=AD.trip, n=t.step, foe=foeOf(n), b=foe._boss; AD.wid++; await fade(1); if(seq!==id){ fade(0); return } AD.on=false; root.classList.remove('duong'); homeCam(); scene();
   putFoe(foe,b?1.42:1.04); setPet('A',S.pet); plate('a',S.pet); full(); fade(0); const k=b?bossK(t.id):1; if(b){ await truocBoss('v:'+t.id,foe); if(seq!==id) return }
-  const won=(await B.run(battleLive(S.pet,foe,truocTran(b?{mult:t.id==='doitra'?1.55:1.4}:{}),b?{mech:b.mech,mechP:b.mechP,mult:b.mult*k,name:b.name,bossSkill:DB.bossSkills[b.name]||null}:{ai:.45+.06*regLevel(t.id)})))==='A';
+  const won=(await B.run(battleLive(S.pet,foe,truocTran(b?{mult:bossV(t.id)}:{}),b?{mech:b.mech,mechP:b.mechP,mult:b.mult*k,name:b.name,bossSkill:DB.bossSkills[b.name]||null}:{mult:foe._he||1,ai:.45+.06*regLevel(t.id)})))==='A';
   sauTran(won); if(won){ t.done=n+1; const c=n===0?Math.floor(t.coin*.3):n===2?Math.floor(t.coin*.3):t.coin-2*Math.floor(t.coin*.3); t.bag.xu=(t.bag.xu||0)+c; if(n<4) lootShow([[ITEM.coin,c]]) }
   await sleep(won?(n<4?1700:900):1300); if(seq!==id) return; if(won&&n===4){ await roadEnd(id); return } await fade(1); if(seq!==id){ fade(0); return } setMode('road'); fade(0);
 }
@@ -21373,14 +21389,14 @@ function choTrang(){
   const L=hangBay(), t=SO.tab; if(!L.some(h=>h[0]===SO.sel)) SO.sel=L[0][0]; const h=L.find(q=>q[0]===SO.sel), id=h[0], n=t==='le'?3:t==='nl'?5:5; let r='';
   for(let i=0;i<L.length;i+=n) r+=`<div class="ke27" style="--n:${n}">${L.slice(i,i+n).map(q=>`<button data-so="sel" data-v="${q[0]}" class="${q[0]===id?'on':''}" aria-label="${q[4]}">${q[1]}${q[3]==='on'?`<i>${ICO.xong}</i>`:q[3]==='co'?`<i class="kho">${ICO.thung}</i>`:`<b>${ITEM.coin}${q[2]}</b>`}${q[3][0]==='x'&&q[3]!=='x0'?`<em>${q[3]}</em>`:''}</button>`).join('')}</div>`;
   const thieu=S.coin<h[2], mua=(txt='Mua',cam=0)=>`<button class="nhan26 lon" data-so="mua" data-v="${id}" ${thieu||cam?'disabled':''}>${ITEM.coin}${h[2]}<span>${cam||(thieu?'Chưa đủ xu':txt)}</span></button>`; let duoi='', nut='';
-  if(t==='nl'){ const p=DB.potionById[id], ly=p?[]:DB.recipes.filter(q=>q.mats[id]&&invOf().recipes.includes(q.id)).slice(0,5); duoi=p?`<p>${p.note}</p><p><b>Hôm nay ${h[3]}</b></p>`:`<p>Đang có <b>${S.mats[id]||0}</b></p>${GOCT[id]?`<p class="goc40">${GOCT[id][1]}</p>`:''}${ly.length?`<div class="ly27">${ly.map(q=>`<img src="${anhLy(q.id)}" alt="${q.name}">`).join('')}</div>`:''}`; const het=p&&(potState().used[id]||0)>=p.capDay, trung=id==='warm'&&!(S.eggs||[]).some(e=>!e.ready); nut=mua('Mua',het?'Hết lượt hôm nay':trung?'Chưa ấp trứng nào':0) }
+  if(t==='nl'){ const p=DB.potionById[id], ly=p?[]:DB.recipes.filter(q=>q.mats[id]&&invOf().recipes.includes(q.id)).slice(0,5); duoi=p?`<p>${p.note}</p><p><b>Hôm nay ${h[3]}</b></p>`:`<p>Đang có <b>${S.mats[id]||0}</b></p>${GOCT[id]?`<p class="goc40">${GOCT[id][1]}</p>`:''}${ly.length?`<div class="ly27">${ly.map(q=>`<img src="${anhLy(q.id)}" alt="${q.name}">`).join('')}</div>`:''}`; const het=p&&(potState().used[id]||0)>=p.capDay, trung=id==='warm'&&!dangAp().length; nut=mua(id==='warm'?'Chọn trứng':'Mua',het?'Hết lượt hôm nay':trung?'Chưa ấp trứng nào':0) }
   else if(t==='le'){ const f=DB.frameById[id]; duoi=`<p>${ICO.heart}gắn bó +5%${frameInSeason(id)?' · <b>đúng mùa</b>':''}</p>`; nut=h[3]?`<button class="nhan26 lon" data-so="treo" data-v="${id}">${h[3]==='on'?'Gỡ xuống':'Treo lên'}</button>`:mua() }
   else { const c=congDung(id); duoi=`<p>${c?c[0]+c[1]:'Đồ trang trí'}</p>`; nut=h[3]?`<div class="hai27"><button class="nhan26 lon" data-so="bay" data-v="${id}">${h[3]==='on'?'Cất kho':'Bày ra'}</button>${h[3]==='on'?`<button class="nhan26 lon dem" data-so="xem" data-v="${id}" aria-label="Xem trong nhà">${ICO.home}</button>`:''}</div>`:mua() }
   return [r,`<div class="to27">${h[1]}</div><h3>${h[4]}</h3>${duoi}<div class="cuoi27">${nut}</div>`];
 }
 for(const t of ['quan','nhapet','nl','le']) TRANG[t]=choTrang;
 function choBam(k,v){
-  const c0=S.coin; if(k==='mua'){ if(SO.tab==='nl') DB.potionById[v]?buyPotion(v):buyMat(v); else if(SO.tab==='le') buyFrame(v); else buyFurn(v); LUU.ban=true; if(S.coin<c0){ S_('coin'); const e=$q('.to27'); e&&e.classList.add('nay25') } return }
+  const c0=S.coin; if(k==='mua'){ if(SO.tab==='nl') v==='warm'?amChon():DB.potionById[v]?buyPotion(v):buyMat(v); else if(SO.tab==='le') buyFrame(v); else buyFurn(v); LUU.ban=true; if(S.coin<c0){ S_('coin'); const e=$q('.to27'); e&&e.classList.add('nay25') } return }
   if(k==='bay'){ togglePlace(v); S_('tap') } if(k==='treo'){ S.frame=S.frame===v?null:v; S_('tap') } LUU.ban=true;
   if(k==='xem'){ HM.z=ZONES.findIndex(z=>z.id===NOI[v][0]); setMode('home'); setTimeout(()=>noiCham(v),500) }
 }
@@ -22093,7 +22109,13 @@ async function anMon(v,n){
 /* ---------- mục 23, 25: vé tháp, độ khó, sức thật ---------- */
 const KHO={easy:['Dễ',1],mid:['Vừa',2],hard:['Khó',3]}, KHOA=Object.keys(DB.diff);
 const thapTot=()=>{ TV.best=Math.max(TV.best||0,towerState().best||0); towerState().best=TV.best; towerState().floor=Math.min(110,TV.best+1); return TV.best };
-const thapSuc=f=>{ const g=TV.sucF===f?TV.sucG:(TV.sucF=f,TV.sucG=khongDo(()=>makeFloorFoe(f))), b=g._boss; return Math.round(DB.tower.power(f)*(DB.tower.pressure?DB.tower.pressure(f):1)*(b&&b.mult||1)*DB.diff[diffNow()].mult) };
+/* CÂN LẠI THÁP (30/12/2026). Đo bằng trận mô phỏng: bản cũ có boss và phó boss đòi sức gấp 1,3 tới 2 lần tầng ngay cạnh,
+   còn tầng 65 khó hơn tầng 110. DICH là sức cần để thắng khoảng 8/10 trận sau khi cân, HE là hệ số nhân lên đối thủ để ra đúng mức đó. */
+const HE={5:[.74,140],10:[.64,190],15:[.88,205],20:[.81,285],25:[.92,315],30:[.72,405],35:[.92,440],40:[1.05,480],45:[.62,520],50:[.7,590],55:[.93,630],60:[.97,720],65:[.6,750],70:[.98,850],75:[.82,830],80:[.79,930],85:[1,865],90:[1,935],95:[1.1,790],100:[1,995],105:[1.07,820],110:[1,1110]};
+const thapHe=f=>HE[f]?HE[f][0]:f>65&&f<80?1-.19*(f-65)/13:1;
+const thapSuc=f=>Math.round((HE[f]?HE[f][1]:DB.tower.power(f)*thapHe(f))*DB.diff[diffNow()].mult);
+/* giá bán: phần nguyên liệu mua ở chợ được tính vào giá, nên món nào cũng có lãi. Đồ hái ngoài vườn vẫn lãi nhất */
+const BU_VON=.8; { const d0=drinkPrice; drinkPrice=r=>d0(r)+Math.round(BU_VON*vonLy(r)) }
 const bacKho=()=>Math.max(1,KHOA.indexOf(diffNow())+1);
 VH.kho=()=>{ S.diff=KHOA[(KHOA.indexOf(diffNow())+1)%KHOA.length]; S_('tap'); LUU.ban=true; bao34(ICO.ot34,`${DB.diff[S.diff].name}: đối thủ x${DB.diff[S.diff].mult}, xu x${DB.diff[S.diff].reward||1}`); if(TV.on) towerSign() };
 VH.ve=()=>{ const t=towerState(), C=DB.tower.ticket, con=C.buyCapDay-t.boughtToday; hop(`<h3>Vé leo tháp</h3><div class="to34">${ICO.ve34}<b>${t.tickets}</b></div><p>Mỗi lần thử tầng mới tốn 1 vé, trên tầng 80 tốn 2. Tầng đã qua thì đánh lại miễn phí, không có thưởng.</p><p>Xong 2 việc ở quán được 1 vé.</p><div class="cuoi34"><button class="nut34" data-h="muave" ${con>0&&S.coin>=C.buyCost?'':'disabled'}>${ITEM.coin}${C.buyCost}<small>Mua 1 vé, còn ${con} lượt hôm nay</small></button></div>`) };
@@ -22116,6 +22138,13 @@ function hoang34(rg){ if(!rg.wild) return null; if(!wildFull()){ S.stash=S.stash
 /* mục 57: bán bớt đồ thừa, món đang mặc thì giữ */
 function banDo(id){ const o=gearOwn(id); if(!o||gearFree(id,null)<1) return 0; const g=sellPrice(id); o.n--; if(o.n<=0) delete gearState().owned[id]; S.coin+=g; LUU.ban=true; return g }
 function canTick(){ lonBao(); khayVe(); xepTick() }
+/* thuốc ủ ấm: chọn đúng quả, chỉ quả đó bớt 4 giờ. Chưa chọn quả thì chưa mất xu */
+const dangAp=()=>eggActive().filter(e=>eggPct(e)<1), conGio=e=>{ const m=Math.max(1,Math.ceil((1-eggPct(e))*hatchHours(e.type)*60)); return m>=60?Math.floor(m/60)+' giờ'+(m%60?' '+m%60+' phút':''):m+' phút' };
+const amCon=()=>DB.potionById.warm.capDay-(potState().used.warm||0), amLoi=()=>amCon()<1?'Hết lượt hôm nay':S.coin<DB.potionById.warm.cost?'Chưa đủ xu':'';
+function amUong(id){ const e=dangAp().find(x=>x.id===id), p=DB.potionById.warm; if(!e||amLoi()) return false; e.start-=4*36e5; S.coin-=p.cost; potState().used.warm=(potState().used.warm||0)+1; LUU.ban=true; S_('coin'); if(EG.on) eggPaint(); return true }
+function amXem(id){ const e=dangAp().find(x=>x.id===id); if(!e) return; const t=DB.eggById[e.type], p=DB.potionById.warm, l=amLoi(); hop(`<h3>${t.name}</h3><div class="am25"><i>${eggSVG(e.type)}</i><p>Còn <b>${conGio(e)}</b> nữa là nở.</p></div><button class="nut34" data-h="am" data-v="${id}" ${l?'disabled':''}><i>${ITEM.potWarm}</i>${l||`Bớt 4 giờ, ${p.cost} xu`}</button><p><small>Thuốc chỉ tác dụng lên quả này. Hôm nay còn ${amCon()} lượt.</small></p>`) }
+VH.am=id=>{ if(!amUong(id)) return; const e=dangAp().find(x=>x.id===id); bao34(ITEM.potWarm,e?'Bớt 4 giờ, còn '+conGio(e):'Trứng sắp nở'); if(e&&EG.on) amXem(id); else { hopDong(true); if(SO.on) soVe() } };
+function amChon(){ const L=dangAp(); if(!L.length||amLoi()) return; hop(`<h3>Ủ ấm quả nào?</h3><div class="chonam25">${L.map(e=>`<button data-h="am" data-v="${e.id}" aria-label="Ủ ấm ${DB.eggById[e.type].name}">${eggSVG(e.type)}<b>${DB.eggById[e.type].name}</b><small>còn ${conGio(e)}</small></button>`).join('')}</div><p><small>Chỉ quả được chọn bớt 4 giờ.</small></p>`) }
 /* ==========================================================
    NUÔI PET: điểm cốt, mốc gắn bó, mong muốn, lịch sinh hoạt, lời nói theo tính cách, cuốn đời, nét nhà,
    lật thẻ pet, đồ riêng từng pet, Automa, linh hồn vùng, sổ quái. Luật và số của bản gốc.
@@ -23360,7 +23389,7 @@ const B={
     res.winner=c.winner; hp(res.log[res.log.length-1]); skip=false; stop=0; slow=1; await finish(res.winner);
     fighting=false; B.live=null; doiRa(); U.A.wasDown=res.winner==='B'; root.classList.remove('danh'); $q('.fight').classList.add('off'); if(mode!=='tower'&&mode!=='road'){ $q('.pick25').classList.remove('off'); $q('.go').innerHTML=ICO.again } return res.winner;
   },
-  async fight(){ if(U.A.down||U.B.down||U.A.wasDown){ choose(me); await sleep(420) } camTo({},300); const f=U.B.pet, b=f._boss; if(!b&&met34(15)) return; if(b){ const id=seq; await truocBoss('v:'+boss,f); if(seq!==id) return } const w=await B.run(battleLive(U.A.pet,f,truocTran(b?{mult:boss==='doitra'?1.55:1.4}:{}),b?{mech:b.mech,mechP:b.mechP,mult:b.mult,name:b.name,bossSkill:DB.bossSkills[b.name]||null}:{ai:.7})); if(b){ sauTran(w==='A'); thuongBoss(boss,w==='A') } else { thangTran(w==='A'); thuongDau(w==='A') } return w },
+  async fight(){ if(U.A.down||U.B.down||U.A.wasDown){ choose(me); await sleep(420) } camTo({},300); const f=U.B.pet, b=f._boss; if(!b&&met34(15)) return; if(b){ const id=seq; await truocBoss('v:'+boss,f); if(seq!==id) return } const w=await B.run(battleLive(U.A.pet,f,truocTran(b?{mult:bossV(boss)}:{}),b?{mech:b.mech,mechP:b.mechP,mult:b.mult,name:b.name,bossSkill:DB.bossSkills[b.name]||null}:{mult:f._he||1,ai:.7})); if(b){ sauTran(w==='A'); thuongBoss(boss,w==='A') } else { thangTran(w==='A'); thuongDau(w==='A') } return w },
   tick, choose, demoPet, petSVG, dang(sp,f){ const p=MINE[sp]=demoPet(sp); p.stage='evo'; p.form=f; choose(sp); const q=demoPet(sp); q.stage='evo'; q.form=f; if(mode==='quick') putFoe(q) }, baseDna:s=>({...demoPet(s).dna,...(DB.species[s].dna||{})}), san(id,vo){ FLOOR.pick=id; sanMoi(); if(vo) sanVo(U.B.x,U.B.z+26,vo>1) }, manual:false, mode:setMode, climbTo, goRoom, thuChieu, CHIEU, set tay(v){ tay25=v },  tower:towerFight, eggHatch, evoSel, evoGo, quaiFoe, putFoe, banMo, luuGhi, get so(){ return SO }, luu:LUU, MINE, gapPet, ngayMoi, get me(){ return me }, get ban(){ return BA }, get do(){ return PD }, avGo, roadGo, mapTap, get state(){ return {AD,SUN,PERF,LV,setLV,EG,EV25,fighting,mode,parts:parts.length,T,U,cam,HM,TV} }
 };
 return B;
