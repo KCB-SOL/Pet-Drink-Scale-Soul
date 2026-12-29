@@ -1,6 +1,6 @@
 /* ==========================================================
    HỆ THỐNG: người chơi mới, mở dần tính năng, sao lưu và chuyển máy, nhận tiến độ từ bản đang phát hành,
-   ngủ đông, nhạc nền và âm lượng, điều khoản, bảng Cài đặt. Không gửi dữ liệu đi đâu.
+   ngủ đông, nhạc nền và âm lượng, điều khoản, bảng Cài đặt. 
    ========================================================== */
 Object.assign(ICO,{
   luu38:v24(`<path d="M3 3h15l3 3v15H3z" fill="#5fb2e8" ${OSO}/><path d="M7 3h9v6H7zM6.500 13h11v8h-11z" fill="#fff" ${OSO}/><path d="M13 4.500v3" ${OSO}/>`),
@@ -55,12 +55,14 @@ VH.ngudong=()=>{ const sv=saverState(); S_('tap'); hop(`<h3>Ngủ đông</h3><di
 VH.ngu=()=>{ const h=hibState(); h.on=true; h.since=Date.now(); S.last=Date.now(); LUU.ban=true; luuGhi(); S_('mem'); nguVe() };
 function nguVe(){ const d=Math.floor((Date.now()-hibState().since)/864e5); hop(`<h3>Cả nhà đang ngủ</h3><div class="moi34 ngu38"><img src="${petTo(S.pet,'sleepy')}" alt=""></div><p>${d?`Đã ngủ ${d} ngày.`:'Suỵt, khẽ thôi.'}</p><div class="cuoi34"><button class="nut34" data-h="thuc">${ICO.day}Đánh thức</button></div>`,'toi34',null,true) }
 VH.thuc=()=>{ const h=hibState(), t=Date.now(), d=(t-h.since)/864e5, du=Math.max(0,d-DB.hibernate.maxDays), L=ledgerState(); h.on=false; h.days=(h.days||0)+Math.floor(d); if(d>=1){ S.quest.date=today(); S.quest.done=[]; [['w:',weekStart(t)],['m:',monthStart(t)]].forEach(([k,at])=>{ if(h.since<at) L.paid.push({key:k+dStr(at),at:t,total:0,paid:0,zero:1,items:[]}) }) } S.last=t; if(du>.02) simulate(S.pet,du*24); LUU.ban=true; hopDong(true); S_('levelup'); hearts(U.A); if(HM.on) gauges(); noi35('Ngủ đã ghê!','happy') };
-/* ---------- mục 50: nhạc nền tự tổng hợp của bản gốc, một thanh âm lượng ---------- */
-bgmWanted=()=>false; mmOn=()=>false;
-const nhacDat=()=>{ const s=sndState(); s.music=true; s.sfx=true; if(s.vol<=.01){ if(SND.playing) musicStop(); return } if(SND.ready&&!SND.playing&&!document.hidden) try{ musicStart() }catch(_){} };
+/* ---------- mục 50: nhạc nền của bản gốc, một thanh âm lượng ---------- */
+/* đúng bài nền của bản gốc ("8-Bit Morning Sun"). Tải trọn tệp rồi mới phát để iPhone tua lặp được. Không có tệp thì im lặng, không dùng nhạc tút */
+mmOn=()=>false; bgmWanted=()=>true; bgmFail=()=>{ BGM.failed=true; SND.playing=false; SND.mode=null };
+const NHAC={tai:null}; const nhacTai=()=>NHAC.tai||(NHAC.tai=fetch(DB.bgm.src).then(r=>{ if(!r.ok) throw 0; return r.blob() }).then(b=>{ DB.bgm.src=URL.createObjectURL(b.type.startsWith('audio')?b:new Blob([b],{type:'audio/mpeg'})) }).catch(()=>{}).then(()=>{ NHAC.co=true }));
+const nhacDat=()=>{ const s=sndState(); s.music=true; s.sfx=true; if(s.vol<=.01){ if(SND.playing) musicStop(); return } if(BGM.failed) return; if(!NHAC.co){ nhacTai(); return } if(SND.ready&&!SND.playing&&!document.hidden) try{ musicStart() }catch(_){} };
 document.addEventListener('visibilitychange',()=>{ if(!SND.ready) return; if(document.hidden){ try{ musicStop() }catch(_){} } else nhacDat() });
 /* ---------- mục 60: điều khoản, đọc một lần đầu ---------- */
-const DKN=()=>DB.terms.items.map(([t,d])=>`<p><b>${t}.</b> ${d.replace(/ Nhạc nền “8-Bit.*$/,'').replace(/hãy dùng Sao lưu tiến độ trong Cài đặt/,'hãy dùng Sao lưu trong Cài đặt')}</p>`).join('');
+const DKN=()=>DB.terms.items.map(([t,d])=>`<p><b>${t}.</b> ${d.replace(/hãy dùng Sao lưu tiến độ trong Cài đặt/,'hãy dùng Sao lưu trong Cài đặt').replace('không gửi dữ liệu cá nhân đi đâu.','không gửi dữ liệu cá nhân đi đâu. Riêng khi bạn bấm Tham gia ở Bảng xếp hạng thì tên quán, pet và điểm được đưa lên bảng chung; bấm Rời bảng là gỡ xuống.')}</p>`).join('');
 VH.dieukhoan=()=>{ S_('tap'); hop(`<h3>${DB.terms.title}</h3><div class="dk38">${DKN()}</div>`,'rong34') };
 function dkHoi(){ hop(`<h3>${DB.terms.title}</h3><div class="dk38">${DKN()}</div><label class="ok38"><input type="checkbox" data-h="tich"><span>${DB.terms.agree}</span></label><div class="cuoi34"><button class="nut34" data-h="dongy" disabled>Vào chơi</button></div>`,'rong34',null,true) }
 VH.tich=(v,b)=>{ $q('[data-h=dongy]').disabled=!b.checked; S_('tap') };
@@ -70,5 +72,5 @@ VH.cai=()=>{ if(fighting) return; S_('tap'); const v=Math.round(sndState().vol*1
 VH.huongdan=()=>{ hopDong(true); hdMo(); if(mode!=='home') setMode('home') };
 function homeOpenNut(){ khoaVe(); if(HM.on) pickDock() }
 /* chạy một lần lúc mở game */
-function heMo(co){ root.addEventListener('pointerup',()=>setTimeout(nhacDat,60)); S.moKhoa=S.moi?0:1; if(!S.thu&&S.dk!==DB.terms.v) dkHoi(); else if(hibState().on) nguVe(); }
-function heTick(){ moKiem(); khoaVe() }
+function heMo(co){ nhacTai(); root.addEventListener('pointerup',()=>setTimeout(nhacDat,60)); S.moKhoa=S.moi?0:1; if(!S.thu&&S.dk!==DB.terms.v) dkHoi(); else if(hibState().on) nguVe(); }
+function heTick(){ hangTick(); moKiem(); khoaVe() }
