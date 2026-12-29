@@ -88,11 +88,11 @@ function ltNuoi(){
   const dau=LT.vao==='dau'; S.eggs=S.eggs||[]; if(dau) EG.seen=1; else eggStock();
   let e=!dau&&(eggStored().find(x=>x.type==='common')||eggStored()[0]); const i=EG.slots.findIndex((_,n)=>!slotEgg(n));
   if(!dau&&i<0){ setMode('egg'); title('<span>Ba ổ đang bận</span>'); sleep(1600).then(()=>title()); return }
-  if(!e){ e={id:uid(),type:'common',start:null}; S.eggs.push(e); eggSeen()[e.id]=1 } e.loai=LT.sp; e.duong=LT.dich; e.start=Date.now()-(dau?hatchHours(e.type)*36e5*1.01:0); const o=dau?1:i; EG.slots[o]=e.id; LUU.ban=true;
+  if(!e&&!dau&&!S.thu){ setMode('egg'); VH.muatrung('common'); return } if(!e){ e={id:uid(),type:'common',start:null}; S.eggs.push(e); eggSeen()[e.id]=1 } e.loai=LT.sp; e.duong=LT.dich; e.start=Date.now()-(dau?hatchHours(e.type)*36e5*1.01:0); const o=dau?1:i; EG.slots[o]=e.id; LUU.ban=true;
   EG.dau=dau; setMode('egg'); if(dau) eggHatch(o);
 }
 /* quả đầu tiên nở xong: bé thành pet chính, về nhà và bắt đầu hướng dẫn */
-function ltVeNha(p){ EG.dau=false; S.dau=false; S.stash=(S.stash||[]).filter(x=>x!==p); const cu=MINE[p.species]; if(cu&&S.pet===cu) S.pet=p; MINE[p.species]=p; me=p.species; S.pet=p; TV.f=TV.pf=1; EG.got=[]; LUU.ban=true; hdMo(); fade(1).then(()=>{ setMode('home'); fade(0) }) }
+function ltVeNha(p){ EG.dau=false; S.dau=false; S.stash=(S.stash||[]).filter(x=>x!==p); if(S.moi){ for(const k in MINE) delete MINE[k]; S.onboarded=true; S.started=Date.now(); S.stash=[]; S.dex={[dexKey(p)]:1}; S.rar={[p.species]:p.rarity}; p.born=p.born||Date.now(); HM.z=1 } const cu=MINE[p.species]; if(cu&&S.pet===cu) S.pet=p; MINE[p.species]=p; me=p.species; S.pet=p; TV.f=TV.pf=1; EG.got=[]; LUU.ban=true; hdMo(); fade(1).then(()=>{ setMode('home'); fade(0) }) }
 /* ---------- thưởng nuôi hợp nhánh: độ đầy của viên đá lúc tiến hoá ---------- */
 function thuongNhanh(p,f){
   if(p.hop){ for(const k in p.hop) p.trainBonus[k]=(p.trainBonus[k]||0)-p.hop[k]; p.hop=null } const L=DB.lifePath.find(l=>l.id===f); if(!L) return 0;

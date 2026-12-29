@@ -131,7 +131,7 @@ async function walk(x,z=80){
 }
 const setZone=i=>{ if(HM.z===i) return; HM.z=i; homeDock() };
 async function goRoom(i,then){ HM.pick=null; HM.z=i; homeDock(); const ok=await walk(XC(i)+(i===0?20:0),80); if(ok&&then) await doRoom(i) }
-const care=k=>{ const tr=S.pet.ailments.map(a=>({id:a.id,prog:a.prog||0})); try{ applyAct(k) }catch(_){} gauges(); sauCham(tr) };
+const care=k=>{ const lv0=S.pet.level, tr=S.pet.ailments.map(a=>({id:a.id,prog:a.prog||0})); try{ applyAct(k) }catch(_){} gauges(); sauCham(tr); if(S.pet.level>lv0) lenCap(S.pet) };
 const VIECO={kitchen:'feed',wash:'clean',play:'play',loft:'sleep',gym:'train'};
 async function doRoom(i){
   if(HM.busy||!HM.on) return; HM.busy=true; const vk=VIECO[ZONES[i].id], cam_=vk&&chanViec(vk); if(cam_){ await khongLam(cam_); HM.busy=false; if(HM.on) face(U.A,'ok'); return } const u=U.A, id=ZONES[i].id, x=i*RW, hop=async(X,Z,Y,ms=360)=>{ tw(u,{sx:1.15,sy:.82},90); await sleep(100); tw(u,{x:X,z:Z,sx:1,sy:1},ms,'lin'); await tw(u,{y:Y-110},ms/2); u.gy=-Y; await tw(u,{y:Y},ms/2,'in') };
@@ -140,17 +140,17 @@ async function doRoom(i){
     else if(id==='wash'){ await walk(x+195,90); await hop(x+195,10,-34); face(u,'happy'); S_('clean'); HM.tub.classList.add('on'); for(let n=0;n<34;n++) add({img:pic('bubble'),x:u.x+rnd(-120,120),y:-90,z:80,vy:-rnd(60,170),vx:rnd(-30,30),s:rnd(16,46),life:1500,t:-n*60}); for(let n=0;n<5;n++){ await tw(u,{rot:8},190); await tw(u,{rot:-8},190) } tw(u,{rot:0},100); HM.tub.classList.remove('on'); await hop(x+400,90,0); burst(mid(u),pic('dropw'),14,260,18); for(let j=0;j<5;j++) add({img:pic('star'),x:u.x+rnd(-60,60),y:-TRAY-rnd(20,130),z:u.z+20,s:26,grow:1,life:700,t:-j*70}); care('clean') }
     else if(id==='play'){ const b=HM.ball; b.style.opacity=0; await walk(x+300,90); face(u,'happy'); for(let n=0;n<4;n++){ S_('play'); add({img:pic('play'),s:60,life:640,vr:9,path:(p,t)=>{ p.x=u.x+Math.sin(t*3.14)*(n%2?-90:90); p.z=u.z+10; p.y=-TRAY-u.h-24-Math.sin(t*3.140)*190 }}); await sleep(500); await tw(u,{y:-70},100); await tw(u,{y:0},110,'in') } b.style.opacity=1; hearts(u); care('play') }
     else if(id==='loft'){ await walk(x+230,100); await hop(x+215,-62,-54); face(u,'sleepy'); dimTo(.5,700); S_('sleep'); tw(u,{sy:.86,sx:1.08},400); for(let n=0;n<4;n++){ add({img:pic('zz'),x:u.x+50,y:-TRAY-54-u.h,z:u.z+30,vx:26,vy:-60,s:30+n*7,life:1300}); await sleep(620) } dimTo(0,500); face(u,'happy'); tw(u,{sx:1,sy:1},200); await hop(x+250,90,0); care('sleep') }
-    else if(id==='gym'){ await walk(x+250,40); const b=HM.bag; for(let n=0;n<5;n++){ await tw(u,{x:x+270,rot:12,sx:1.12},80,'in'); S_('hit'); bump(6); const m={x:x+322,y:-130,z:0}; glow(m,'#ffd24a',70,200); sparks(m,'#fff',7); b.classList.remove('hitb'); void b.offsetWidth; b.classList.add('hitb'); await tw(u,{x:x+226,rot:0,sx:1},170) } num(u,'+1','#ffd93b',34); hearts(u); care('train') }
+    else if(id==='gym'){ await walk(x+250,40); const b=HM.bag; for(let n=0;n<5;n++){ await tw(u,{x:x+270,rot:12,sx:1.12},80,'in'); S_('hit'); bump(6); const m={x:x+322,y:-130,z:0}; glow(m,'#ffd24a',70,200); sparks(m,'#fff',7); b.classList.remove('hitb'); void b.offsetWidth; b.classList.add('hitb'); await tw(u,{x:x+226,rot:0,sx:1},170) } const con34=trainLeft(); if(con34) num(u,'+1','#ffd93b',34); else bao34(ICO.gym,'Hôm nay tập đủ rồi, mai tập tiếp'); hearts(u); care('train') }
     else if(id==='counter'){ HM.busy=false; banMo(); return }
     else if(id==='garden'){ const r=HM.plots.findIndex((q,n)=>plotState(n).kind==='ready'), e=HM.plots.findIndex((q,n)=>plotState(n).kind==='empty'); HM.busy=false; if(r>=0) await plotTap(r); else if(e>=0) await plotTap(e); return }
     else if(id==='street'){ HM.busy=false; return }
-    S.stats.careActs=(S.stats.careActs||0)+1; evTick('care'); if(id==='kitchen') evTick('feed'); LUU.ban=true;
+    LUU.ban=true;
   } finally{ HM.busy=false; if(HM.on&&!BA.on){ await sleep(300); face(u,'ok'); Object.assign(u,{rot:0}) } }
 }
 const hearts=u=>{ for(let i=0;i<6;i++) add({img:pic('heart'),x:u.x+rnd(-46,46),y:-TRAY-u.h*rnd(.5,1),z:u.z+20,vy:-rnd(60,110),s:rnd(18,32),life:950,t:-i*60}) };
 const cropPic=id=>sprite('c:'+id,ITEM[id],96);
 async function plotTap(i){
-  if(HM.busy) return; const st=plotState(i), q=HM.plots[i]; if(st.kind==='locked'){ S_('nav'); q.el.classList.remove('nod'); void q.el.offsetWidth; q.el.classList.add('nod'); return }
+  if(HM.busy) return; const st=plotState(i), q=HM.plots[i]; if(st.kind==='locked'){ if(i===gardenState().plots){ datMua(); return } S_('nav'); q.el.classList.remove('nod'); void q.el.offsetWidth; q.el.classList.add('nod'); return }
   if(st.kind==='empty'){ HM.pick=i; homeDock(); gardenPaint(); S_('tap'); walk(q.x,70); return }
   if(!await walk(q.x+(i%4===3?-90:86),70)||HM.busy||plotState(i).kind!==st.kind) return; q.el.classList.remove('nod'); void q.el.offsetWidth; q.el.classList.add('nod');
   if(st.kind==='ready'){ HM.busy=true; const had=haveMat(st.seed); harvest(i); const n=haveMat(st.seed)-had; S_('coin'); face(U.A,'happy'); burst({x:q.x,y:-110,z:q.z+20},pic('leaf'),10,220,22); for(let j=0;j<Math.max(3,n);j++) add({img:cropPic(st.seed),s:54,life:900,t:-j*90,path:(p,t)=>{ p.x=lerp(q.x,U.A.x,E.io(t)); p.z=lerp(q.z+30,U.A.z+10,t); p.y=lerp(-110,-70,t)-Math.sin(Math.PI*t)*150 }}); gardenPaint(); await sleep(820); num(U.A,'+'+n,'#ffd93b',40); await tw(U.A,{y:-56},140); await tw(U.A,{y:0},130,'in'); face(U.A,'ok'); HM.busy=false; homeDock() }
@@ -167,12 +167,12 @@ function homeDock(){
 const GA=[['hunger','kitchen'],['energy','loft'],['happy','play'],['clean','wash']];
 function gauges(){ $q('.gau').innerHTML=GA.map(([k,ic])=>{ const v=Math.round(S.pet.care[k]); return `<button class="gg" data-room="${ZONES.findIndex(z=>z.id===ic)}" data-go="1" style="--v:${v};--c:${v<35?'#e8483f':v<65?'#f0a02c':'#58b84e'}" aria-label="${k} ${v}">${ICO[ic]}</button>` }).join('')+(v=>`<button class="gg ${S.pet.ailments.length?'om28':''}" data-m="kn" data-trang="khoe" style="--v:${v};--c:${v<35?'#e8483f':v<65?'#f0a02c':'#58b84e'}" aria-label="Sức khoẻ ${v}">${ICO.khoe}</button>`)(Math.round(S.pet.care.health)); benhThe() }
 function homeOpen(){
-  HM.on=true; HM.busy=false; HM.pick=null; HM.wid=(HM.wid||0)+1; TH=OUT.caonguyen; backdrop(); homeScene(); const u=U.A; U.B.pet=null; U.B.el.style.display='none'; U.B.sh.style.opacity=0; face(u,'ok'); Object.assign(u,{gy:0,x:XC(HM.z),z:80,y:0,rot:0,sx:1,sy:1,op:1,down:false}); HM.ox=0; Object.assign(cam,home,{x:u.x}); homeDock(); gauges(); $q('.side').className='side nut27'; $q('.side').innerHTML=nutNgan('side',ICO.o4)+`<button data-m="gear" aria-label="Trang bị">${ICO.giap}</button><button data-m="fash" aria-label="Thời trang">${ICO.mu}</button><button data-m="so" aria-label="Sổ sưu tầm">${ICO.so}</button><button data-m="viec" aria-label="Nhiệm vụ">${ICO.viec}</button><button data-m="cho" aria-label="Cửa hàng">${ICO.cho}</button><button data-m="doi" aria-label="Tổ đội và lai tạo">${ICO.doi}</button><button data-m="kn" data-trang="skill" aria-label="Cây kỹ năng">${ICO.skill}</button>`; baoViec(); khungVe();
+  HM.on=true; HM.busy=false; HM.pick=null; HM.wid=(HM.wid||0)+1; TH=OUT.caonguyen; backdrop(); homeScene(); const u=U.A; U.B.pet=null; U.B.el.style.display='none'; U.B.sh.style.opacity=0; face(u,'ok'); Object.assign(u,{gy:0,x:XC(HM.z),z:80,y:0,rot:0,sx:1,sy:1,op:1,down:false}); HM.ox=0; Object.assign(cam,home,{x:u.x}); homeDock(); gauges(); $q('.side').className='side nut27'; $q('.side').innerHTML=nutNgan('side',ICO.o4)+`<button data-m="gear" aria-label="Trang bị">${ICO.giap}</button><button data-m="fash" aria-label="Thời trang">${ICO.mu}</button><button data-m="so" aria-label="Sổ sưu tầm">${ICO.so}</button><button data-m="viec" aria-label="Nhiệm vụ">${ICO.viec}</button><button data-m="cho" aria-label="Cửa hàng">${ICO.cho}</button><button data-m="doi" aria-label="Tổ đội và lai tạo">${ICO.doi}</button><button data-m="kn" data-trang="skill" aria-label="Cây kỹ năng">${ICO.skill}</button><button data-m="truyen" aria-label="Truyện, thư, sổ quái">${ICO.truyen35}</button>`; baoViec(); khungVe();
 }
-function homeTick(ms){ benhTick(ms);
+function homeTick(ms){ benhTick(ms); tinhTick(ms);
   vongTick(ms); const u=U.A, tx=BA.on?15:(vong(u.x,u.z).x-XC(HM.th))*.5; HM.ox=(HM.ox||0)+(tx-(HM.ox||0))*Math.min(1,ms/260); cam.x=XC(HM.th)+HM.ox; if(petAt()!==HM.z&&!HM.busy&&HM.pick==null) setZone(petAt());
-  /* bản mẫu: mọi hạt chín trong khoảng 40 giây, luật thật tính bằng giờ */
-  gardenState().slots.forEach(s=>{ if(s) s.start-=ms*DB.seedById[s.seed].hours*36e5/40000 }); if((HM.gt=(HM.gt||0)+ms)>400){ HM.gt=0; gardenPaint() }
+  /* cây lớn theo giờ thật; chế độ thử thì chín trong khoảng 40 giây */
+  if(S.thu) gardenState().slots.forEach(s=>{ if(s) s.start-=ms*DB.seedById[s.seed].hours*36e5/40000 }); if((HM.gt=(HM.gt||0)+ms)>400){ HM.gt=0; gardenPaint() }
 }
 /* chạm xuống sàn: đổi điểm trên màn hình ra vị trí trên mặt sàn */
 function floorAt(X,Y){

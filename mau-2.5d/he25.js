@@ -1,0 +1,74 @@
+/* ==========================================================
+   HỆ THỐNG: người chơi mới, mở dần tính năng, sao lưu và chuyển máy, nhận tiến độ từ bản đang phát hành,
+   ngủ đông, nhạc nền và âm lượng, điều khoản, bảng Cài đặt. Không gửi dữ liệu đi đâu.
+   ========================================================== */
+Object.assign(ICO,{
+  luu38:v24(`<path d="M3 3h15l3 3v15H3z" fill="#5fb2e8" ${OSO}/><path d="M7 3h9v6H7zM6.500 13h11v8h-11z" fill="#fff" ${OSO}/><path d="M13 4.500v3" ${OSO}/>`),
+  trang38:v24(`<path d="M20 14.500A9 9 0 119.500 4a7 7 0 0010.500 10.500z" fill="#ffe27a" ${OSO}/><path d="M15 3h5l-5 5h5" fill="none" ${OSO}/>`),
+  dk38:v24(`<path d="M5 2h11l4 4v16H5z" fill="#fff" ${OSO}/><path d="M9 9h7M9 13h7M9 17h4" ${OSO}/>`),
+  loa38:v24(`<path d="M3 9v6h4l6 5V4L7 9z" fill="#ffd24a" ${OSO}/><path d="M16 9q2 3 0 6M18.500 6.500q4 5.500 0 11" fill="none" ${OSO}/>`),
+  nhap38:v24(`<path d="M4 13v8h16v-8" fill="#ffd9a0" ${OSO}/><path d="M12 2v13M7 10.500l5 5 5-5" fill="none" ${OSO} stroke-width="2.400"/>`)
+});
+/* ---------- mục 45: ván mới đúng luật bản gốc (150 xu, 2 vé tháp, 2 lượt đi), thêm một cây chín và nguyên liệu cho phần hướng dẫn ---------- */
+function nguoiMoi(){
+  for(const k in MINE) delete MINE[k]; S=fresh(); S.moi=1; S.diff='easy'; S.dau=true; S.onboarded=false; S.dex={}; S.rar={}; const p=makePet({species:'beano',rarity:'common'}); S.pet=p; MINE.beano=p; me='beano'; S.eggs=[]; EG.got=[]; EG.slots=[null,null,null]; EG.seen=0; TV.best=0; TV.f=TV.pf=1; BA.biet={}; AD.at=AD.sel=0; boss='caonguyen'; S.haVung={}; S.bossNgay={}; HM.z=1;
+  const g=gardenState(), inv=invOf(); g.slots[0]={seed:'arabica',start:Date.now()-DB.seedById.arabica.hours*36e5}; inv.seeds={arabica:2,orange:2}; inv.expSeed=3; Object.assign(p.care,{hunger:55,energy:80,happy:70,clean:70}); ['sugar','ice','milk'].forEach(k=>S.mats[k]=6); invCrop().arabica=2; invCrop().orange=2; S.an25=1; LUU.ban=true;
+}
+/* ---------- mục 46: mở dần theo ngày hoặc theo việc đã làm, luật và lời của bản gốc ---------- */
+const KHOAM={quick:'battle',boss:'battle',tower:'battle',adv:'adv',road:'adv',egg:'egg',gear:'gear',fash:'fash',cho:'shop',doi:'team'};
+const khoaDef=m=>{ const k=KHOAM[m]; return k&&(DB.unlockNav[k]||DB.unlockSub[k]) };
+function khoaM(m){ if(!S.moi||S.thu||S.dau||EG.dau) return null; const d=khoaDef(m); if(!d||isOpenDef(d)) return null; if(hdDang()&&BUOC[S.tut.step].o===m) return null; return d }
+function khoaVe(){ root.querySelectorAll('.modes [data-m],.side [data-m]').forEach(b=>{ if(b.dataset.m!=='home') b.classList.toggle('khoa38',!!khoaM(b.dataset.m)) }) }
+{ const s0=setMode; setMode=m=>{ const d=khoaM(m); if(d){ S_('nav'); bao34(ICO.o_khoa,`${d.name}: ngày ${d.day}${d.altT?', '+d.altT:''}`,1); return } s0(m); khoaVe() }
+  const g0=goRoom; goRoom=(i,then)=>g0(i,then) }
+/* vừa mở thêm phần nào thì bé nói một câu */
+function moKiem(){
+  if(!S.moi||S.dau||S.thu) return; const A=['battle','shop','egg'].map(k=>['n:'+k,DB.unlockNav[k]]).concat(Object.keys(DB.unlockSub).map(k=>['s:'+k,DB.unlockSub[k]])); S.daMo=S.daMo||A.filter(a=>isOpenDef(a[1])).map(a=>a[0]);
+  const m=A.find(([k,d])=>!S.daMo.includes(k)&&isOpenDef(d)); if(m&&ranh34()){ S.daMo.push(m[0]); LUU.ban=true; khoaVe(); const ic=Object.keys(KHOAM).find(k=>m[0].endsWith(':'+KHOAM[k])), IC={quick:'swords',adv:'map',egg:'egg',gear:'giap',fash:'mu',cho:'cho',doi:'doi'}; S_('levelup'); hop(`<h3>Mở thêm: ${m[1].name}</h3><div class="to34">${ICO[IC[ic]]||ICO.star}</div><p>“${esc25(m[1].line||'Có chỗ mới để đi rồi!')}”</p><div class="cuoi34"><button class="nut34" data-h="dong">Hay quá</button></div>`) }
+}
+/* ---------- trứng: lấy từ rương, chuỗi việc, thám hiểm, hoặc mua bằng xu như bản gốc ---------- */
+eggStock=()=>{ S.eggs=S.eggs||[]; if(!S.thu||eggStored().length) return; giveEgg('common',6); giveEgg('rare',5); giveEgg('ancient',5); giveEgg('golden',2) };
+{ const d0=eggDock; eggDock=()=>{ d0(); if(EG.dau) return; $q('.rooms').querySelectorAll('.qt25[disabled]').forEach(b=>{ const t=DB.eggById[b.dataset.egg]; if(!t.cost) return; b.disabled=false; b.classList.add('mua38'); b.dataset.h='muatrung'; b.dataset.v=t.id; delete b.dataset.egg; b.querySelector('b').innerHTML=ITEM.coin+t.cost; b.setAttribute('aria-label',`Mua ${t.name} ${t.cost} xu`) }) } }
+VH.muatrung=v=>{ const t=DB.eggById[v]; S_('tap'); hop(`<h3>${t.name}</h3><div class="to34 trung38">${eggSVG(v)}</div><p>Ấp ${Math.round(hatchHours(v))} giờ là nở. Trứng còn rơi từ rương, thám hiểm và chuỗi việc hằng ngày.</p><div class="cuoi34"><button class="nut34" data-h="muatrungok" data-v="${v}" ${S.coin>=t.cost?'':'disabled'}>${ITEM.coin}${t.cost}${S.coin>=t.cost?' Mua':'<small>Chưa đủ xu</small>'}</button></div>`) };
+VH.muatrungok=v=>{ const t=DB.eggById[v]; if(!t.cost||S.coin<t.cost) return; S.coin-=t.cost; S.eggs=S.eggs||[]; giveEgg(v,1); S_('coin'); LUU.ban=true; hopDong(true); if(EG.on) eggDock() };
+/* ---------- mục 47, 48: mã sao lưu, nhận cả mã của bản đang phát hành ---------- */
+const goiLuu=()=>({v:1,S,mine:MINE,me,got:[],slots:EG.slots,seen:EG.seen,f:TV.f,best:TV.best,biet:BA.biet,at:AD.at,boss});
+function tuBanGoc(o){
+  const m=fresh(), s=safeDeep(o); for(const k in m) if(s[k]===undefined) s[k]=m[k]; const mine={[s.pet.species]:s.pet}, con=[];
+  (s.stash||[]).slice().sort((a,b)=>(b.level||0)-(a.level||0)).forEach(p=>{ if(DEMO[p.species]&&!mine[p.species]&&!p.evpet&&!p.spirit) mine[p.species]=p; else con.push(p) }); s.stash=con; s.tut={step:99,done:true}; s.dau=false; s.moi=0; s.an25=1; s.onboarded=true; s.tuGoc=1;
+  const b=(s.tower||{}).best||0, slots=(s.eggs||[]).filter(e=>e.start).slice(0,3).map(e=>e.id); return {v:1,S:s,mine,me:s.pet.species,got:[],slots,f:Math.min(110,b+1),best:b,biet:{},at:0,boss:'caonguyen'};
+}
+function docMa(t){ let o; try{ o=decodeB64(String(t).replace(/\s+/g,'')) }catch(_){ return null } if(!o||typeof o!=='object') return null; if(o.S&&o.S.pet&&DB.species[o.S.pet.species]&&o.mine) return o; if(o.pet&&DB.species[o.pet.species]) return tuBanGoc(o); return null }
+/* thay bản lưu rồi mở lại; bản đang chơi được cất sang một ô riêng để quay lại được */
+function thayLuu(o){ try{ const cu=localStorage.getItem(LUU.khoa); if(cu) localStorage.setItem(LUU.khoa+'.truoc',cu); LUU.xoa=true; localStorage.setItem(LUU.khoa,JSON.stringify(o)); location.reload(); return true }catch(_){ LUU.xoa=false; bao34(null,'Máy không cho lưu, chưa thay được',1); return false } }
+VH.saoluu=()=>{ luuGhi(); S_('tap'); let m=''; try{ m=encodeB64(goiLuu()) }catch(_){} let cu=false, goc=false; try{ cu=!!localStorage.getItem(LUU.khoa+'.truoc'); goc=!!localStorage.getItem('petpocket.v1') }catch(_){}
+  hop(`<h3>Sao lưu, chuyển máy</h3><div class="so36"><div><p><b>Mang đi.</b> Chép mã này, cất vào ghi chú hoặc gửi cho mình.</p><textarea class="ma38" readonly aria-label="Mã sao lưu">${m}</textarea><button class="nut34" data-h="chep">${ICO.luu38}Chép mã</button></div><div><p><b>Nhận vào.</b> Dán mã sao lưu của game này, hoặc mã từ bản Pet Drink cũ.</p><textarea class="ma38 vao38" aria-label="Dán mã vào đây" placeholder="Dán mã vào đây"></textarea><button class="nut34" data-h="nhan">${ICO.nhap38}Nhận tiến độ</button></div></div>${goc?`<button class="nut34 phu34" data-h="tugoc">Máy này có tiến độ bản cũ, lấy sang</button>`:''}${cu?`<button class="nut34 phu34" data-h="quaylai">Quay lại tiến độ trước lần nhận</button>`:''}`,'rong34') };
+VH.chep=async()=>{ const t=$q('.ma38'); let ok=false; try{ await navigator.clipboard.writeText(t.value); ok=true }catch(_){ t.focus(); t.setSelectionRange(0,t.value.length); try{ ok=document.execCommand('copy') }catch(_){} } bao34(ICO.luu38,ok?'Đã chép mã':'Nhấn giữ vào ô mã để chép',!ok) };
+const nhanHoi=o=>{ HOP.ma=o; const p=(o.mine&&o.mine[o.me])||o.S.pet, n=Object.keys(o.mine).length+(o.S.stash||[]).length; hop(`<h3>Nhận tiến độ này?</h3><div class="moi34"><img src="${petTo(p,'happy')}" alt=""></div><p><b>${esc25(p.name)}</b>, cấp ${+p.level||1}. ${n} pet, ${Math.round(+o.S.coin||0)} xu, tháp tầng ${Math.round(+o.best||0)}.</p><p><small>Tiến độ đang chơi được cất lại, có nút quay về.</small></p><div class="cuoi34"><button class="nut34 phu34" data-h="saoluu">Thôi</button><button class="nut34" data-h="nhanok">Nhận</button></div>`) };
+VH.nhan=()=>{ const e=$q('.vao38'), o=docMa(e.value); if(!o){ S_('nav'); lac34(e); bao34(null,'Mã này không đọc được',1); return } o.S=safeDeep(o.S); o.mine=safeDeep(o.mine); nhanHoi(o) };
+VH.tugoc=()=>{ let o=null; try{ o=JSON.parse(localStorage.getItem('petpocket.v1')) }catch(_){} if(!o||!o.pet||!DB.species[o.pet.species]){ bao34(null,'Bản lưu cũ không đọc được',1); return } nhanHoi(tuBanGoc(o)) };
+VH.nhanok=()=>{ if(HOP.ma) thayLuu(HOP.ma) };
+VH.quaylai=()=>{ let o=null; try{ o=JSON.parse(localStorage.getItem(LUU.khoa+'.truoc')) }catch(_){} if(o&&o.S) nhanHoi(o) };
+/* ---------- mục 49: ngủ đông tối đa 30 ngày, giữ chuỗi việc ---------- */
+{ const s0=simulate; simulate=function(p,h){ if(S.hib&&S.hib.on) return {hours:0,notes:[]}; return s0.apply(this,arguments) } }
+VH.ngudong=()=>{ const sv=saverState(); S_('tap'); hop(`<h3>Ngủ đông</h3><div class="moi34"><img src="${petTo(S.pet,'sleepy')}" alt=""></div><p>Đi xa thì cho cả nhà ngủ, tối đa ${DB.hibernate.maxDays} ngày. Bé không đói, không mất chuỗi việc, không có hoá đơn. Đổi lại là chưa chơi được cho tới khi đánh thức.</p><p><small>Lỡ quên một ngày thì mỗi tháng có một lần tự cứu chuỗi: ${sv.used?'tháng này đã dùng':'còn 1 lần'}.</small></p><div class="cuoi34"><button class="nut34" data-h="ngu">${ICO.trang38}Cho cả nhà ngủ</button></div>`) };
+VH.ngu=()=>{ const h=hibState(); h.on=true; h.since=Date.now(); S.last=Date.now(); LUU.ban=true; luuGhi(); S_('mem'); nguVe() };
+function nguVe(){ const d=Math.floor((Date.now()-hibState().since)/864e5); hop(`<h3>Cả nhà đang ngủ</h3><div class="moi34 ngu38"><img src="${petTo(S.pet,'sleepy')}" alt=""></div><p>${d?`Đã ngủ ${d} ngày.`:'Suỵt, khẽ thôi.'}</p><div class="cuoi34"><button class="nut34" data-h="thuc">${ICO.day}Đánh thức</button></div>`,'toi34',null,true) }
+VH.thuc=()=>{ const h=hibState(), t=Date.now(), d=(t-h.since)/864e5, du=Math.max(0,d-DB.hibernate.maxDays), L=ledgerState(); h.on=false; h.days=(h.days||0)+Math.floor(d); if(d>=1){ S.quest.date=today(); S.quest.done=[]; [['w:',weekStart(t)],['m:',monthStart(t)]].forEach(([k,at])=>{ if(h.since<at) L.paid.push({key:k+dStr(at),at:t,total:0,paid:0,zero:1,items:[]}) }) } S.last=t; if(du>.02) simulate(S.pet,du*24); LUU.ban=true; hopDong(true); S_('levelup'); hearts(U.A); if(HM.on) gauges(); noi35('Ngủ đã ghê!','happy') };
+/* ---------- mục 50: nhạc nền tự tổng hợp của bản gốc, một thanh âm lượng ---------- */
+bgmWanted=()=>false; mmOn=()=>false;
+const nhacDat=()=>{ const s=sndState(); s.music=true; s.sfx=true; if(s.vol<=.01){ if(SND.playing) musicStop(); return } if(SND.ready&&!SND.playing&&!document.hidden) try{ musicStart() }catch(_){} };
+document.addEventListener('visibilitychange',()=>{ if(!SND.ready) return; if(document.hidden){ try{ musicStop() }catch(_){} } else nhacDat() });
+/* ---------- mục 60: điều khoản, đọc một lần đầu ---------- */
+const DKN=()=>DB.terms.items.map(([t,d])=>`<p><b>${t}.</b> ${d.replace(/ Nhạc nền “8-Bit.*$/,'').replace(/hãy dùng Sao lưu tiến độ trong Cài đặt/,'hãy dùng Sao lưu trong Cài đặt')}</p>`).join('');
+VH.dieukhoan=()=>{ S_('tap'); hop(`<h3>${DB.terms.title}</h3><div class="dk38">${DKN()}</div>`,'rong34') };
+function dkHoi(){ hop(`<h3>${DB.terms.title}</h3><div class="dk38">${DKN()}</div><label class="ok38"><input type="checkbox" data-h="tich"><span>${DB.terms.agree}</span></label><div class="cuoi34"><button class="nut34" data-h="dongy" disabled>Vào chơi</button></div>`,'rong34',null,true) }
+VH.tich=(v,b)=>{ $q('[data-h=dongy]').disabled=!b.checked; S_('tap') };
+VH.dongy=()=>{ S.dk=DB.terms.v; LUU.ban=true; luuGhi(); hopDong(true); S_('levelup') };
+/* ---------- bảng Cài đặt ---------- */
+VH.cai=()=>{ if(fighting) return; S_('tap'); const v=Math.round(sndState().vol*100), N=(h,ic,t,x='')=>`<button class="o34" data-h="${h}" ${x}><i>${ic}</i><b>${t}</b></button>`; hop(`<h3>Cài đặt</h3><label class="am38">${ICO.loa38}<input type="range" min="0" max="100" value="${v}" aria-label="Âm lượng"></label><div class="luoi34">${N('saoluu',ICO.luu38,'Sao lưu')}${N('ngudong',ICO.trang38,'Ngủ đông')}${N('tenquan',ICO.but36,'Tên quán')}${N('dieukhoan',ICO.dk38,'Điều khoản')}${N('huongdan',ICO.hoi,'Hướng dẫn')}${N('thu',ICO.cai,'Chế độ thử','data-v="mo"')}</div>`,'rong34'); $q('.am38 input').addEventListener('input',e=>{ setVol(e.target.value/100); mute=false; LUU.ban=true; nhacDat() }) };
+VH.huongdan=()=>{ hopDong(true); hdMo(); if(mode!=='home') setMode('home') };
+function homeOpenNut(){ khoaVe(); if(HM.on) pickDock() }
+/* chạy một lần lúc mở game */
+function heMo(co){ root.addEventListener('pointerup',()=>setTimeout(nhacDat,60)); S.moKhoa=S.moi?0:1; if(!S.thu&&S.dk!==DB.terms.v) dkHoi(); else if(hibState().on) nguVe(); }
+function heTick(){ moKiem(); khoaVe() }

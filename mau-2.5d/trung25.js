@@ -61,12 +61,12 @@ function eggStock(){ S.eggs=S.eggs||[]; if(eggStored().length) return; giveEgg('
 function eggGuest(){ setPet('A',S.pet,port?.62:.8); if(EG.dau){ U.A.el.style.display='none'; U.A.sh.style.opacity=0 } Object.assign(U.A,port?{x:-140,z:235}:{x:-420,z:120}); U.B.pet=null; U.B.el.style.display='none'; U.B.sh.style.opacity=0 }
 function eggOpen(){
   EG.on=true; EG.busy=false; EG.tap=null; EG.hero&&EG.hero.el.remove(); EG.hero=null; TH=GO; backdrop(); eggStock();
-  if(!EG.seen){ EG.seen=1; ['rare','ancient'].forEach((t,i)=>{ const e=eggStored().find(x=>x.type===t); e.start=Date.now()-hatchHours(t)*36e5*[1.01,.45][i]; EG.slots[i]=e.id }) }
+  if(!EG.seen&&S.thu&&eggStored().length>9){ EG.seen=1; ['rare','ancient'].forEach((t,i)=>{ const e=eggStored().find(x=>x.type===t); e.start=Date.now()-hatchHours(t)*36e5*[1.01,.45][i]; EG.slots[i]=e.id }) }
   eggGuest(); eggScene(); eggDock(); shelf();
 }
 function eggTick(ms){
-  /* bản mẫu: ấp khoảng 8 đến 20 giây; luật thật tính bằng giờ */
-  EG.slots.forEach((id,i)=>{ const e=slotEgg(i); if(e) e.start-=ms*hatchHours(e.type)*36e5/(6000+DB.eggById[e.type].hours*300) }); if((EG.t=(EG.t||0)+ms)>200){ EG.t=0; eggPaint() }
+  /* trứng nở theo giờ thật; chế độ thử thì 8 đến 20 giây */
+  if(S.thu) EG.slots.forEach((id,i)=>{ const e=slotEgg(i); if(e) e.start-=ms*hatchHours(e.type)*36e5/(6000+DB.eggById[e.type].hours*300) }); if((EG.t=(EG.t||0)+ms)>200){ EG.t=0; eggPaint() }
   const h=EG.hero; if(h){ h.el.style.transform=`translate3d(${h.x}px,${F0()+h.y}px,${h.z}px) rotateY(${-(cam.yaw+cam.sw)}deg) rotate(${h.rot+Math.sin(T/40)*h.shk}deg) scale(${h.s*h.sx*.5},${h.s*h.sy*.5})`;
     if(EG.tap&&(h.p=(h.p||0)+ms)>900){ h.p=0; ring(h.x,h.z,'#fff3cf',190,800,10); tw(h,{rot:-5},90).then(()=>tw(h,{rot:5},120)).then(()=>tw(h,{rot:0},90)) } }
 }

@@ -53,7 +53,7 @@ function mapDraw(ms){
 const adSprite=()=>AD.img=sprite('me:'+S.pet.id+S.pet.form+macKey(),petSVG(S.pet,'happy','av'),260);
 function mapScreen(){ AD.map=true; AD.busy=false; adSprite(); root.classList.add('thap'); let i=5; while(i>0&&!avMo(i)) i--; if(!AD.vao){ AD.vao=1; AD.sel=AD.at=0 } mapSign(); mapGo() }
 const mapGo=()=>{ const b=$q('.pick25 .go'); if(b){ b.innerHTML=ICO.toi; b.setAttribute('aria-label','Đi vào vùng') } };
-function mapSign(){ const v=Math.round(S.pet.care.energy), e=$q('.sign'), m=AV[AD.sel]; e.innerHTML=ICO.loft+`<b>${v}</b>`+(S.drink?`<span class="ly27">${lySVG(baseId(S.drink))}</span>`:''); e.classList.toggle('het25',v<20); e.dataset.t='Năng lượng của pet'; e.dataset.d='Mỗi chuyến tốn 12, cần ít nhất 20. Cho pet ngủ ở gác để hồi.' }
+function mapSign(){ const v=Math.round(S.pet.care.energy), e=$q('.sign'), m=AV[AD.sel]; e.innerHTML=ICO.loft+`<b>${v}</b><button data-h="luot" aria-label="Lượt đi">${ICO.luot34}<b>${advState().passes}</b></button>`+(S.drink?`<span class="ly27">${lySVG(baseId(S.drink))}</span>`:''); e.classList.toggle('het25',v<20); e.dataset.t='Năng lượng của pet'; e.dataset.d='Mỗi chuyến tốn 12, cần ít nhất 20. Cho pet ngủ ở gác để hồi.' }
 async function mapTap(i){
   if(AD.busy) return; if(i===AD.sel){ if(avMo(i)) return avGo(); }
   if(!avMo(i)){ S_('nav'); for(let n=0;n<3;n++){ await tw(AD.fog,{[i]:.72},90); await tw(AD.fog,{[i]:1},120) } return }
@@ -68,8 +68,8 @@ function rollTrip(i){
   return {i,id:m.id,step:0,done:0,x:120,items:{1:L.slice(0,h).map(k=>({k})),3:L.slice(h).map(k=>({k}))},foes:{0:quaiFoe(names[0],.96),2:quaiFoe(names[1],1.06),4:null},bag:{},coin:Math.round(ri_(18,34)*perkOf('coin'))};
 }
 async function avGo(){
-  if(AD.busy||fighting) return; const i=AD.sel; if(!avMo(i)) return; const co=AD.trip&&AD.trip.i===i; if(!co&&S.pet.care.energy<20){ S_('nav'); const e=$q('.sign'); e.classList.remove('lac25'); void e.offsetWidth; e.classList.add('lac25'); return }
-  AD.busy=true; const id=seq; if(!co){ S.pet.care.energy-=12; AD.trip=rollTrip(i) } S_('nav'); await fade(1); if(seq!==id){ fade(0); return } setMode('road'); fade(0);
+  if(AD.busy||fighting) return; const i=AD.sel; if(!avMo(i)) return; const co=AD.trip&&AD.trip.i===i; if(!co&&!S.thu&&advState().passes<1){ S_('nav'); VH.luot(); return } if(!co&&S.pet.care.energy<20&&!S.thu){ S_('nav'); const e=$q('.sign'); e.classList.remove('lac25'); void e.offsetWidth; e.classList.add('lac25'); return }
+  AD.busy=true; const id=seq; if(!co){ if(!S.thu) advState().passes--; S.pet.care.energy=clamp(S.pet.care.energy-12); AD.trip=rollTrip(i) } S_('nav'); await fade(1); if(seq!==id){ fade(0); return } setMode('road'); fade(0);
 }
 /* ---------- đồ dựng dọc đường, theo tên từng chặng ---------- */
 const nha=(m,t,o='')=>V(220,210,bx(30,96,160,110,4,m)+bx(30,96,160,110,4,'url(#cy)')+times(6,i=>bx(34+i*27,96,2.5,110,0,'#4a2114','opacity=".22"'))+`<path d="M8 102L110 22l102 80z" fill="${t}" stroke="#4a2114" stroke-width="5" stroke-linejoin="round"/><path d="M110 22l102 80h-44z" fill="#2a0c10" opacity=".22"/>`+bx(84,138,52,68,5,'#4a2a1c')+bx(90,144,40,62,3,'#7a4a2c')+o);
@@ -171,8 +171,8 @@ async function roadFight(){
 /* hết đường: cất đồ vào kho, cộng độ thân, gặp pet hoang đúng tỉ lệ gốc */
 async function roadEnd(id){
   const t=AD.trip, inv=invOf(), i=t.i, lv=regLevel(t.id), mo=i<5&&!avMo(i+1); S.mats=S.mats||{}; Object.entries(t.bag).forEach(([k,n])=>{ if(k==='xu') S.coin+=n; else if(DB.seedById[k]) inv.seeds[k]=(inv.seeds[k]||0)+n; else S.mats[k]=(S.mats[k]||0)+n });
-  const gd=gearDropRoll('trip',false); addExp(S.pet,8+ri_(...DB.adv.encounters)); S.pet.bond=clamp(S.pet.bond+1); regState()[t.id].boss++; const rg=regAfterTrip(t.id,[]); if(rg.wild){ S.stash=S.stash||[]; S.stash.push(rg.wild); gapPet(rg.wild) } evTick('trip');
-  lootShow([...Object.entries(t.bag).map(([k,n])=>[k==='xu'?ITEM.coin:veNL(k),n]),...(gd?[[gearArt(gd),1]]:[]),...(rg.wild?[[petSVG(rg.wild,'happy','wd'),1]]:[]),...(rg.level>lv?[[ICO.heart,1]]:[])]); AD.trip=null; S_('levelup');
+  const gd=gearDropRoll('trip',false); exp34(8+ri_(...DB.adv.encounters)); inv.expSeed+=ri_(1,2); S.pet.bond=clamp(S.pet.bond+1); regState()[t.id].boss++; const rg=regAfterTrip(t.id,[]); const hg=hoang34(rg); evTick('trip'); fulfilWish('trip'); lifeAdd('trip','Đi '+AV[i].name);
+  lootShow([...Object.entries(t.bag).map(([k,n])=>[k==='xu'?ITEM.coin:veNL(k),n]),...(gd?[[gearArt(gd),1]]:[]),...(hg?[hg]:[]),...(rg.level>lv?[[ICO.heart,1]]:[])]); AD.trip=null; S_('levelup');
   await sleep(2900); if(seq!==id) return; if(mo) AD.fog[i+1]=1; await fade(1); if(seq!==id){ fade(0); return } setMode('adv'); fade(0); if(mo){ AD.busy=true; await sleep(500); if(seq!==id+1) return; S_('levelup'); await tw(AD.fog,{[i+1]:0},1300,'io'); AD.busy=false; await mapTap(i+1) }
 }
 function roadTick(ms){
