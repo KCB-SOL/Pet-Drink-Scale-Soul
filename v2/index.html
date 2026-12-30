@@ -2933,6 +2933,8 @@ a.o34{ text-decoration:none; color:inherit }
 #b25 .diem50{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;margin-top:6px}#b25 .diem50 span{display:flex;justify-content:space-between;align-items:center;gap:6px;white-space:nowrap;background:#f3e2c2;border-radius:9px;padding:4px 10px;font-size:14px}#b25 .diem50 i{font-style:normal}#b25 .diem50 .to50{grid-column:1/-1;background:#ffd24a;font-size:17px;font-weight:800}#b25 .dd50{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:4px 0}#b25 .dd50 i{font-style:normal;font-size:13px;font-weight:700;padding:3px 9px;border-radius:9px;background:#e6d3ae;color:#4a2114}#b25 .dd50 i.look{background:#bfe3ee}#b25 .dd50 i.rare{background:#ffc9a3}#b25 .bx39 .t39 b .f32,#b25 .xq39 .f32{display:inline-block;margin:0 0 0 6px;padding:1px 7px;font-size:11px;line-height:1.3;vertical-align:middle;position:static;transform:none}#b25 .be48 .cham50,#b25 .cham50{display:flex;align-items:center;justify-content:center;gap:5px}#b25 .cham50 svg{width:24px;height:24px;flex:none}
 @media(max-height:430px){#b25 .rong50{display:none}#b25 .diem50 span{padding:2px 8px;font-size:12px}#b25 .dd50 i{font-size:11px;padding:2px 7px}}
 @media(max-height:430px){#b25 .bx39{grid-template-columns:86px minmax(0,48%) 1fr;gap:0 7px;padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}#b25 .trai39{gap:6px}#b25 .so25 .trai39 button{height:52px;font-size:12px}#b25 .so25 .trai39 .ve39{height:40px;width:48px}#b25 .trai39 i svg{width:25px;height:25px}#b25 .so25 .ta39{padding:4px 9px}#b25 .ta39 .kh39{width:42px;height:42px}#b25 .ta39 .t39 b{font-size:15px}#b25 .hg39 b{font-size:13px;padding:2px 9px}#b25 .so25 .ta39 small{font-size:12px}#b25 .dau39{padding:2px 12px 2px 8px;font-size:12px}#b25 .dau39 i:first-child{width:80px}#b25 .kh39{width:34px;height:34px;border-radius:9px}#b25 .h39 .b39{width:30px;height:26px;font-size:14px}#b25 .so25 .h39{padding:3px 12px 3px 8px}#b25 .t39 b{font-size:14px}#b25 .h39 em{font-size:16px}#b25 .ch39{min-height:32px;padding:2px 9px}#b25 .so25 .ch39 small{font-size:12px}#b25 .so25 .nn39{padding:3px 10px;font-size:12.5px}#b25 .so25 .nn39.to{padding:4px 14px;font-size:14px}#b25 .ten39{padding-top:0}#b25 .bien39{padding:1px 6px;margin-top:14px}#b25 .bien39 .vm39{width:26px;height:16px;top:-16px}#b25 .bien39 b{font-size:12.5px}#b25 .so25 .bien39 small{display:none}#b25 .xq39 p{margin-bottom:4px}#b25 .ky39{margin-top:2px;padding:2px}#b25 .so25 .ky39 button{padding:4px 10px;font-size:12px}#b25 .so25 .h39 em small{font-size:11px;margin-top:1px}#b25 .so25 .o39 button{flex-shrink:1}}
+
+#b25 div.ly27{width:auto;height:auto;justify-content:center;flex-wrap:wrap}
 </style>
 </head>
 <body class="b25mau">
@@ -21169,7 +21171,7 @@ function banBam(b){
 }
 async function banPha(){
   const id=donNay(), u=U.A, sq=seq; if(!id) return; const r=DB.recipeById[id], need=unitsOf(r).sort().join(), co=[...BA.pha].sort().join(), me_=BA.me, i=BA.sel, g=BA.g[i];
-  if(BA.pha.length<unitsOf(r).length){ S_('nav'); BA.goi=1; homeDock(); const b=$q('.lac26'); b&&b.classList.add('lac25'); return }
+  if(BA.pha.length<unitsOf(r).length&&!(CT_MOI&&!(g&&g.la&&!me_)&&monBi(co))){ S_('nav'); BA.goi=1; homeDock(); const b=$q('.lac26'); b&&b.classList.add('lac25'); return }
   BA.busy=true; if(!me_) g.giu=true; root.classList.add('lacban'); face(u,'happy');
   add({img:sprite('binh',ICO.binh,160),life:1050,s:78,path:(p,t)=>{ p.x=u.x+34+Math.sin(t*46)*12; p.y=-TRAY-u.h*.72-Math.abs(Math.sin(t*23))*46; p.z=u.z+30; p.rot=Math.sin(t*46)*.5 }}); for(let n=0;n<5;n++){ S_('tap'); await tw(u,{rot:7,sy:1.05},100); await tw(u,{rot:-7,sy:.96},100) } tw(u,{rot:0,sy:1},80); if(seq!==sq||!BA.on) return;
   const bm=need!==co&&!(g&&g.la&&!me_)?monBi(co):null; if(g&&g.la&&!me_) await phaLa(g,i,need===co,sq); else if(bm) await phaBi(bm,me_,g,i,sq);
@@ -21271,7 +21273,7 @@ async function ghep(){
    Lưu S của bản gốc cùng vài biến chỉ bản 2.5D có. Trình duyệt chặn ô nhớ thì vẫn chơi được, chỉ là không lưu.
    ========================================================== */
 /* bản phát hành: build.py đổi thành true. Bỏ quán thử, chế độ thử, bảng xếp hạng (mở ở bản sau) */
-const PHAT=true, BANSO='2.1.1';
+const PHAT=true, BANSO='2.2.0';
 /* bảng xếp hạng (may-chu/). Khi MOBANG còn tắt, bản phát hành giấu bảng và không gửi gì đi. Tới bản cập nhật mở bảng thì đổi thành true */
 const MOBANG=false, MAYCHU=PHAT&&MOBANG?'https://petdrink-bang.kcb-sol.workers.dev':'', coBang=!PHAT||!!MAYCHU;
 const LUU={khoa:'petdrink25.v1',ban:false,t:0,ok:true,xoa:false};
@@ -22136,6 +22138,183 @@ const conLai=()=>nhaPet().filter(p=>p&&p.parents&&p.dna&&p.dna.genes), nhat50=L=
 const thangVN=t=>new Date((t||0)+252e5).toISOString().slice(0,7);
 const bangDiem50=(p,tong)=>{ const d=diem50(p); return `<div class="diem50">${[['Đặc điểm',d.dd],['Độ hiếm',d.hi],['Tiềm năng',d.tn],['Thưởng bộ',d.bo]].map(x=>`<span><i>${x[0]}</i><b>${x[1]}</b></span>`).join('')}<span class="to50"><i>Điểm lai</i><b>${tong==null?d.tong:tong}</b></span></div>` };
 /* ==========================================================
+   ĐỒ UỐNG VẼ LẠI: ly có miệng tròn nhìn hơi từ trên xuống, nước chuyển màu, đá trong, topping vẽ chi tiết.
+   Mỗi món một thiết kế trong LY50: [ly, các lớp màu từ đáy lên [màu, phần], đồ trong ly, đồ trang trí].
+   Khung hình vẫn 100x120 như bản gốc nên thay vào drinkSVG là mọi màn đổi theo.
+   ========================================================== */
+const LY_MOI=true; /* bật từ bản 2.2.0, đi cùng CT_MOI */
+const VI='#4a2114', G5=(w=2.2)=>`stroke="${VI}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+/* trộn màu: k>0 sáng lên, k<0 tối đi */
+const mau5=(c,k)=>{ const n=parseInt(c.slice(1),16), t=k>0?255:20; return '#'+[n>>16,n>>8&255,n&255].map(v=>Math.round(v+(t-v)*Math.abs(k)).toString(16).padStart(2,'0')).join('') };
+/* ly: tâm x, miệng (y, rx, ry), đáy (y, rx, ry), mức nước */
+const COC5={
+  cao:{x:49,t:[27,22,5.6],d:[107,16.500,4.400],m:36},
+  nap:{x:49,t:[40,24,6],d:[108,17,4.400],m:45},
+  thap:{x:50,t:[52,27,7],d:[106,22.500,5.600],m:60},
+  tulip:{x:49,t:[33,23,6],d:[93,11,3.200],m:39},
+  tach:{x:46,t:[58,27,8],d:[100,14,4],m:62},
+  coc:{x:45,t:[48,23,6.600],d:[105,20,5],m:52}
+};
+const mep5=(C,y)=>{ const k=(y-C.t[0])/(C.d[0]-C.t[0]); return [C.t[1]+(C.d[1]-C.t[1])*k,C.t[2]+(C.d[2]-C.t[2])*k] };
+const than5=(C,k,y0=C.t[0])=>{ const [r,ry]=mep5(C,y0), x=C.x, [yd,rd,qd]=C.d; if(k==='tulip') return `M${x-r} ${y0}Q${x-r} ${yd-16} ${x-rd} ${yd}A${rd} ${qd} 0 0 0 ${x+rd} ${yd}Q${x+r} ${yd-16} ${x+r} ${y0}`; if(k==='tach') return `M${x-r} ${y0}Q${x-r+1} ${yd-6} ${x-rd} ${yd}A${rd} ${qd} 0 0 0 ${x+rd} ${yd}Q${x+r-1} ${yd-6} ${x+r} ${y0}`; return `M${x-r} ${y0}L${x-rd} ${yd}A${rd} ${qd} 0 0 0 ${x+rd} ${yd}L${x+r} ${y0}` };
+const elp=(x,y,a,b,f,o='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${o}/>`;
+/* viên đá: ba mặt trong suốt */
+let PHANG5=false; /* nhìn thẳng, mảng phẳng như hình bản gốc */
+const da5=(x,y,s,a,m='#dff3fb')=>PHANG5?`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><rect x="-6.500" y="-6.500" width="13" height="13" rx="3.200" fill="#d6ebf2" fill-opacity=".86" stroke="#9cc3d4" stroke-width="2.600"/><path d="M-3.200 2.500V-1.500Q-3.200-3.200-1.500-3.200H1" fill="none" stroke="#fff" stroke-width="1.900" stroke-linecap="round"/></g>`:`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M-7-3L0-7 7-3 7 5 0 9-7 5z" fill="${m}" fill-opacity=".5" stroke="#fff" stroke-opacity=".85" stroke-width="1.300" stroke-linejoin="round"/><path d="M-7-3L0-7 7-3 0 1z" fill="#fff" fill-opacity=".72"/><path d="M0 1L7-3V5L0 9z" fill="${mau5(m,-.25)}" fill-opacity=".28"/><path d="M-4.500 1.500v3" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/></g>`;
+/* lát cam chanh: vỏ, cùi, múi, bóng */
+const lat5=(x,y,r,c,a=0,w=1.900)=>`<g transform="translate(${x} ${y}) rotate(${a})">${elp(1.500,1.300,r,r,mau5(c,-.3),G5(w))}${elp(0,0,r,r,c,G5(w))}${elp(0,0,r*.83,r*.83,'#fff7dc')}${times(8,i=>`<path d="M0-1.200L${-r*.24}${-r*.7}Q0${-r*.84} ${r*.24}${-r*.7}z" fill="${mau5(c,.12)}" transform="rotate(${i*45})"/>`)}<path d="M${-r*.55}${-r*.3}Q${-r*.3}${-r*.62} ${r*.05}${-r*.64}" stroke="#fff" stroke-width="1.400" fill="none" stroke-linecap="round" opacity=".8"/></g>`;
+const la5=(x,y,s,a,c='#58ad4c')=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0Q-8-7-3-17 7-12 0 0z" fill="${c}" ${G5(1.700)}/><path d="M0 0Q5-7-3-17 7-12 0 0z" fill="${mau5(c,-.2)}"/><path d="M0-1Q-.500-8-2.500-14" stroke="${mau5(c,.5)}" stroke-width="1" fill="none" stroke-linecap="round"/></g>`;
+const hoi5=x=>[[-9,0],[1,-5],[11,0]].map(([d,y])=>`<path d="M${x+d} ${48+y}q-6-7 0-14t0-14" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" opacity=".85"/><path d="M${x+d} ${48+y}q-6-7 0-14t0-14" fill="none" stroke="#d9c4a8" stroke-width="1.600" stroke-linecap="round"/>`).join('');
+/* ống hút: thân tròn, sọc chéo, miệng ống hở */
+const ong5=(x1,y1,x2,y2,w,c,id)=>{ const a=Math.atan2(y2-y1,x2-x1)*180/Math.PI-90, L=Math.hypot(x2-x1,y2-y1); return `<g transform="translate(${x1} ${y1}) rotate(${a})"><path d="M${-w/2} 0V${L}H${w/2}V0z" fill="#fffaf0" ${G5(1.900)}/>${times(Math.floor(L/9),i=>`<path d="M${-w/2+.9} ${i*9+7}L${w/2-.9} ${i*9+3}v3.600L${-w/2+.9} ${i*9+10.600}z" fill="${c}"/>`)}<path d="M${w/2-1.700} 1V${L}" stroke="#4a2114" stroke-opacity=".18" stroke-width="1.800"/>${elp(0,0,w/2,w/4.200,mau5(c,-.35),G5(1.700))}</g>` };
+/* kem: ba tầng bông, viền dưới chảy nhẹ */
+const kem5=(x,y,r,c='#fff6e4')=>`<path d="M${x-r} ${y+2}Q${x-r-3} ${y-9} ${x-r*.62} ${y-10}Q${x-r*.6} ${y-19} ${x-r*.12} ${y-18}Q${x+r*.1} ${y-25} ${x+r*.32} ${y-17}Q${x+r*.74} ${y-18} ${x+r*.7} ${y-9}Q${x+r+3} ${y-8} ${x+r} ${y+2}Q${x+r*.72} ${y+9} ${x+r*.42} ${y+4}Q${x+r*.1} ${y+11} ${x-r*.22} ${y+5}Q${x-r*.6} ${y+11} ${x-r} ${y+2}z" fill="${c}" ${G5(2)}/><path d="M${x-r*.6} ${y-9}Q${x} ${y-3} ${x+r*.66} ${y-8}M${x-r*.1} ${y-17}Q${x+r*.12} ${y-13} ${x+r*.32} ${y-16}" stroke="${mau5(c,-.16)}" stroke-width="2.200" fill="none" stroke-linecap="round"/><path d="M${x+r*.7} ${y-8}Q${x+r+1} ${y-7} ${x+r-.8} ${y+1}Q${x+r*.74} ${y+6} ${x+r*.45} ${y+2}Q${x+r*.8} ${y} ${x+r*.7} ${y-8}z" fill="${mau5(c,-.12)}"/><path d="M${x-r*.78} ${y-5}q1-3 3.500-3.500" stroke="#fff" stroke-width="2.200" fill="none" stroke-linecap="round"/>`;
+/* đồ nằm trong ly: x, y tính theo tâm ly và mức nước m */
+const TRONG5={
+  da:(C,m)=>da5(C.x-9,m+7,1.050,-12)+da5(C.x+7,m+9,1.050,16)+da5(C.x-3,m+22,.95,8),
+  dakhuay:(C,m)=>da5(C.x-10,m+5,1.100,-10)+da5(C.x+8,m+6,1.100,14)+da5(C.x-1,m+19,1,30),
+  tranchau:(C)=>[[-11,-3],[-4,-1],[4,-1.500],[11,-3],[-8,-9],[0,-8],[8,-9],[-12,-15],[-3,-15],[5,-15.500],[12,-15],[-7,-21.500],[1.500,-22],[9,-21]].map(([x,y])=>elp(C.x+x,C.d[0]+y,4.100,4,'#3a2015','stroke="#1f0f08" stroke-width="1"')+elp(C.x+x-1.300,C.d[0]+y-1.400,1.200,.9,'#c98a5a')).join(''),
+  duongden:(C,m)=>[[-15,4,40],[-6,2,30],[5,3,44],[14,2,34]].map(([x,y,h])=>`<path d="M${C.x+x} ${m+y}q5 ${h*.25} 0 ${h*.5}t-1 ${h*.5}" fill="none" stroke="#8a4a1c" stroke-width="5.500" stroke-linecap="round" opacity=".8"/><path d="M${C.x+x-1} ${m+y+2}q4 ${h*.22} 0 ${h*.42}" fill="none" stroke="#d9984e" stroke-width="1.600" stroke-linecap="round" opacity=".8"/>`).join(''),
+  van:(C,m)=>[[-12,14],[2,10],[12,16]].map(([x,h])=>`<path d="M${C.x+x-4} ${m+18}q2 ${h} 6 ${h*.5}t5 ${h}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".38"/>`).join(''),
+  dao:(C,m)=>[[-8,30,-18],[7,40,20],[-5,52,8]].map(([x,y,a])=>`<g transform="translate(${C.x+x} ${m+y}) rotate(${a})"><path d="M-9 1Q0-9 9 1 0 8-9 1z" fill="#ffab5e" ${G5(1.600)}/><path d="M-6.500 0Q0-6 6.500 0" fill="none" stroke="#ff7a4a" stroke-width="2"/><path d="M-4 3Q0 4.500 4 3" fill="none" stroke="#ffe0ac" stroke-width="1.600" stroke-linecap="round"/></g>`).join(''),
+  hatdam:(C,m)=>times(9,i=>elp(C.x-14+(i*11)%29,m+13+(i*17)%44,.9,.9,'#5f7f2a','opacity=".5"'))
+};
+Object.assign(TRONG5,{
+  ga:(C,m)=>times(15,i=>{ const x=C.x-13+(i*11)%27, y=m+8+(i*19)%58, q=1.300+(i%3)*.6; return `<circle cx="${x}" cy="${y}" r="${q}" fill="#fff" fill-opacity=".45" stroke="#fff" stroke-width=".9" stroke-opacity=".95"/>` }),
+  tuyet:(C,m)=>times(12,i=>`<path d="M${C.x-13+(i*9)%26} ${m+6+(i*13)%34}l3.400-1.400 1.400 3-3.200 1.600z" fill="#fff" opacity="${.35+(i%3)*.15}"/>`),
+  dautrong:(C,m)=>[[-9,22,-15],[6,30,20],[-4,42,5]].map(([x,y,a])=>`<g transform="translate(${C.x+x} ${m+y}) rotate(${a})"><path d="M0 7Q-8 1-5.500-4 0-7 5.500-4 8 1 0 7z" fill="#e8304a" ${G5(1.400)}/><path d="M0 4.500Q-4 1-3-2 0-3.500 3-2 4 1 0 4.500z" fill="#ffb3b8"/></g>`).join(''),
+  labac:(C,m)=>la5(C.x-7,m+34,.62,-35,'#4fa84c')+la5(C.x+8,m+46,.62,40,'#5cb85a')+la5(C.x-2,m+59,.58,10,'#4fa84c'),
+  chanhtrong:(C,m)=>lat5(C.x-6,m+45,7,'#a4d64a',10,1.300)+lat5(C.x+6,m+57,6.400,'#a4d64a',50,1.300),
+  vangtrong:(C,m)=>lat5(C.x-6,m+42,7.400,'#ffd83a',10,1.300)+lat5(C.x+5,m+56,7,'#ffd83a',50,1.300),
+  cuidua:(C,m)=>[[-10,20,14],[5,27,-18],[-5,38,8],[6,46,-10]].map(([x,y,a])=>`<path d="M${C.x+x-6} ${m+y}q6-4 12 0v3.200q-6-4-12 0z" fill="#fff" stroke="#d9cdb4" stroke-width="1.200" stroke-linejoin="round" transform="rotate(${a} ${C.x+x} ${m+y})"/>`).join(''),
+  tcvang:(C)=>[[-8,-3],[0,-1.500],[8,-3],[-4,-8],[4,-8]].map(([x,y])=>elp(C.x+x,C.d[0]+y,3.700,3.600,'#f0b84a','stroke="#c98a2a" stroke-width="1"')+elp(C.x+x-1.200,C.d[0]+y-1.300,1.100,.8,'#fff3c8')).join(''),
+  hongtrong:(C,m)=>[[-8,30,-12],[6,38,18],[-4,50,6]].map(([x,y,a])=>`<g transform="translate(${C.x+x} ${m+y}) rotate(${a})"><path d="M-6-3.500Q0-6 6-3.500L4.500 4Q0 6-4.500 4z" fill="#ff8a2e" ${G5(1.400)}/><path d="M-4-2.500Q0-4 3.500-2.500" stroke="#ffc58a" stroke-width="1.500" fill="none" stroke-linecap="round"/></g>`).join(''),
+  xoaitrong:(C,m)=>[[-10,26,-20],[6,24,14],[-3,35,4],[10,36,-14]].map(([x,y,a])=>`<path d="M${C.x+x-3} ${m+y-7}h6v14h-6z" fill="#f4f0a8" ${G5(1.300)} transform="rotate(${a} ${C.x+x} ${m+y})"/>`).join(''),
+  tep:(C,m)=>times(13,i=>`<path d="M${C.x-13+(i*9.500)%26} ${m+18+(i*13)%46}q2.600-3.600 1.200-6.600-3.400 2.400-1.200 6.600z" fill="#ff8f92" stroke="#e8686e" stroke-width=".7"/>`)
+});
+/* đồ trên mặt và miệng ly */
+const NGOAI5={
+  ongdo:(C,m,id)=>'', /* ống hút vẽ riêng, nằm sau thành ly */
+  kemmuoi:(C,m)=>kem5(C.x,C.t[0]+2,C.t[1]-.5)+[[-10,-9],[-3,-14],[5,-12],[11,-5],[-14,-2],[1,-4]].map(([x,y])=>`<path d="M${C.x+x-1.400} ${C.t[0]+y}l1.400-1.400 1.400 1.400-1.400 1.400z" fill="#fff" stroke="#b98a5c" stroke-width=".8"/>`).join('')+[[-7,-5],[4,-7],[9,-10],[-1,-10]].map(([x,y])=>elp(C.x+x,C.t[0]+y,1,1,'#7a4522')).join(''),
+  cam:C=>lat5(C.x+C.t[1]-1,C.t[0]-3,11.500,'#ff9d2e',12), chanh:C=>lat5(C.x+C.t[1]-2,C.t[0]-2,10,'#a4d64a',12),
+  sa:C=>`<g transform="translate(${C.x-13} ${C.t[0]+15}) rotate(-13)"><path d="M-3 0V-24Q-5-31-9-35 0-34 1-27 4-33 9-34 4-28 3-22V0z" fill="#b8d86a" ${G5(1.800)}/><path d="M0-1V-23M-3-9H3M-3-16H3" stroke="#7fa63a" stroke-width="1.300"/><path d="M-3 0V-12H3V0z" fill="#f3efc6" opacity=".75"/></g>`,
+  bacha:C=>la5(C.x-11,C.t[0]+1,1,-48)+la5(C.x-9,C.t[0]+1,1.050,22)+la5(C.x-10,C.t[0]+2,1.150,-12,'#6cc25a'),
+  bot:(C,m,id,mau='#5f8f34')=>times(13,i=>elp(C.x-13+(i*7.300)%27,m-1.800+(i*2.700)%4.500,.95+(i%3)*.3,.7,mau)),
+  timsua:(C,m)=>`<g transform="translate(${C.x} ${m})"><path d="M0 3.500Q-13-.5-7-3.600-2.500-5 0-2 2.500-5 7-3.600 13-.5 0 3.500z" fill="#fff8e8"/><path d="M-10 1.500Q0 6 10 1.500" stroke="#fff8e8" stroke-width="1.300" fill="none" stroke-linecap="round"/></g>`,
+  bo:C=>`<g transform="translate(${C.x+C.t[1]-1} ${C.t[0]-4}) rotate(24)"><path d="M0-15Q7-13 8.500-3 10 9 0 10-10 9-8.500-3-7-13 0-15z" fill="#3f7a34" ${G5(1.900)}/><path d="M0-12Q5-10 6.300-2.500 7.500 7.300 0 7.800-7.500 7.300-6.300-2.500-5-10 0-12z" fill="#dbe87e"/><path d="M0-12Q5-10 6.300-2.500 7.500 7.300 0 7.800 5 4 4-2.500 3-9 0-12z" fill="#a9cc52"/>${elp(0,2,3.700,3.900,'#8a4e26',G5(1.300))}${elp(-1.200,.7,1,1,'#d99a62')}</g>`,
+  suadac:(C,m)=>`<path d="M${C.x-14} ${m-.5}q5-4 9 0t9 0 9-.5" fill="none" stroke="#fff6dc" stroke-width="2.600" stroke-linecap="round"/>`,
+  atiso:(C,m)=>`<g transform="translate(${C.x-2} ${m-3})">${[-72,-38,38,72,0].map((a,i)=>`<path d="M0 3Q-7-4 0-15 7-4 0 3z" fill="${i===4?'#f0567a':i%2?'#d8345e':'#c02650'}" ${G5(1.600)} transform="rotate(${a})"/>`).join('')}<path d="M-5 2Q0 6 5 2 3-3 0-3T-5 2z" fill="#8fbf4e" ${G5(1.400)}/><path d="M0-3V-9" stroke="#ffd24a" stroke-width="1.600" stroke-linecap="round"/></g>`,
+  gung:(C,m)=>[[-8,1,-14],[7,-1,16]].map(([x,y,a])=>`<g transform="translate(${C.x+x} ${m+y}) rotate(${a})">${elp(0,1.200,7,3.300,'#b98a3a')}${elp(0,0,7,3.300,'#f6dc8c',G5(1.500))}${elp(0,0,4.200,1.700,'none','stroke="#d4a84a" stroke-width="1.100"')}</g>`).join(''),
+  /* nụ atisô xanh Đà Lạt: vảy xếp ba tầng, chóp ánh tím */
+  nuatiso:C=>`<g transform="translate(17 97) rotate(-14)"><path d="M-2.500 6V12H2.500V6z" fill="#8fb35a" ${G5(1.700)}/>${[[-7,2,-38],[7,2,38],[-4,-2,-20],[4,-2,20],[0,-5,0]].map(([x,y,a])=>`<path d="M0 7Q-7 2-4.500-6-2-10 0-12 2-10 4.500-6 7 2 0 7z" fill="#8fbf5e" transform="translate(${x} ${y}) rotate(${a})" ${G5(1.600)}/><path d="M-2.600-7.500Q-1-10.500 0-11.500 1-10.500 2.600-7.500 0-5.500-2.600-7.500z" fill="#a884c8" transform="translate(${x} ${y}) rotate(${a})"/>`).join('')}<path d="M0 9Q-9 7-7-1-2 1 0 6 2 1 7-1 9 7 0 9z" fill="#78a84c" ${G5(1.600)}/></g>`,
+  vienmuoi:C=>times(13,i=>elp(C.x-C.t[1]-1+i*(C.t[1]*2+2)/12,C.t[0]-1.600+(i%2)*1.400,1.900,1.700,'#fff','stroke="#bcc8cc" stroke-width=".8"')),
+  vienot:C=>times(13,i=>elp(C.x-C.t[1]-1+i*(C.t[1]*2+2)/12,C.t[0]-1.600+(i%2)*1.400,1.900,1.700,i%3===1?'#fff':'#e8452e','stroke="#b8442e" stroke-width=".6"')),
+  vang:C=>lat5(C.x+C.t[1]-2,C.t[0]-2,10.500,'#ffd83a',12), buoi:C=>lat5(C.x+C.t[1]-1,C.t[0]-3,12,'#ff8a8e',12),
+  dau:C=>`<g transform="translate(${C.x+C.t[1]-3} ${C.t[0]-3}) rotate(14)"><path d="M0 12Q-12 3-9-5 0-10 9-5 12 3 0 12z" fill="#ee3a50" ${G5(1.900)}/><path d="M9-5Q12 3 0 12 6 3 5-7z" fill="#c42440"/>${[[-4,-2],[1,-3],[-2,2],[3,2],[0,6]].map(([a,b])=>`<path d="M${a} ${b}v1.300" stroke="#ffe08a" stroke-width="1.500" stroke-linecap="round"/>`).join('')}<path d="M-8-6L-4-11 0-7 3-12 5-7 9-7Q4-2 0-3-4-2-8-6z" fill="#5fae4a" ${G5(1.500)}/></g>`,
+  kemcacao:(C,m)=>kem5(C.x,C.t[0]+2,C.t[1]-.5)+times(12,i=>elp(C.x-12+(i*7)%25,C.t[0]-3-(i*5)%13,1+(i%2)*.4,.9,'#6a3a1e'))+`<path d="M${C.x-13} ${C.t[0]-5}q6 5 12 0t13-1" fill="none" stroke="#6a3a1e" stroke-width="2.200" stroke-linecap="round"/>`,
+  kemvang:C=>kem5(C.x,C.t[0]+2,C.t[1]-1,'#ffe9a0'),
+  latra:C=>la5(C.x-10,C.t[0]+2,1.150,-38,'#6f9f3e')+la5(C.x-9,C.t[0]+2,1.050,14,'#8fbf55'),
+  latrarang:C=>la5(C.x-10,C.t[0]+2,1.150,-38,'#8a5230')+la5(C.x-9,C.t[0]+2,1.050,14,'#a86a3c'),
+  bup:C=>la5(C.x-11,C.t[0]+2,1,-52,'#7fae78')+la5(C.x-8,C.t[0]+2,1,26,'#93bf88')+`<path d="M${C.x-10} ${C.t[0]+2}q-6-9 0-19 6 10 0 19z" fill="#eef6dc" ${G5(1.600)}/>`,
+  botcacao:(C,m)=>NGOAI5.bot(C,m,0,'#c98a5a'), botcafe:(C,m)=>NGOAI5.bot(C,m-1.500,0,'#6a3a1e'),
+  lanoi:(C,m)=>la5(C.x-5,m+3,.55,-70,'#8fae4a')+la5(C.x+9,m+1,.5,60,'#a6c060'),
+  quematong:C=>`<g transform="translate(16 97) rotate(-32)"><path d="M-1.600-22h3.200V-4h-3.200z" fill="#c98a4a" ${G5(1.500)}/><path d="M0-7Q7-6 6.500 1 6 9 0 9-6 9-6.500 1-7-6 0-7z" fill="#ffb52e" ${G5(1.700)}/><path d="M-6-1.500H6M-6.300 2.500H6.300M-4.500 6H4.500" stroke="#c9781c" stroke-width="1.500"/><path d="M-3-4.500q-1.500 2-1.500 5" stroke="#fff3c0" stroke-width="1.500" fill="none" stroke-linecap="round"/></g>`,
+  bupshan:C=>`<g transform="translate(17 99) rotate(-16)"><path d="M0 7Q-13 5-13-6-3-5 0 7z" fill="#7fae78" ${G5(1.700)}/><path d="M0 7Q13 5 13-6 3-5 0 7z" fill="#93bf88" ${G5(1.700)}/><path d="M0 7Q-6-4 0-15 6-4 0 7z" fill="#f2f8e4" ${G5(1.700)}/><path d="M0 4V-8" stroke="#c9d8b0" stroke-width="1.300"/></g>`,
+  gungmieng:C=>`<g transform="translate(${C.x+C.t[1]-3} ${C.t[0]-2}) rotate(-14)"><path d="M-10 1Q-10-8-1-8 10-9 10 0 10 9 0 8-9 9-10 1z" fill="#d9a85a" ${G5(1.800)}/><path d="M-7.500.500Q-7-6-.500-6 7.500-6.500 7.500 0 7 6 0 5.600-7 6-7.500.500z" fill="#ffe9a4"/><path d="M-4 .5Q-3.500-3.500 0-3.500 4.500-3.500 4.500 0 4 3.200 0 3-4 3.400-4 .5z" fill="none" stroke="#e8c468" stroke-width="1.300"/></g>`,
+  muisr:C=>`<g transform="translate(${C.x+C.t[1]-3} ${C.t[0]-3}) rotate(20)"><path d="M0-13L3-10 7-11 8-6 12-4 10 1 11 6 6 8 3 12-1 9-6 11-8 6-12 4-9-1-11-6-6-8-4-12z" fill="#9aa83e" ${G5(1.800)}/><path d="M-5-3Q0-9 5-4 7 4 0 7-7 4-5-3z" fill="#ffe27a" ${G5(1.300)}/><path d="M-2.500-2Q-1-4.500 1-4" stroke="#fff6cc" stroke-width="1.500" fill="none" stroke-linecap="round"/></g>`,
+  latdao:C=>`<g transform="translate(${C.x+C.t[1]-3} ${C.t[0]-4}) rotate(24)"><path d="M-12 1Q-8-11 3-11 12-9 12 1 5 9-3 8-10 7-12 1z" fill="#ff9a72" ${G5(1.900)}/><path d="M-9 1Q-6-8 3-8 9-7 9 0 4 6-3 5.500-8 5-9 1z" fill="#ffc98a"/><path d="M-3 .5Q0-4 4-1.500 4 2.500 0 3-3 3-3 .5z" fill="#c2543a"/></g>`,
+  hong:C=>`<g transform="translate(${C.x+C.t[1]-3} ${C.t[0]-3}) rotate(12)"><path d="M0-7Q12-9 12 1 11 10 0 10-11 10-12 1-12-9 0-7z" fill="#ff8226" ${G5(1.900)}/><path d="M12 1Q11 10 0 10 8 6 9-5 12-4 12 1z" fill="#de5c12"/><path d="M-7-8L-2-8 0-12 2-8 7-8 3-4.500H-3z" fill="#74a84a" ${G5(1.400)}/><path d="M-8-2q.5-2 2.500-2.500" stroke="#ffd0a0" stroke-width="1.700" fill="none" stroke-linecap="round"/></g>`,
+  que:C=>`<g transform="translate(${C.x-9} ${C.t[0]+16}) rotate(-16)"><path d="M-4.500 0V-34H4.500V0z" fill="#b06a36" ${G5(1.800)}/><path d="M0 0V-34" stroke="#7a4420" stroke-width="1.600"/><path d="M-2.500-30V-8M2.500-26V-14" stroke="#dba06a" stroke-width="1.300" stroke-linecap="round"/>${elp(-2.200,-34,2.300,1.600,'#7a4420')}${elp(2.200,-34,2.300,1.600,'#7a4420')}</g>`,
+  dua:C=>`<g transform="translate(${C.x+C.t[1]-3} ${C.t[0]-4}) rotate(20)"><path d="M-12-5Q0-12 12-5 12 9 0 10-12 9-12-5z" fill="#8a5230" ${G5(1.900)}/><path d="M-10-4Q0-9 10-4 9 6 0 6.800-9 6-10-4z" fill="#fff"/><path d="M-7-2.500Q0-5.500 7-2.500 6 3 0 3.400-6 3-7-2.500z" fill="#dff0f2"/></g>`,
+  xoai:C=>`<g transform="translate(${C.x+C.t[1]-3} ${C.t[0]-4}) rotate(24)"><path d="M-3-13Q9-13 10-1 9 11-2 11-11 9-10-2-9-12-3-13z" fill="#ffb01e" ${G5(1.900)}/><path d="M-3-10Q6-10 7.500-1 6.500 8-2 8-8.500 7-7.500-2-7-9-3-10z" fill="#ffd65a"/><path d="M-6-5L6 3M-7 1L3 7M-1-9L7-3M4-8L-6 5M7-2L-1 8" stroke="#e8981c" stroke-width="1.200"/></g>`,
+  hoaatiso:C=>`<g transform="translate(${C.x+C.t[1]-4} ${C.t[0]-1}) rotate(16)">${[-64,64,-34,34,0].map((a,i)=>`<path d="M0 5Q-7-3 0-15 7-3 0 5z" fill="${i>3?'#f0567a':i%2?'#c9345a':'#d8406a'}" ${G5(1.500)} transform="rotate(${a})"/>`).join('')}<path d="M-5 3Q0 7 5 3 0-1-5 3z" fill="#8a1c34" ${G5(1.200)}/></g>`,
+  hoi:C=>hoi5(C.x)
+};
+const LY50={
+  ca_phe_muoi:['cao',[['#f3dcae',.12],['#8a5a34',.1],['#2a150c',.44],['#5a3018',.34]],'da','kemmuoi',{ong:'#e8583c'}],
+  tra_dao_cam_sa:['cao',[['#e8782e',.45],['#f7a83c',.55]],'dao dakhuay','sa cam',{ong:'#ff8fa8'}],
+  sua_tuoi_tcdd:['nap',[['#c98a4e',.2],['#f5e2c4',.3],['#fffaf0',.5]],'duongden tranchau','',{ong:'#8a5ae0',to:1}],
+  matcha_latte:['cao',[['#fffaf0',.48],['#a9cf6a',.12],['#6fae3e',.4]],'van dakhuay','bot',{ong:'#5fae4a'}],
+  sinhto_bo:['tulip',[['#a8c94e',.5],['#c6de72',.5]],'hatdam','suadac bo',{ong:'#5fae4a',to:1}],
+  atiso_nong:['tach',[['#a86a1c',.5],['#d99a3a',.5]],'','gung nuatiso hoi',{men:['#fff4e0','#e8c79a','#6f9f4a']}],
+  cam_muoi:['cao',[['#ff9226',.5],['#ffb03e',.5]],'da','vienmuoi cam',{ong:'#ff8a3a'}],
+  chanh_sa:['cao',[['#f0d25a',.45],['#f8e88e',.55]],'vangtrong da','sa vang',{ong:'#7fb04a'}],
+  espresso_tonic:['cao',[['#e2f1f4',.56],['#c08a52',.08],['#3a1c0e',.36]],'ga da','vang',{ong:'#5a3018'}],
+  dau_chanh:['tulip',[['#e63c54',.55],['#f56a7c',.45]],'tuyet','dau',{ong:'#e8455a',to:1}],
+  robusta_da:['thap',[['#1e0f08',.7],['#46240f',.3]],'da','',{}],
+  cacao_nguyen:['coc',[['#5a2f1a',.5],['#8a5232',.5]],'','botcacao hoi',{men:['#fff4e0','#e8c79a','#c9783a']}],
+  bac_xiu:['cao',[['#f5dfa8',.14],['#fdf4e2',.44],['#c4935e',.1],['#5a3018',.32]],'da','',{ong:'#c98a4e'}],
+  oolong_sua:['cao',[['#cf9a5c',.5],['#e2b47c',.5]],'da','latra',{ong:'#a86a3c'}],
+  tra_tran_chau:['nap',[['#9dbb42',.5],['#bcd468',.5]],'tranchau da','',{ong:'#5fae4a',to:1}],
+  hojicha_da:['thap',[['#96502a',.5],['#bc7440',.5]],'da','latrarang',{}],
+  sua_chua_dau:['tulip',[['#e63c54',.3],['#f9b9c0',.16],['#fffaf4',.54]],'dautrong','dau',{ong:'#e8455a',to:1}],
+  cacao_kem:['cao',[['#56301c',.55],['#865234',.45]],'da','kemcacao',{ong:'#8a5232'}],
+  bac_ha_soda:['cao',[['#3fbf92',.34],['#92dfc6',.3],['#d6f3ec',.36]],'ga da','bacha vang',{ong:'#3fae86'}],
+  mojito:['cao',[['#c4de86',.34],['#e6f4d6',.66]],'chanhtrong labac ga da','bacha chanh',{ong:'#5fae4a'}],
+  tra_bac_ha:['cao',[['#a4c04e',.5],['#c4d97a',.5]],'labac da','bacha',{ong:'#5fae4a'}],
+  chanh_bac_ha:['thap',[['#eedb74',.5],['#f8eda6',.5]],'da','bacha chanh',{}],
+  gung_mat_ong:['tach',[['#c47a1c',.5],['#f0a834',.5]],'','gung quematong hoi',{men:['#fff4e0','#e8c79a','#e8a02e']}],
+  cacao_gung:['cao',[['#5a301a',.5],['#9a6440',.5]],'da','gungmieng',{ong:'#8a5232'}],
+  tra_gung_sa:['cao',[['#dba638',.5],['#efca62',.5]],'da','sa gungmieng',{ong:'#e8a03a'}],
+  ca_phe_gung:['thap',[['#f3dcae',.22],['#8a5a34',.1],['#2a150c',.68]],'da','gungmieng',{}],
+  bo_caphe:['tulip',[['#aacb50',.56],['#c8dc78',.12],['#4a2614',.32]],'','bo',{ong:'#8a5230',to:1}],
+  kem_saurieng:['tulip',[['#ffdb74',.5],['#ffeaa4',.5]],'tuyet','kemvang muisr',{}],
+  saurieng_dua:['cao',[['#fffaf0',.48],['#fff0bc',.1],['#ffdf7e',.42]],'cuidua da','muisr',{ong:'#a8b04a'}],
+  tra_dao_moi:['cao',[['#c45c26',.5],['#e08844',.5]],'dao da','latdao',{ong:'#ff8f72'}],
+  dao_soda:['cao',[['#ff8a5e',.36],['#ffb896',.28],['#ffe4d6',.36]],'ga dao da','latdao',{ong:'#ff8f72'}],
+  hong_sua:['cao',[['#f0782a',.4],['#f9b57e',.12],['#fffaf0',.48]],'hongtrong da','hong',{ong:'#f0823a'}],
+  tra_hong:['cao',[['#c27a30',.5],['#dca052',.5]],'hongtrong da','que hong',{ong:'#c9783a'}],
+  shan_moc:['tach',[['#b4882c',.5],['#dfb852',.5]],'','lanoi bupshan hoi',{men:['#fff4e0','#e8c79a','#93bf88']}],
+  shan_sua:['cao',[['#c49a5c',.4],['#e6cfa0',.6]],'da','bup',{ong:'#7fae78'}],
+  dua_dam:['tulip',[['#f6ecd6',.5],['#fffdf6',.5]],'tcvang cuidua tuyet','dua',{ong:'#5fb2a0',to:1}],
+  dua_caphe:['tulip',[['#3a1c0e',.34],['#b98a62',.1],['#fffaf2',.56]],'tuyet','botcafe dua',{ong:'#8a5230',to:1}],
+  sinhto_xoai:['tulip',[['#ffa81a',.5],['#ffc744',.5]],'','suadac xoai',{ong:'#ffa02e',to:1}],
+  xoai_muoi:['thap',[['#dade72',.5],['#ecee9a',.5]],'xoaitrong da','vienot',{}],
+  buoi_matong:['cao',[['#f0ae3a',.24],['#d9cf6c',.3],['#cfdc8c',.46]],'tep da','buoi',{ong:'#ff8a8e'}],
+  buoi_soda:['cao',[['#f6707e',.38],['#fbaab0',.28],['#fde0e2',.34]],'ga da','buoi',{ong:'#f6707e'}],
+  atiso_do:['cao',[['#9c1a3a',.5],['#d43c5e',.5]],'da','hoaatiso',{ong:'#d43c5e'}],
+  bi_nang:['thap',[['#ff9a2e',.55],['#c4702c',.1],['#4a2412',.35]],'da','cam',{}],
+  bi_lua:['coc',[['#5a2f1a',.6],['#3a1c0e',.4]],'','gung hoi',{men:['#fff4e0','#e8c79a','#d9583a']}],
+  bi_vuon:['cao',[['#c98a3e',.5],['#e8a884',.5]],'tep da','bacha buoi',{ong:'#5fae4a'}],
+  bi_nui:['tach',[['#c9a86a',.5],['#e6d3a4',.5]],'','timsua hoi',{men:['#fff4e0','#e8c79a','#8a9aa8']}],
+  bi_suada:['thap',[['#c99a6a',.18],['#8a5230',.82]],'da','',{}]
+};
+let UID5=0;
+function ly50(r){
+  const D=LY50[r.id]; if(!D) return null;
+  const [k,L,trong,ngoai,o]=D, C0=COC5[k], C=PHANG5&&k!=='tach'&&k!=='coc'?{...C0,t:[C0.t[0],C0.t[1],.6],d:[C0.d[0]+2,C0.d[1],1.200]}:C0, id='l5'+(UID5++), x=C.x, [yt,rt,qt]=C.t, [yd,rd,qd]=C.d, m=C.m, [rm,qm]=mep5(C,m), su=k==='tach'||k==='coc', day=yd+qd, B=than5(C,k), tren=L[L.length-1][0], ds=s=>s.split(' ').filter(Boolean);
+  let y=1; const st=[]; L.forEach(([c,f],i)=>{ const e=PHANG5?.002:.035; st.push([y-(i?e:0),c]); y-=f; st.push([y+e,c]) });
+  const grad=`<linearGradient id="${id}n" x1="0" x2="0" y1="${m}" y2="${day}" gradientUnits="userSpaceOnUse">${st.reverse().map(s=>`<stop offset="${Math.max(0,Math.min(1,s[0])).toFixed(3)}" stop-color="${s[1]}"/>`).join('')}</linearGradient><linearGradient id="${id}b" x1="0" x2="1"><stop offset="0" stop-color="#2a0f04" stop-opacity=".3"/><stop offset=".2" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a0f04" stop-opacity=".34"/></linearGradient><clipPath id="${id}c"><path d="${than5(C,k,m)}z"/>${elp(x,m,rm,qm,'#000')}</clipPath>`;
+  const bong=elp(x+2,su||k==='tulip'?111:110.500,rd+13,5,'#3a1a0e','opacity=".2"'), hut=o.ong?(o.to?ong5(x+12,7,x+3,yd-7,8,o.ong):ong5(x+9,4,x+1,yd-6,5.400,o.ong)):'';
+  const DS=ds(ngoai), ve=t=>NGOAI5[t]?NGOAI5[t](C,m,id):'', matN=['bot','timsua','suadac','atiso','gung','botcacao','botcafe','lanoi'], truoc=DS.filter(t=>!matN.includes(t)&&t!=='sa'&&t!=='que'), mat=DS.filter(t=>matN.includes(t));
+  let s;
+  if(su){ const [a,b,v]=o.men; s=`${elp(x,105,rd+22,8,mau5(b,-.1),G5(2.200))}${elp(x,102.500,rd+22,7.500,a,G5(2.200))}${elp(x,102.500,rd+12,4.300,b,'opacity=".7"')}
+    <path d="M${x+rt-3} ${yt+8}q17-3 15 10-2 12-21 12" fill="none" ${G5(8.500)}/><path d="M${x+rt-3} ${yt+8}q17-3 15 10-2 12-21 12" fill="none" stroke="${a}" stroke-width="4.500" stroke-linecap="round"/>
+    <path d="${B}z" fill="${a}" ${G5(2.400)}/><path d="${B}z" fill="url(#${id}b)"/><path d="M${x-rt+2.500} ${yt+13}Q${x} ${yt+26} ${x+rt-2.500} ${yt+13}" fill="none" stroke="${v}" stroke-width="3.400"/><path d="M${x-rt+6} ${yt+21}Q${x} ${yt+33} ${x+rt-6} ${yt+21}" fill="none" stroke="${v}" stroke-width="1.500"/>
+    ${elp(x,yt,rt,qt,a,G5(2.400))}${elp(x,yt+1.300,rt-3.200,qt-2,mau5(L[0][0],-.15))}${elp(x,yt+2.200,rt-4.500,qt-2.900,tren)}<path d="M${x-rt+9} ${yt+1}q7-4 14-3.600" stroke="#fff" stroke-width="1.800" fill="none" stroke-linecap="round" opacity=".7"/>${mat.map(ve).join('')}<path d="M${x-rt+5} ${yt+12}q1 11 7 18" stroke="#fff" stroke-width="3.400" fill="none" stroke-linecap="round" opacity=".85"/>${truoc.map(ve).join('')}` }
+  else { const chan=k==='tulip'?`<path d="M${x-4} ${yd+2}Q${x-2.500} ${yd+8} ${x-4} ${yd+11}H${x+4}Q${x+2.500} ${yd+8} ${x+4} ${yd+2}z" fill="#dcebf0" ${G5(2)}/>${elp(x,107,15,4.500,'#e9f4f7',G5(2.200))}<path d="M${x-9} 106q4-2 9-2" stroke="#fff" stroke-width="1.800" fill="none" stroke-linecap="round"/>`:'';
+    s=`${chan}<path d="${B}z" fill="#eaf6fa" fill-opacity=".62"/>${elp(x,yt,rt,qt,'#f4fbfd','fill-opacity=".8"')}${DS.includes('sa')?ve('sa'):''}${DS.includes('que')?ve('que'):''}
+    <g clip-path="url(#${id}c)"><path d="M0 ${m-9}H100V120H0z" fill="url(#${id}n)"/></g>${elp(x,m,rm,qm,mau5(tren,.22))}${elp(x,m+.8,rm-2.500,Math.max(.2,qm-1.400),tren)}
+    ${hut}${mat.map(ve).join('')}<g clip-path="url(#${id}c)">${hut?`<path d="M0 ${m+2.500}H100V120H0z" fill="url(#${id}n)" opacity="${o.to||L.length>2?.93:.72}"/>`:''}${ds(trong).map(t=>TRONG5[t]?TRONG5[t](C,m):'').join('')}<path d="${B}z" fill="url(#${id}b)"/></g>
+    <path d="${B}" fill="none" ${G5(2.400)}/><path d="M${x-rd+.6} ${yd-1.500}A${rd} ${qd} 0 0 0 ${x+rd-.6} ${yd-1.500}" fill="none" stroke="#fff" stroke-width="1.700" opacity=".55"/>
+    <path d="M${x-rt+5.500} ${yt+13}L${x-rd+(k==='tulip'?-3:4)} ${yd-(k==='tulip'?22:16)}" stroke="#fff" stroke-width="3.600" stroke-linecap="round" opacity=".72"/><path d="M${x+rt-5} ${yt+17}l-1.200 15" stroke="#fff" stroke-width="1.900" stroke-linecap="round" opacity=".55"/>
+    <path d="M${x-rt} ${yt}A${rt} ${qt} 0 0 0 ${x+rt} ${yt}" fill="none" ${G5(2.400)}/><path d="M${x-rt} ${yt}A${rt} ${qt} 0 0 1 ${x+rt} ${yt}" fill="none" ${G5(k==='nap'?0:1.800)}/>
+    ${k==='nap'?`<path d="M${x-rt-1.500} ${yt}Q${x-rt+1} ${yt-23} ${x-7} ${yt-24}H${x+7}Q${x+rt-1} ${yt-23} ${x+rt+1.500} ${yt}A${rt+1.500} ${qt} 0 0 1 ${x-rt-1.500} ${yt}z" fill="#f2fafc" fill-opacity=".5" ${G5(2.400)}/><path d="M${x-rt-2.500} ${yt}A${rt+2.500} ${qt+1} 0 0 0 ${x+rt+2.500} ${yt}v3.500A${rt+2.500} ${qt+1} 0 0 1 ${x-rt-2.500} ${yt+3.500}z" fill="#fff" ${G5(2)}/><path d="M${x-rt+5} ${yt-6}q1.500-9 8-12" stroke="#fff" stroke-width="3.200" fill="none" stroke-linecap="round"/>${o.ong?ong5(x+12,7,x+9.300,yt-19.500,8,o.ong):''}`:''}${(PHANG5?`<path d="M${x-rt-2.500} ${yt}H${x+rt+2.500}" stroke="#c5d6d6" stroke-width="5.800" stroke-linecap="round"/>`:'')+truoc.map(ve).join('')}`;
+    if(k==='cao') s+=[[-15,52,1.500],[13,63,1.700],[-11,78,1.300],[11,86,1.200]].map(([a,b,c])=>`<path d="M${x+a} ${b-c*2}q${c*1.500} ${c*2} 0 ${c*3}t0-${c*3}z" fill="#fff" opacity=".75"/>${elp(x+a,b,c,c*1.200,'#fff','opacity=".8"')}`).join('') }
+  return `<svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg"><defs>${grad}</defs>${bong}${s}</svg>`;
+}
+/* nét: 'dam' viền nâu đậm; 'nhat' viền mảnh cùng tông với từng mảng; 'cu' thành ly dày xanh nhạt, mảng phẳng như hình bản gốc */
+const NET5={ nhat:{ly:'#a3bcc4',w:.86,wly:1.15,am:.42}, cu:{ly:'#c5d6d6',w:1.1,wly:1.95,am:.26} };
+const am5=(c,k)=>{ const n=parseInt(c.slice(1),16), t=[122,66,34]; return '#'+[n>>16,n>>8&255,n&255].map((v,i)=>Math.round(v+(t[i]-v)*k).toString(16).padStart(2,'0')).join('') };
+function net5(svg,kieu,su){
+  const N=NET5[kieu]; if(!N) return svg;
+  svg=svg.replace(/<(path|ellipse|circle)\b[^>]*stroke="#4a2114"[^>]*>/g,t=>{ if(/stroke-opacity/.test(t)) return t; const f=(t.match(/ fill="(#[0-9a-f]{6})"/)||[])[1], ly=!f||f==='#f2fafc'||f==='#dcebf0'||f==='#e9f4f7'||(!su&&/v3\.500A/.test(t)), c=ly?(su?'#dcc6a4':N.ly):am5(f,N.am), k=ly&&!su?N.wly:N.w; return t.replace('stroke="#4a2114"',`stroke="${c}"`).replace(/stroke-width="([\d.]+)"/,(_,w)=>`stroke-width="${(w*k).toFixed(2)}"`) });
+  if(kieu==='cu') svg=svg.replace(/(<linearGradient id="\w+b"[\s\S]*?<\/linearGradient>)/,m=>m.replace(/stop-opacity="([\d.]+)"/g,(_,o)=>`stop-opacity="${(o*.12).toFixed(2)}"`)).replace(/stroke="#fff" stroke-opacity="\.85" stroke-width="1\.300"/g,'stroke="#8fc3dc" stroke-width="1.700"').replace(/fill-opacity="\.5" stroke="#8fc3dc"/g,'fill-opacity=".72" stroke="#8fc3dc"');
+  return svg;
+}
+const lyCu5=drinkSVG, NET_LY='cu', lyMoi5=(r,k=NET_LY)=>{ PHANG5=k==='cu'; const s=ly50(r); PHANG5=false; return s&&net5(s,k,LY50[r.id][0]==='tach'||LY50[r.id][0]==='coc') };
+if(LY_MOI) drinkSVG=r=>lyMoi5(r)||lyCu5(r);
+/* ==========================================================
    CÂN BẰNG VÀ CHẶN CÀY: điều kiện lớn lên, hạt kinh nghiệm, vé tháp, độ khó, thưởng trận, trần pet hoang, lượt đi, bán đồ thừa.
    Con số lấy từ bản gốc. Kèm bảng nổi dùng chung và chế độ thử (mở trong Cài đặt, mặc định tắt).
    ========================================================== */
@@ -22953,7 +23132,7 @@ const BI42=[
 BI42.forEach(r=>{ MONBI[r.id]=r; if(!DB.tasteGroups.includes(r.group)) r.group=DB.tasteGroups[0]; DB.recipeById[r.id]=r; DK_DESIGN[r.id]=r.ve });
 const boNL=L=>[...L].sort().join(), monBi=co=>(BI42.find(r=>boNL(unitsOf(r))===co)||{}).id, daBi=()=>BI42.filter(r=>BI().ct[r.id]);
 /* khay thỉnh thoảng có đủ đồ cho một món chưa ai biết, tuỳ người pha có nhận ra không */
-{ const k0=bayKhay; bayKhay=id=>{ k0(id); if(MONBI[id]||hdDang()) return; const n=unitsOf(DB.recipeById[id]).length, L=BI42.filter(r=>!BI().ct[r.id]&&unitsOf(r).length===n&&phaDuoc(r)); if(!L.length||Math.random()<.5) return; const need=Object.keys(DB.recipeById[id].mats), them=Object.keys(pick(L).mats).filter(k=>!need.includes(k)); BA.khay=[...new Set([...need,...them,...BA.khay])].slice(0,8).sort(()=>Math.random()-.5) } }
+{ const k0=bayKhay; bayKhay=id=>{ k0(id); if(MONBI[id]||hdDang()) return; const n=unitsOf(DB.recipeById[id]).length, L=BI42.filter(r=>!BI().ct[r.id]&&(CT_MOI?unitsOf(r).length<=n:unitsOf(r).length===n)&&phaDuoc(r)); if(!L.length||Math.random()<.5) return; const need=Object.keys(DB.recipeById[id].mats), them=Object.keys(pick(L).mats).filter(k=>!need.includes(k)); BA.khay=[...new Set([...need,...them,...BA.khay])].slice(0,8).sort(()=>Math.random()-.5) } }
 const theBi=(id,dau)=>{ const r=MONBI[id]; return `${dau?`<small class="nho40">${dau}</small>`:''}<div class="bi42"><img src="${anhLy(id)}" alt=""><div><h3>${r.name}</h3><div class="nl27">${Object.keys(r.mats).map(k=>`<span title="${nl(k)}">${veNL(k)}</span>`).join('')}</div><p>${r.ke}</p><p class="that42"><b>Pha thử ngoài đời, ${r.real.ml} ml.</b> ${r.real.dl}</p></div></div>` };
 const hopBi=(id,dau)=>new Promise(r=>{ S_('hatch'); hop(theBi(id,dau)+'<div class="cuoi34"><button class="nut34" data-h="dong">Nhớ vị này</button></div>','rong34',r) });
 VH.monbi=v=>{ S_('tap'); hop(theBi(v)+'<div class="cuoi34"><button class="nut34" data-h="dong">Đóng</button></div>','rong34') };
@@ -23172,6 +23351,86 @@ function quaTick(){ if(!DB.plates.includes(bien44)&&((plateState().owned||[]).in
 staleShow=()=>{ hop(`<h3>Quán đang mở ở cửa sổ khác</h3><p>Cửa sổ này đã dừng lưu để không ghi đè lên bên kia.</p><div class="cuoi34"><button class="nut34" data-h="choiday">Chơi ở đây</button></div>`,'',null,true) };
 VH.choiday=()=>{ LUU.xoa=true; location.reload() };
 /* ==========================================================
+   CÔNG THỨC SÁT THỰC TẾ (anh Minh duyệt bảng 30/12/2026): thêm 9 nguyên liệu mua ở quầy, sửa 41 trong 42 món.
+   Chỉ công thức phổ thông, không có định lượng của quán nào. Mã món, nhóm vị, chỉ số cộng và giá bán lẻ gợi ý giữ nguyên,
+   nên bản lưu và trận đấu không đổi. Giá vốn thật: đơn giá thư viện nguyên liệu 12/2026, trái tươi là ước chừng.
+   ========================================================== */
+const CT_MOI=true; /* bật từ bản 2.2.0, đi cùng LY_MOI */
+const CT50={ /* id:[nguyên liệu trong game, ml, công thức thật, giá vốn, tên mới] */
+  ca_phe_muoi:[{robusta:1,cond:1,cream:1,salt:1,ice:1},300,"Cà phê phin đậm 40ml · sữa đặc 25ml · kem muối 50ml (kem tươi 45ml + muối 0.6g) · đá 140g",12500],
+  tra_dao_cam_sa:[{hongtra:1,dao:1,orange:1,sa:1,syrup:1,ice:1},450,"Hồng trà 150ml · syrup đào 25ml · nước cam 20ml · đào miếng 40g · sả 1 cây · đá 150g",7500],
+  sua_tuoi_tcdd:[{milk:2,boba:1,duongden:1,ice:1},450,"Sữa tươi 180ml · đường đen 30ml · trân châu 70g · đá 130g",11000],
+  matcha_latte:[{green:2,milk:1,ice:1},350,"Matcha 4g · nước 80°C 50ml · sữa tươi 130ml · đá 130g · đường tuỳ khách",7500],
+  sinhto_bo:[{bo:2,milk:1,cond:1,ice:1},400,"Bơ chín 120g · sữa tươi 100ml · sữa đặc 30ml · đá 120g, xay mịn",13000],
+  atiso_nong:[{atiso:2,ginger:1,matong:1},300,"Trà atisô khô 6g · gừng 4g · mật ong 15ml · nước sôi 250ml, hãm 7 phút",5000,"Trà Atisô Đà Lạt Nóng"],
+  cam_muoi:[{orange:2,salt:1,ice:1},350,"Cam vắt 170ml · đường nước 10ml · muối 0.5g · đá 130g",10500],
+  chanh_sa:[{lemon:1,sa:1,matong:1,ice:1},400,"Cốt chanh 25ml · sả 2 tép · mật ong 25ml · nước 160ml · đá 150g",7000],
+  espresso_tonic:[{arabica:1,soda:1,ice:1},300,"Espresso 36ml · tonic 130ml · đá 110g, rót tonic trước",12500],
+  dau_chanh:[{berry:2,lemon:1,sugar:1,ice:1},450,"Dâu 80g · cốt chanh 15ml · đường nước 25ml · nước 60ml · đá 200g, xay",12500],
+  robusta_da:[{robusta:2,sugar:1,ice:1},250,"Cà phê phin 40ml · đường nước 10ml · đá 150g",4500],
+  cacao_nguyen:[{cacao:2,sugar:1},250,"Bột cacao 12g · nước nóng 210ml · đường 10g",2500],
+  bac_xiu:[{robusta:1,cond:1,milk:1,ice:1},300,"Cà phê phin 30ml · sữa đặc 25ml · sữa tươi 100ml · đá 130g",8500,"Bạc Xỉu"],
+  oolong_sua:[{oolong:2,milk:1,cond:1,ice:1},400,"Trà ô long đậm 150ml · sữa tươi 50ml · sữa đặc 25ml · đá 150g",5500],
+  tra_tran_chau:[{green:2,boba:1,sugar:1,ice:1},450,"Trà xanh 180ml · đường nước 20ml · trân châu 60g · đá 150g",3500],
+  hojicha_da:[{green:2,sugar:1,ice:1},350,"Hojicha 8g · nước 100°C 180ml, hãm 1 phút · đường nước 10ml · đá 140g",3500],
+  sua_chua_dau:[{suachua:1,berry:2,cond:1,ice:1},400,"Sữa chua 100g · dâu 70g · sữa đặc 20ml · đá 150g",16500],
+  cacao_kem:[{cacao:1,milk:1,cream:1,sugar:1,ice:1},400,"Bột cacao 12g · sữa tươi 180ml · đường 12g · kem tươi 40ml · đá 110g",15000],
+  bac_ha_soda:[{mint:1,lemon:1,soda:1,syrup:1,ice:1},400,"Soda 170ml · syrup bạc hà 20ml · cốt chanh 15ml · đá 150g",8500],
+  mojito:[{mint:1,lemon:1,sugar:1,soda:1,ice:1},400,"Bạc hà 10 lá · cốt chanh 25ml · đường nước 25ml · soda 120ml · đá 160g",7500],
+  tra_bac_ha:[{green:1,mint:1,sugar:1,ice:1},400,"Trà xanh 180ml · bạc hà 6 lá · đường nước 15ml · đá 160g",2500],
+  chanh_bac_ha:[{lemon:2,mint:1,sugar:1,ice:1},400,"Cốt chanh 30ml · bạc hà 6 lá · đường nước 25ml · nước 170ml · đá 150g",4000],
+  gung_mat_ong:[{ginger:2,matong:1},300,"Gừng tươi 8g · mật ong 25ml · nước nóng 240ml; để dưới 60°C mới cho mật ong",4000],
+  cacao_gung:[{cacao:1,ginger:1,milk:1,sugar:1,ice:1},350,"Bột cacao 10g hoà nước nóng 30ml · sữa tươi 130ml · nước gừng 10ml · đường 12g · đá 130g",8000],
+  tra_gung_sa:[{green:1,ginger:1,sa:1,matong:1,ice:1},400,"Trà xanh 160ml · gừng 6g · sả 1 cây · mật ong 20ml · đá 140g",5000],
+  ca_phe_gung:[{robusta:1,ginger:1,cond:1,ice:1},280,"Cà phê phin 35ml · nước gừng 10ml · sữa đặc 25ml · đá 140g",6000],
+  bo_caphe:[{bo:2,robusta:1,cond:1,ice:1},350,"Bơ 90g · cà phê đậm 35ml · sữa đặc 25ml · sữa tươi 50ml · đá 110g",12500],
+  kem_saurieng:[{saurieng:2,cream:1,cond:1,ice:1},300,"Cơm sầu riêng 70g · kem tươi 50ml · sữa đặc 20ml · đá 100g, xay",26500],
+  saurieng_dua:[{saurieng:1,dua:2,cond:1,ice:1},400,"Cơm sầu riêng 50g · nước cốt dừa 50ml · nước dừa 100ml · sữa đặc 15ml · đá 140g",19500],
+  tra_dao_moi:[{hongtra:1,dao:2,syrup:1,ice:1},400,"Hồng trà 160ml · đào ngâm 50g · syrup đào 25ml · đá 150g",6500],
+  dao_soda:[{dao:2,soda:1,syrup:1,ice:1},400,"Đào xay 50g · syrup đào 20ml · soda 160ml · đá 150g",10000],
+  hong_sua:[{hong:2,milk:1,cond:1,ice:1},350,"Hồng chín mềm 90g · sữa tươi 110ml · sữa đặc 20ml · đá 120g",11000],
+  tra_hong:[{oolong:1,hong:1,que:1,sugar:1,ice:1},400,"Trà ô long 180ml · hồng miếng 40g · quế 1 thanh · đường nước 15ml · đá 150g",6000],
+  shan_moc:[{shan:2},250,"Trà shan tuyết 4g · nước 90°C 220ml",4000],
+  shan_sua:[{shan:1,milk:1,sugar:1,ice:1},400,"Trà shan đậm 160ml · sữa tươi 50ml · đường nước 15ml · đá 150g",5000],
+  dua_dam:[{dua:2,cond:1,boba:1,ice:1},400,"Cùi dừa non 50g · nước dừa 70ml · nước cốt dừa 50ml · sữa đặc 20ml · trân châu 40g · đá bào 140g",11500],
+  dua_caphe:[{robusta:1,dua:1,cond:1,ice:1},400,"Cà phê đậm 30ml · nước cốt dừa 70ml · sữa đặc 35ml · đá xay 200g",11000],
+  sinhto_xoai:[{xoai:2,milk:1,cond:1,ice:1},400,"Xoài chín 130g · sữa tươi 70ml · sữa đặc 25ml · đá 130g, xay mịn",11000],
+  xoai_muoi:[{xoai:2,salt:1,ot:1,sugar:1,ice:1},400,"Xoài xanh 100g · muối ớt 2g · đường nước 20ml · nước 110ml · đá 130g",4500],
+  buoi_matong:[{green:1,buoi:2,matong:1,ice:1},400,"Trà xanh 150ml · tép bưởi 60g · mật ong 25ml · đá 150g",9000],
+  buoi_soda:[{buoi:2,soda:1,syrup:1,ice:1},400,"Nước bưởi hồng 60ml · syrup 20ml · soda 160ml · đá 150g",12500],
+  atiso_do:[{bupgiam:2,matong:1,ice:1},400,"Hoa atisô đỏ khô 5g · nước nóng 180ml, hãm 8 phút · mật ong 25ml · đá 150g",5500]
+};
+const MAT50=[['hongtra','Hồng trà',30,'chát'],['sa','Sả',20,'thơm'],['matong','Mật ong',45,'ngọt'],['soda','Soda, tonic',35,'sủi'],['suachua','Sữa chua',45,'chua'],['duongden','Đường đen',35,'ngọt'],['bupgiam','Hoa atisô đỏ khô',40,'chua'],['que','Quế',20,'ấm'],['ot','Ớt bột',15,'cay']];
+if(CT_MOI){
+  MAT50.forEach(([id,name,cost,tag])=>{ const m={id,name,cost,tag}; DB.mats.push(m); DB.matById[id]=m });
+  Object.entries(CT50).forEach(([id,[mats,ml,dl,von,ten]])=>{ const r=DB.recipeById[id]; r.mats=mats; r.real={...r.real,ml,dl,von}; if(ten) r.name=ten });
+  Object.assign(GOCT,{
+    hongtra:['Hồng trà','Cùng một loài cây với trà xanh, khác ở chỗ lá được vò rồi để oxy hoá kỹ nên nước đỏ nâu. Nền quen của trà đào, trà sữa.'],
+    sa:['Sả','Cây họ lúa, quen thuộc ở Đông Nam Á. Thơm mùi chanh nhờ tinh dầu citral, đập dập khúc gốc trắng là dậy mùi.'],
+    matong:['Mật ong','Ong lấy mật hoa rồi quạt cho bớt nước. Chờ ly nguội dưới 60 độ hãy cho vào thì còn giữ được mùi hoa.'],
+    soda:['Soda, tonic','Nước nén khí CO2 nên sủi. Tonic có thêm quinine và đường, hơi đắng, hợp với espresso. Rót nhẹ, khuấy ít để giữ ga.'],
+    suachua:['Sữa chua','Sữa ủ với vi khuẩn lactic, đường trong sữa hoá chua và đạm đông lại. Chua dịu nên đi với dâu rất vừa.'],
+    duongden:['Đường đen','Đường mía còn giữ mật nên nâu sẫm và thơm. Nấu tới khi sánh thì mới bám thành vệt trên ly.'],
+    bupgiam:['Hoa atisô đỏ khô','Là đài hoa bụp giấm, họ hàng với dâm bụt, khác hẳn cây atisô Đà Lạt. Nước đỏ tươi và chua tự nhiên.'],
+    que:['Quế','Vỏ khô của cây quế. Văn Yên và Trà My là hai vùng quế lâu đời. Ngâm cả thanh thì nước thơm mà vẫn trong.'],
+    ot:['Ớt bột','Quê ở châu Mỹ, theo thuyền buôn sang châu Á từ thế kỷ 16. Cay là cảm giác nóng do capsaicin, không phải một vị.']
+  });
+  const O='stroke="#5a2c18" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"', v=s=>`<svg viewBox="0 0 32 32">${s}</svg>`;
+  Object.assign(VE,{
+    hongtra:v(`<path d="M4 13h20q1 14-10 14T4 13z" fill="#fff8ea" ${O}/><path d="M24 15q5-1 4 4-1 4-6 4" fill="none" ${O}/><ellipse cx="14" cy="13" rx="10" ry="3.400" fill="#b8431c" ${O}/><path d="M9 12.600q3-1.200 6-.8" stroke="#f0a070" stroke-width="1.400" stroke-linecap="round" fill="none"/><path d="M10 7q-2-2 0-4M16 7q-2-2 0-4" stroke="#c9a88a" stroke-width="1.700" stroke-linecap="round" fill="none"/>`),
+    sa:v(`<path d="M12 29Q9 18 5 5q8 4 10 13 0-9 5-15 3 8 0 16 3-7 8-9-1 10-8 19z" fill="#8fc04e" ${O}/><path d="M12 29q-1-6-2-10 6 3 10 0 0 5-1 10z" fill="#f6f2cc" ${O}/><path d="M15 29V20M8 9q3 4 5 9M21 8q0 6-2 10" stroke="#5f8f2c" stroke-width="1.200" fill="none"/>`),
+    matong:v(`<path d="M7 9h18q3 9 0 19-9 3-18 0-3-10 0-19z" fill="#ffb52e" ${O}/><path d="M6 4h20v5H6z" fill="#e8583c" ${O}/><path d="M6 14q10 3 20 0v9q-10 3-20 0z" fill="#fff4dc"/><path d="M16 14.800l3.600 2v4l-3.600 2-3.600-2v-4z" fill="#ffc94a" ${O}/><path d="M9 12v1" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`),
+    soda:v(`<path d="M9 5h14l2 4v17l-2 3H9l-2-3V9z" fill="#7fcfe8" ${O}/><path d="M9 5h14M7 9h18M7 26h18" ${O}/><path d="M7 14q9-4 18 0v7q-9 4-18 0z" fill="#fff"/><circle cx="12" cy="17.500" r="2" fill="#5fb2e8"/><circle cx="17.500" cy="16" r="1.500" fill="#5fb2e8"/><circle cx="20" cy="19.500" r="1.800" fill="#5fb2e8"/><path d="M14 5q2-3 5 0" fill="none" ${O}/>`),
+    suachua:v(`<path d="M6 11h20l-3 18H9z" fill="#fff" ${O}/><path d="M7 17q9 3 18 0l-1.200 7q-8 3-15.600 0z" fill="#8ac6f0"/><path d="M4 11q-1-5 6-5 1-4 7-3 5 0 5 4 7 0 6 4-12 4-24 0z" fill="#fffdf4" ${O}/><path d="M10 9q4 1.500 8-1" stroke="#dccfb4" stroke-width="1.500" stroke-linecap="round" fill="none"/>`),
+    duongden:v(`<path d="M4 15l8-4 8 4v9l-8 4-8-4zM15 8l6-3 7 3v9l-7 3-1-.5V15l-5-2.500z" fill="#8a4a1c" ${O}/><path d="M4 15l8 4 8-4-8-4z" fill="#b8702e"/><path d="M15 8l6 3 7-3-7-3z" fill="#b8702e"/><path d="M4 15l8 4 8-4M12 19v9M15 8l6 3 7-3" fill="none" ${O}/>`),
+    bupgiam:v(`<path d="M16 30v-6" ${O}/>${[-62,62,-32,32,0].map((a,i)=>`<path d="M16 25Q8 16 16 4q8 12 0 21z" fill="${i>3?'#e8486a':i%2?'#c02a4a':'#d23a5a'}" transform="rotate(${a} 16 24)" ${O}/>`).join('')}<path d="M10 24q6 5 12 0-6-4-12 0z" fill="#8a1c34" ${O}/>`),
+    que:v(`<g transform="rotate(-38 16 16)"><path d="M3 9h26v7H3z" fill="#b8703a" ${O}/><path d="M3 16h26v7H3z" fill="#9a5426" ${O}/><path d="M3 9q-3 3.500 0 7 3-3.500 0-7zM3 16q-3 3.500 0 7 3-3.500 0-7z" fill="#5a2c18" ${O}/><path d="M9 12h9M22 12h3M10 19.500h5M19 19.500h6" stroke="#e0a468" stroke-width="1.400" stroke-linecap="round"/></g>`),
+    ot:v(`<path d="M22 9q6 7-2 14T4 27q9-3 11-11 1-7 7-7z" fill="#e8382a" ${O}/><path d="M19 12q-2 2-2.500 6" stroke="#ffa08a" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M17 10q3-5 8-2 1 3-1 4-3-2-7-2z" fill="#5fae4a" ${O}/><path d="M23 7q0-4 4-5" fill="none" ${O}/>`)
+  });
+  /* mỗi quán nhận một lần, 3 phần mỗi thứ, để món đang bán không bị đứt nguyên liệu */
+  const lt50=luuTick; luuTick=ms=>{ if(!S.ct50&&!S.dau){ S.ct50=1; S.mats=S.mats||{}; MAT50.forEach(([id])=>S.mats[id]=(S.mats[id]||0)+3); LUU.ban=true } return lt50(ms) };
+}
+/* ==========================================================
    CHẠM VÀO BÉ: hiện đặc điểm ngoại hình và gen (Bạch tạng, Hắc thể, Tai to...) kèm lời giải thích.
    Gen đột biến chỉ nói mơ hồ (lời ở tienhoa25.js), không nhắc nhánh bí ẩn.
    ========================================================== */
@@ -23195,6 +23454,11 @@ function chamBe(x,y){ const u=U.A, b=u.base.getBoundingClientRect(); if(!b.width
    ========================================================== */
 const BE49=(q=>{ Object.assign(q.dna,{hue:46,sat:84,light:58,pattern:1,size:1.1,ear:1,tail:2}); q.stage='adult'; q.traits=[]; return q })(makePet({species:'citrus',rarity:'common'}));
 const BAN46=[
+  {v:'2.2.0',ngay:'2027-01',
+   moi:[[lySVG('tra_dao_cam_sa'),'Vẽ lại cả 42 món đồ uống, nhìn ly là biết bên trong có gì.'],
+        [lySVG('sua_tuoi_tcdd'),'Công thức sát ngoài đời hơn: Trà Đào Cam Sả có trà, đào, cam và sả. Bấm vào món trong Sổ để xem lại trước khi pha.'],
+        [veNL('sa'),'Cửa hàng thêm 9 nguyên liệu: hồng trà, sả, mật ong, soda, sữa chua, đường đen, hoa atisô đỏ khô, quế, ớt bột. Quán được tặng mỗi thứ 3 phần.']],
+   sk:[], sua:['Hình các món trong trang nguyên liệu không còn bị cắt mất một phần.']},
   {v:'2.1.1',ngay:'2027-01',
    moi:[[eggSVG('golden'),'Trứng càng hiếm, bé nở ra càng nhiều đặc điểm: Cực hiếm 2 đến 3, Huyền thoại 3 đến 4, Thần thoại luôn có 4.'],
         [ICO.heart,'Ghép đôi khéo thì bé con nhận thêm đặc điểm của bố mẹ, nhiều nhất là 5.']],

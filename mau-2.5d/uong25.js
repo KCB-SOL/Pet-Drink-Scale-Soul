@@ -3,7 +3,7 @@
    Mỗi món một thiết kế trong LY50: [ly, các lớp màu từ đáy lên [màu, phần], đồ trong ly, đồ trang trí].
    Khung hình vẫn 100x120 như bản gốc nên thay vào drinkSVG là mọi màn đổi theo.
    ========================================================== */
-const LY_MOI=false; /* bật khi bộ hình được duyệt */
+const LY_MOI=true; /* bật từ bản 2.2.0, đi cùng CT_MOI */
 const VI='#4a2114', G5=(w=2.2)=>`stroke="${VI}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
 /* trộn màu: k>0 sáng lên, k<0 tối đi */
 const mau5=(c,k)=>{ const n=parseInt(c.slice(1),16), t=k>0?255:20; return '#'+[n>>16,n>>8&255,n&255].map(v=>Math.round(v+(t-v)*Math.abs(k)).toString(16).padStart(2,'0')).join('') };

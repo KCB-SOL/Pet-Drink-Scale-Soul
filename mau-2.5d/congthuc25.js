@@ -3,7 +3,7 @@
    Chỉ công thức phổ thông, không có định lượng của quán nào. Mã món, nhóm vị, chỉ số cộng và giá bán lẻ gợi ý giữ nguyên,
    nên bản lưu và trận đấu không đổi. Giá vốn thật: đơn giá thư viện nguyên liệu 12/2026, trái tươi là ước chừng.
    ========================================================== */
-const CT_MOI=false; /* bật cùng lúc với LY_MOI ở uong25.js, cho bản cập nhật đầu tháng 1 */
+const CT_MOI=true; /* bật từ bản 2.2.0, đi cùng LY_MOI */
 const CT50={ /* id:[nguyên liệu trong game, ml, công thức thật, giá vốn, tên mới] */
   ca_phe_muoi:[{robusta:1,cond:1,cream:1,salt:1,ice:1},300,"Cà phê phin đậm 40ml · sữa đặc 25ml · kem muối 50ml (kem tươi 45ml + muối 0.6g) · đá 140g",12500],
   tra_dao_cam_sa:[{hongtra:1,dao:1,orange:1,sa:1,syrup:1,ice:1},450,"Hồng trà 150ml · syrup đào 25ml · nước cam 20ml · đào miếng 40g · sả 1 cây · đá 150g",7500],
