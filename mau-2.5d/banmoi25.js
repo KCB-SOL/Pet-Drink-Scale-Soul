@@ -3,11 +3,14 @@
    RA BẢN MỚI: tăng BANSO ở luu25.js, thêm một mục vào đầu BAN46. Ba nhóm: moi (tính năng), sk (sự kiện), sua (sửa lỗi).
    KHÔNG viết vào đây những thứ để người chơi tự khám phá: nhánh bí ẩn, món bí mật, khách đêm mưa, manh mối.
    ========================================================== */
+const BE49=(q=>{ Object.assign(q.dna,{hue:46,sat:84,light:58,pattern:1,size:1.1,ear:1,tail:2}); q.stage='adult'; q.traits=[]; return q })(makePet({species:'citrus',rarity:'common'}));
 const BAN46=[
   {v:'2.1.0',ngay:'2027-01',
    moi:[[goiHat('orange'),'Vườn dễ trồng hơn: ô đang mở nằm phía trước, ô chờ mở nằm phía sau. Gói hạt ghi sẵn số giờ lớn.'],
         [ICO.gio,'Chạm vào cây đang lớn để xem còn bao lâu thì chín.'],
         [ICO.chan,'Chạm vào bé để xem đặc điểm riêng: bạch tạng, hắc thể, đuôi đôi và lời giải thích.'],
+        [petSVG(BE49,'happy','ban49'),'Mỗi bé một hoa văn, dáng tai, dáng đuôi riêng. Bé bạn đang nuôi cũng có nét riêng của mình.'],
+        [ICO.gop49,'Nút Góp ý, báo lỗi trong Cài đặt mở nhóm Zalo của game. Chơi vài ngày sẽ có lời nhắc sao lưu.'],
         [ICO.loa38,'Chỉnh riêng nhạc nền và âm hiệu ứng, kéo hết về trái là tắt.'],
         [ICO.luot34,'Vẽ lại hạt giống, hạt kinh nghiệm, vé, xu, thuốc, hộp quà, đồ nghề và thời trang.'],
         ...(MAYCHU?[[ICO.hang39,'Bảng xếp hạng giữa các quán: quán nhiều thành tựu nhất và pet khỏe nhất.']]:[])],

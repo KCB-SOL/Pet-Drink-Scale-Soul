@@ -43,7 +43,7 @@ const MAT={
   matcha:{gloss:.55,soft:.46,dark:.42,x:h=>`<g stroke="hsl(${h+20} 80% 88%)" stroke-width="1.300" fill="none" opacity=".3"><path d="M0 -30v92M0 6l-22-14M0 26l-28-12M0 6l22-14M0 26l28-12"/></g>`},
   cacao:{gloss:.7,soft:.36,dark:.52,x:()=>`<path d="M-20 -14q-14 28 -2 60M20 -14q14 28 2 60" stroke="#fff" stroke-width="2.200" fill="none" opacity=".16"/>`},
   citrus:{gloss:.8,soft:.48,dark:.36,x:()=>`<g fill="#5a2a00" opacity=".2">${times(22,i=>`<circle cx="${(i*37%80)-40}" cy="${(i*53%92)-30}" r="1.300"/>`)}</g><g fill="#fff" opacity=".4">${times(22,i=>`<circle cx="${(i*37%80)-39.400}" cy="${(i*53%92)-30.700}" r=".7"/>`)}</g>`},
-  glacio:{gloss:1,soft:.55,dark:.26,x:()=>`<path d="M-26 52L0 68l26-16-26-9z" fill="#fff" opacity=".42"/><path d="M-40 16l12-30 10 34-10 26z" fill="#fff" opacity=".2"/><path d="M12 -26l16 12 4 22z" fill="#fff" opacity=".35"/>`}
+  glacio:{gloss:1,soft:.55,dark:.26,x:(h,p)=>{ const R=hat49(p), v=(a,b)=>R(a,b).toFixed(0); return `<path d="M-26 52L0 68l26-16-26-${v(5,15)}z" fill="#fff" opacity=".42"/><path d="M-42 ${v(6,22)}l${v(9,16)}-${v(22,34)} ${v(6,13)} ${v(28,38)}-${v(6,12)} 26z" fill="#fff" opacity=".2"/><path d="M${v(4,16)} -${v(24,30)}l${v(12,20)} ${v(8,16)} ${v(0,8)} ${v(16,26)}z" fill="#fff" opacity=".35"/>` }}
 };
 let mUid=0;
 function material(p,d,cb){
@@ -51,11 +51,12 @@ function material(p,d,cb){
   return `<defs><radialGradient id="${id}" class="vg25" cx=".68" cy=".18" r=".98"><stop offset="0" stop-color="#fffdf0" stop-opacity="${M.soft+.12}"/><stop offset=".24" stop-color="#fff" stop-opacity="${M.soft*.3}"/><stop offset=".46" stop-color="#fff" stop-opacity="0"/><stop offset=".68" stop-color="${sh}" stop-opacity="${M.dark*.62}"/><stop offset=".88" stop-color="${sh}" stop-opacity="${Math.min(.8,M.dark*1.35)}"/><stop offset="1" stop-color="${sh}" stop-opacity="${M.dark}"/></radialGradient>
     <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset=".66" stop-color="${gr}" stop-opacity="0"/><stop offset=".9" stop-color="${gr}" stop-opacity=".34"/><stop offset=".94" stop-color="${sh}" stop-opacity=".18"/><stop offset="1" stop-color="${sh}" stop-opacity=".72"/></linearGradient>
     <radialGradient id="${id}s"><stop offset="0" stop-color="#fff" stop-opacity="${M.soft}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
-    <g clip-path="url(#${cb})">${M.x(h)}<path class="vol" d="${d}" fill="url(#${id})"/><path d="${d}" fill="url(#${id}b)"/><path class="rim25" d="${d}" fill="none" stroke="${SUN.rim}" stroke-opacity=".7" stroke-width="3.500" transform="translate(-4 4)"/><path d="${d}" fill="none" stroke="${gr}" stroke-opacity=".2" stroke-width="3" transform="translate(3 -2)"/>
+    <g clip-path="url(#${cb})">${M.x(h,p)}<path class="vol" d="${d}" fill="url(#${id})"/><path d="${d}" fill="url(#${id}b)"/><path class="rim25" d="${d}" fill="none" stroke="${SUN.rim}" stroke-opacity=".7" stroke-width="3.500" transform="translate(-4 4)"/><path d="${d}" fill="none" stroke="${gr}" stroke-opacity=".2" stroke-width="3" transform="translate(3 -2)"/>
     <ellipse cx="13" cy="-8" rx="21" ry="14" fill="url(#${id}s)"/><ellipse cx="18" cy="-12" rx="8.500" ry="4.300" fill="#fff" opacity="${M.gloss*.85}" transform="rotate(26 18 -12)"/><ellipse cx="28.500" cy="1" rx="2" ry="3.600" fill="#fff" opacity="${M.gloss*.7}" transform="rotate(-16 28 1)"/></g>`;
 }
 /* tai và đuôi cũng có khối: chép đúng nét gốc, phủ chuyển sắc trong suốt */
 function trimShade(s){
+  s=s.replace(/(<g class="ta49"[^>]*>)((?:(?!<g|<\/g>)[\s\S])*?)<!--ta-->/g,(m,a,b)=>{ const id='t'+(++mUid); return `<defs><linearGradient id="${id}" x1=".8" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1a0410" stop-opacity=".5"/></linearGradient></defs>${a}${b}${b.replace(/(fill|stroke)="(?!none)[^"]*"/g,`$1="url(#${id})"`)}` });
   return s.replace(/<g transform="translate\(0 0\)">((?:(?!<g|<\/g>)[\s\S])*)<\/g>\s*<g transform="scale\(1\)">((?:(?!<g|<\/g>)[\s\S])*)<\/g>/,(m,a,b)=>{ const id='t'+(++mUid), f=x=>x.replace(/(fill|stroke)="(?!none)[^"]*"/g,`$1="url(#${id})"`); return `<defs><linearGradient id="${id}" x1=".8" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1a0410" stop-opacity=".5"/></linearGradient></defs>${m}<g>${f(a)}</g><g>${f(b)}</g>` });
 }
 /* ---------- sức nặng ---------- */
