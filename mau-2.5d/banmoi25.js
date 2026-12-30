@@ -5,6 +5,10 @@
    ========================================================== */
 const BE49=(q=>{ Object.assign(q.dna,{hue:46,sat:84,light:58,pattern:1,size:1.1,ear:1,tail:2}); q.stage='adult'; q.traits=[]; return q })(makePet({species:'citrus',rarity:'common'}));
 const BAN46=[
+  {v:'2.2.1',ngay:'2027-01',
+   moi:[[ICO.chonbe,'Màn chọn bé vẽ mới: sáu nhà, mỗi nhà một vùng đất, và sáu lá cờ môn phái. Mở từ lò ấp lúc đặt trứng mới.'],
+        [ICO.s1,'Bấm vào tên chiêu ở màn chọn phái để xem chiêu trên cả màn hình.']],
+   sk:[], sua:['Trên iPhone và iPad, phần xem trước chiêu không còn tràn ra ngoài khung.']},
   {v:'2.2.0',ngay:'2027-01',
    moi:[[lySVG('tra_dao_cam_sa'),'Vẽ lại cả 42 món đồ uống, nhìn ly là biết bên trong có gì.'],
         [lySVG('sua_tuoi_tcdd'),'Công thức sát ngoài đời hơn: Trà Đào Cam Sả có trà, đào, cam và sả. Bấm vào món trong Sổ để xem lại trước khi pha.'],
