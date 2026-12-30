@@ -27,9 +27,17 @@ function van49(p,c,idp){
 /* Glacio: mặt cắt băng hình thoi, tam giác riêng từng bé, thay cho hai hình thoi giống nhau ở mọi bé */
 function bang49(p){ const R=hat49(p); for(let i=0;i<40;i++) R(); const n=3+Math.floor(R(0,3)), L=[[-24,-14],[25,-8],[-27,22],[27,26],[-9,44],[12,42],[2,-32]].map(v=>[R(),v]).sort((a,b)=>a[0]-b[0]).slice(0,n);
   return `<g fill="#fff">${L.map(([,[x,y]])=>{ const a=R(5,11), b=a*R(1.3,1.9), t=R()<.5; return `<path transform="translate(${(x+R(-4,4)).toFixed(1)} ${(y+R(-4,4)).toFixed(1)}) rotate(${R(-28,28).toFixed(0)})" d="${t?`M0 ${(-b).toFixed(1)}L${a.toFixed(1)} ${(b*.6).toFixed(1)}H${(-a).toFixed(1)}z`:`M0 ${(-b).toFixed(1)}L${a.toFixed(1)} 0 0 ${b.toFixed(1)} ${(-a).toFixed(1)} 0z`}" opacity="${R(.28,.55).toFixed(2)}"/>` }).join('')}</g>` }
-const TAI49=['','translate(0 -34) scale(.94 1.32) translate(0 34)','translate(0 -34) scale(1.16 .92) translate(0 34)','translate(0 -34) scale(.86 .74) translate(0 34)'],
-  DUOI49=['','translate(35 39) rotate(16) scale(1.04 1.18) translate(-35 -39)','translate(35 39) scale(1.28) translate(-35 -39)','translate(35 39) scale(.76) translate(-35 -39)'];
+/* tai co giãn quanh chính gốc tai nên không trôi khỏi đầu; Tai to (bản gốc phóng cả cụm 1.35 quanh giữa thân) cũng tính lại quanh gốc và cắm sâu hơn vào đầu */
+const TAI49=[[1,1],[.94,1.32],[1.2,.94],[.86,.74]], GOC49={beano:[21,-31],milku:[24,-27],cacao:[19,-31],glacio:[21,-31],matcha:[0,-42],citrus:[0,-37]};
+function tai49(p,s){ const [kx,ky]=TAI49[p.dna.ear&3], to=p.traits&&p.traits.includes('bigear'), f=to?1.5:1, [gx,gy]=GOC49[p.species]||[0,-34], ng=to?1/1.35:1, sau=to?({beano:9,glacio:11}[p.species]||4):0, vao=to&&gx?({beano:3,glacio:5}[p.species]||0):0;
+  const t=x=>`${ng===1?'':`scale(${ng.toFixed(4)}) `}translate(${x-Math.sign(x)*vao} ${gy+sau}) scale(${(kx*f).toFixed(3)} ${(ky*f).toFixed(3)}) translate(${-x} ${-gy})`;
+  if(!to&&kx===1&&ky===1) return s; if(/<g/.test(s)||!gx) return [s,t(0)];
+  return s.replace(/<(path|ellipse|rect|circle)([^>]*?(?: d="M| cx="| x=")(-?[\d.]+))/g,(m,a,b,x)=>`<${a} transform="${t(+x<0?-gx:gx)}"${b}`) }
+/* Đuôi đôi: đuôi thứ hai xòe ra hẳn một hướng khác */
+const XOE49={beano:58,citrus:58,matcha:62,glacio:-84,cacao:-62,milku:-72};
+const duoiDoi=(p,s)=>p.traits&&p.traits.includes('twintail')?s.replace('<g transform="translate(-6 6)">',`<g transform="translate(35 39) rotate(${XOE49[p.species]||50}) scale(.95) translate(-35 -39)">`):s;
+const DUOI49=['','translate(35 39) rotate(16) scale(1.04 1.18) translate(-35 -39)','translate(35 39) scale(1.28) translate(-35 -39)','translate(35 39) scale(.76) translate(-35 -39)'];
 { const s0=speciesParts, v0=patternDefs, rieng=p=>p.dna&&p.species!=='automa'&&!p.spirit&&!p.model&&!p._quai&&!p._tet, boc=(s,t,k)=>s?`<g class="ta49" data-k="${k}"${t?` transform="${t}"`:''}>${s}<!--ta--></g>`:s;
-  speciesParts=function(p,c){ const r=s0(p,c); return rieng(p)?{...r,accent:p.species==='glacio'?bang49(p):r.accent,ears:boc(r.ears,TAI49[p.dna.ear&3],'tai'),tail:boc(r.tail,DUOI49[p.dna.tail&3],'duoi')}:r };
+  speciesParts=function(p,c){ const r=s0(p,c); return rieng(p)?{...r,accent:p.species==='glacio'?bang49(p):r.accent,ears:(e=>Array.isArray(e)?boc(e[0],e[1],'tai'):boc(e,'','tai'))(tai49(p,r.ears)),tail:boc(r.tail,DUOI49[p.dna.tail&3],'duoi')}:r };
   patternDefs=function(p,c,id){ return rieng(p)?van49(p,c,id):v0(p,c,id) };
 }
