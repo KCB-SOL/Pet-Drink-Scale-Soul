@@ -79,11 +79,24 @@ function huDat(){
 const nhacDat=()=>{ const s=sndState(); s.music=true; huDat(); if(s.vol<=.01){ if(SND.playing) musicStop(); return } if(BGM.failed) return; if(!NHAC.co){ nhacTai(); return } if(SND.ready&&!SND.playing&&!document.hidden) try{ musicStart() }catch(_){} };
 document.addEventListener('visibilitychange',()=>{ if(!SND.ready) return; if(document.hidden){ try{ musicStop() }catch(_){} } else nhacDat() });
 /* ---------- mục 60: điều khoản, đọc một lần đầu ---------- */
-const DKN=()=>DB.terms.items.map(([t,d])=>`<p><b>${t}.</b> ${d.replace(/hãy dùng Sao lưu tiến độ trong Cài đặt/,'hãy dùng Sao lưu trong Cài đặt').replace(!coBang?'~':'không gửi dữ liệu cá nhân đi đâu.','không gửi dữ liệu cá nhân đi đâu. Riêng khi bạn bấm Tham gia ở Bảng xếp hạng thì tên quán, pet và điểm được đưa lên bảng chung; bấm Rời bảng là gỡ xuống.')}</p>`).join('');
+const DKN=()=>DB.terms.items.map(([t,d])=>`<p><b>${t}.</b> ${d.replace(/hãy dùng Sao lưu tiến độ trong Cài đặt/,'hãy dùng Sao lưu trong Cài đặt').replace(/Nhạc nền “8-Bit.*?Pixabay\./,'Nhạc nền lo-fi làm riêng cho game.').replace(!coBang?'~':'không gửi dữ liệu cá nhân đi đâu.','không gửi dữ liệu cá nhân đi đâu. Riêng khi bạn bấm Tham gia ở Bảng xếp hạng thì tên quán, pet và điểm được đưa lên bảng chung; bấm Rời bảng là gỡ xuống.')}</p>`).join('');
 VH.dieukhoan=()=>{ S_('tap'); hop(`<h3>${DB.terms.title}</h3><div class="dk38">${DKN()}</div>`,'rong34') };
-function dkHoi(){ hop(`<h3>${DB.terms.title}</h3><div class="dk38">${DKN()}</div><label class="ok38"><input type="checkbox" data-h="tich"><span>${DB.terms.agree}</span></label><div class="cuoi34"><button class="nut34" data-h="dongy" disabled>Vào chơi</button></div>`,'rong34',null,true) }
+/* màn đăng nhập: sáu bé trước nương cà phê; nút chỉ bấm được khi đã tích ô đồng ý */
+function dkHoi(){
+  const e=hop('<div class="nen53"></div><div class="noi53"></div>','mo53',null,true); dkVe53(e); const f=()=>{ if(e.isConnected) dkVe53(e); else removeEventListener('resize',f) }; addEventListener('resize',f);
+}
+function dkVe53(e){
+  const K=khung53(e.querySelector('.the34')), n=e.querySelector('.noi53'), chan=K.h*.81, m=K.w/2, da=!!(n.querySelector('[data-h=tich]')||{}).checked, g=Math.min(1.35,1+(K.f-1)*1.4); nen53(e,'beano',{sr:1.5});
+  n.style.cssText=`width:${K.w}px;height:${K.h}px;transform:scale(${K.s})`;
+  n.innerHTML=[['glacio',-230,116],['cacao',224,122],['milku',-141,128],['citrus',140,122],['matcha',48,138],['beano',-50,142]].map(t=>`<i class="bong53" style="left:${m+t[1]*g-t[2]*g*.4}px;top:${chan-6}px;width:${t[2]*g*.8}px"></i>`+pet53(anh53(t[0],'adult'),m+t[1]*g,chan,t[2]*g,PC53.al(PC53.V.beano.lit,.7))).join('')
+    +`<div class="logo53" style="top:${20+(K.h-393)*.45}px"><h1>Pet Drink</h1><p>Scale &amp; Soul</p></div>
+    <label class="dk53" style="left:${K.pl}px"><input type="checkbox" data-h="tich" ${da?'checked':''}><i><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" fill="none" stroke="#ffe08a" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>${DB.terms.agree} <button data-h="docdk">Đọc điều khoản</button></span></label>
+    <button class="nut53" data-h="dongy" style="right:${K.pr}px;min-width:170px" ${da?'':'disabled'}>Vào chơi</button>`;
+}
+VH.docdk=()=>{ S_('tap'); const e=$q('.mo53'), d=document.createElement('div'); d.className='doc53'; d.innerHTML=`<div><h3>${DB.terms.title}</h3><div class="dk38">${DKN()}</div><button class="nut53" data-h="xongdk">Đã đọc</button></div>`; e.append(d) };
+VH.xongdk=()=>{ S_('tap'); const d=$q('.doc53'); if(d) d.remove() };
 VH.tich=(v,b)=>{ $q('[data-h=dongy]').disabled=!b.checked; S_('tap') };
-VH.dongy=()=>{ S.dk=DB.terms.v; LUU.ban=true; luuGhi(); hopDong(true); S_('levelup') };
+VH.dongy=()=>{ bo53($q('.mo53')); S.dk=DB.terms.v; LUU.ban=true; luuGhi(); hopDong(true); S_('levelup') };
 /* ---------- nhóm Zalo của game và nhắc sao lưu ---------- */
 const NHOM49='https://zalo.me/g/ardoy9nf92u7e6dkoep9';
 ICO.gop49=v24(`<path d="M4 4.500h16a1.500 1.500 0 0 1 1.500 1.500v9a1.500 1.500 0 0 1-1.500 1.500h-8L7 21v-4.500H4A1.500 1.500 0 0 1 2.500 15V6A1.500 1.500 0 0 1 4 4.500z" fill="#8fd0ff" ${OSO}/><path d="M7 9h10M7 12.300h6" fill="none" stroke="#5a2c18" stroke-width="1.800" stroke-linecap="round"/>`);

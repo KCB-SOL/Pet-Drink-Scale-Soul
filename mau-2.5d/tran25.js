@@ -366,7 +366,7 @@ function tips(){
     box.style[t.closest('.dk')?'bottom':'top']=t.closest('.dk')?'112px':(innerWidth<=520?'128px':'74px'); hud.append(box) },t.classList.contains('sk25')?0:320) });
   ['pointerup','pointercancel','pointerleave'].forEach(n=>hud.addEventListener(n,()=>{ clearTimeout(tm); setTimeout(hide,box?900:0) }));
 }
-function homeCam(){ Object.assign(home,LT.on?{x:0,y:-74,z:0,pitch:13,d:-150}:TD.on?{x:0,y:SM?-104:-120,z:0,pitch:11,d:SM?120:60}:PD.on?{x:W*(port?0:.182),y:port?-128:-92,z:0,pitch:9,d:port?-60:70}:BA.on?{z:0,x:cam.x,y:port?-120:-84,pitch:11,d:port?-120:60}:EG.on?{x:0,y:port?-140:SC<.75?-92:-150,z:0,pitch:13,d:port?-70:-60}:EV25.on?{x:0,y:port?-120:-118,z:0,pitch:port?18:14,d:port?-60:-90}:dai()?{z:0,x:HM.on?XC(HM.z):W/2,y:port?-165:-128,pitch:port?13:12,d:port?-190:-70}:{x:0,y:port?-50:-62,z:0,pitch:port?17:11,d:0}); Object.assign(cam,home) }
+function homeCam(){ Object.assign(home,TD.on?{x:0,y:SM?-104:-120,z:0,pitch:11,d:SM?120:60}:PD.on?{x:W*(port?0:.182),y:port?-128:-92,z:0,pitch:9,d:port?-60:70}:BA.on?{z:0,x:cam.x,y:port?-120:-84,pitch:11,d:port?-120:60}:EG.on?{x:0,y:port?-140:SC<.75?-92:-150,z:0,pitch:13,d:port?-70:-60}:EV25.on?{x:0,y:port?-120:-118,z:0,pitch:port?18:14,d:port?-60:-90}:dai()?{z:0,x:HM.on?XC(HM.z):W/2,y:port?-165:-128,pitch:port?13:12,d:port?-190:-70}:{x:0,y:port?-50:-62,z:0,pitch:port?17:11,d:0}); Object.assign(cam,home) }
 const nearW=()=>Math.max(W*1.4,port?620:1100);
 function sizeCv(){ const w=root.clientWidth,h=root.clientHeight; dpr=Math.min(LV>1?1:LV?1.3:SM?1.5:1.75,devicePixelRatio||1); for(const c of [fx,bk,twc.canvas]){ c.width=w*dpr; c.height=h*dpr; c.style.width=W+'px'; c.style.height=H+'px' } }
 /* chốt màn ngang: máy cảm ứng cầm dọc thì hiện màn nhắc xoay và tạm dừng trò chơi */
