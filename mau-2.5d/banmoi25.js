@@ -1,0 +1,27 @@
+/* ==========================================================
+   CÓ GÌ MỚI: vào game lần đầu sau mỗi bản cập nhật thì hiện một lần; xem lại trong Cài đặt.
+   RA BẢN MỚI: tăng BANSO ở luu25.js, thêm một mục vào đầu BAN46. Ba nhóm: moi (tính năng), sk (sự kiện), sua (sửa lỗi).
+   KHÔNG viết vào đây những thứ để người chơi tự khám phá: nhánh bí ẩn, món bí mật, khách đêm mưa, manh mối.
+   ========================================================== */
+const BE49=(q=>{ Object.assign(q.dna,{hue:46,sat:84,light:58,pattern:1,size:1.1,ear:1,tail:2}); q.stage='adult'; q.traits=[]; return q })(makePet({species:'citrus',rarity:'common'}));
+const BAN46=[
+  {v:'2.1.0',ngay:'2027-01',
+   moi:[[goiHat('orange'),'Vườn dễ trồng hơn: ô đang mở nằm phía trước, ô chờ mở nằm phía sau. Gói hạt ghi sẵn số giờ lớn.'],
+        [ICO.gio,'Chạm vào cây đang lớn để xem còn bao lâu thì chín.'],
+        [ICO.chan,'Chạm vào bé để xem đặc điểm riêng: bạch tạng, hắc thể, đuôi đôi và lời giải thích.'],
+        [petSVG(BE49,'happy','ban49'),'Mỗi bé một hoa văn, dáng tai, dáng đuôi riêng. Bé bạn đang nuôi cũng có nét riêng của mình.'],
+        [ICO.gop49,'Nút Góp ý, báo lỗi trong Cài đặt mở nhóm Zalo của game. Chơi vài ngày sẽ có lời nhắc sao lưu.'],
+        [ICO.loa38,'Chỉnh riêng nhạc nền và âm hiệu ứng, kéo hết về trái là tắt.'],
+        [ICO.luot34,'Vẽ lại hạt giống, hạt kinh nghiệm, vé, xu, thuốc, hộp quà, đồ nghề và thời trang.'],
+        ...(MAYCHU?[[ICO.hang39,'Bảng xếp hạng giữa các quán: quán nhiều thành tựu nhất và pet khỏe nhất.']]:[])],
+   sk:[], sua:['Thanh chọn hạt không còn che tên bé và luống đất.']},
+  {v:'2.0.0',ngay:'2026-12',
+   moi:[[ICO.home,'Bản 2.5D đầu tiên: tám phòng, vườn sau, phiêu lưu sáu vùng, tháp 110 tầng.'],[eggSVG('ancient'),'Tự chọn trứng muốn ấp. Thuốc ủ ấm chỉ tác dụng lên quả được chọn.']],sk:[],sua:[]}
+];
+const nhom46=(ic,t,L,f)=>L&&L.length?`<h4>${ic}${t}</h4><ul>${L.map(f).join('')}</ul>`:'', ban46=b=>nhom46(ICO.star,'Mới',b.moi,x=>`<li><i>${x[0]}</i><span>${x[1]}</span></li>`)+nhom46(ICO.tuoi34,'Sự kiện',b.sk,x=>`<li><i>${x[0]}</i><span>${x[1]}</span></li>`)+nhom46(ICO.sua36,'Đã sửa',b.sua,x=>`<li class="cham46"><span>${x}</span></li>`);
+function banVe(het){ const L=het?BAN46:BAN46.slice(0,1); hop(`<h3>Có gì mới</h3><div class="ban46">${L.map(b=>`<p class="so46">Bản ${b.v}</p>${ban46(b)}`).join('')}</div><div class="cuoi34">${het||BAN46.length<2?'':'<button class="nut34 phu34" data-h="bancu">Các bản trước</button>'}<button class="nut34" data-h="dong">Vào chơi</button></div>`,'rong34') }
+VH.banmoi=()=>{ S_('tap'); banVe() }; VH.bancu=()=>{ S_('tap'); banVe(true) };
+function banXet(){ if(S.banXem===BANSO||fighting||S.dau||!ranh34()) return; S.banXem=BANSO; LUU.ban=true; S_('levelup'); banVe() }
+/* đang chơi mà bản mới tải xong: mời mở lại, không tự tải lại trang */
+if(PHAT&&navigator.serviceWorker&&navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange',async()=>{ if(LUU.moi46) return; /* trang đang mở đã là bản mới thì thôi */ try{ const t=await (await fetch('sw.js',{cache:'no-store'})).text(); if((t.match(/VER='([\d.]+)-/)||[])[1]===BANSO) return }catch(_){ return } LUU.moi46=1; XEP.push(()=>hop(`<h3>Có bản cập nhật</h3><div class="to34">${ICO.nhap38}</div><p>Mở lại game để dùng bản mới. Quán và các bé giữ nguyên.</p><div class="cuoi34"><button class="nut34 phu34" data-h="dong">Để sau</button><button class="nut34" data-h="molai46">Mở lại</button></div>`)) });
+VH.molai46=()=>{ luuGhi(); location.reload() };

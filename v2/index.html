@@ -2902,6 +2902,26 @@ body.b25mau{overflow:hidden}body.b25mau>:not(#b25):not(script){display:none!impo
 #b25 .chonam25{display:flex;gap:10px;justify-content:center}
 #b25 .chonam25 button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 12px;min-width:112px;border-radius:16px;border:3px solid #e2c48f;background:#fffaf0;color:#5a2c18;font:inherit;font-weight:800}
 #b25 .chonam25 small{font-weight:600;opacity:.8}
+#b25 .h39 u,#b25 .so25 h3 u{text-decoration:none;font-weight:700;font-size:.75em;opacity:.6}
+/* gói hạt giống lúc gieo: số giờ lớn ở dưới, số hạt còn ở góc */
+#b25 .rm.gieo25{position:relative;border-radius:14px;width:58px;height:68px;padding:2px 3px 15px !important;flex:none}#b25 .rm.gieo25 svg{width:100%;height:100%}
+#b25 .gieo25 em,#b25 .gieo25 u{position:absolute;font-style:normal;text-decoration:none;font-weight:800;line-height:1;color:#5a2c18}#b25 .gieo25 em{left:0;right:0;bottom:4px;font-size:11.500px;text-align:center}#b25 .gieo25 u{right:-5px;top:-5px;background:#5a2c18;color:#fff4dc;border-radius:99px;font-size:11px;padding:3px 6px}
+/* một hàng, vuốt ngang; cất chỉ số và tên bé đi cho khỏi che luống đất */
+#b25[data-mode=home] .dk.rooms:has(.gieo25){flex-wrap:nowrap;justify-content:flex-start;gap:7px;left:0;right:0;width:auto;max-width:none;transform:none;overflow-x:auto;padding:9px 16px 8px max(16px,env(safe-area-inset-left));scrollbar-width:none;touch-action:pan-x}#b25 .dk.rooms::-webkit-scrollbar{display:none}
+@media(max-height:420px){#b25 .rm.gieo25{width:46px;height:56px;padding-bottom:13px !important}#b25 .gieo25 em{font-size:10.500px;bottom:3px}}
+/* hai thanh âm lượng: nhạc nền và hiệu ứng */
+#b25 .am46{display:grid;grid-template-columns:1fr 1fr;gap:10px}#b25 .am46 .am38{gap:9px;padding:7px 12px;min-width:0;font-size:15px}#b25 .am38 i{flex:none;width:30px;height:30px}#b25 .am38 i svg{width:100%;height:100%}#b25 .am38 b{flex:none;white-space:nowrap}#b25 .am38 input{min-width:0}#b25 .am38 em{flex:none;width:30px;font-style:normal;font-weight:800;text-align:right}#b25 .tat46 i{opacity:.35}#b25 .tat46 em{color:#d8432e}
+@media(max-width:620px),(max-height:430px){#b25 .am46 .am38{font-size:13px;gap:6px;padding:4px 9px}#b25 .am38 i{width:24px;height:24px}#b25 .am38 em{width:24px}}
+#b25 .ban46{text-align:left;max-height:min(330px,46vh);overflow:auto;background:#fff;border-radius:16px;padding:6px 16px 10px}#b25 .ban46 h4{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-size:16px}#b25 .ban46 h4 svg{width:24px;height:24px}#b25 .ban46 ul{list-style:none;margin:0;padding:0}#b25 .ban46 li{display:flex;align-items:center;gap:12px;padding:5px 0;font-size:15px;line-height:1.35}#b25 .ban46 li i{flex:none;width:38px;height:38px}#b25 .ban46 li i svg{width:100%;height:100%}#b25 .cham46{padding-left:16px !important;position:relative}#b25 .cham46:before{content:"";position:absolute;left:3px;top:13px;width:6px;height:6px;border-radius:50%;background:#ff8a3c}#b25 .the34 .so46{font-weight:800;color:#a8653a;font-size:13px;margin:6px 0 0}
+@media(max-height:430px){#b25 .ban46{max-height:44vh;padding:3px 12px 6px}#b25 .ban46 li{font-size:13px;padding:3px 0;gap:9px}#b25 .ban46 li i{width:28px;height:28px}}
+#b25:has(.dk.rooms .gieo25) .ten35{opacity:0;pointer-events:none}
+#b25 .rm.gieo25:first-child{margin-left:auto}#b25 .rm.gieo25:last-child{margin-right:auto}
+/* đặc điểm của bé */
+#b25 .tt35{margin:3px 0}#b25 .tt35 button{font-family:inherit;font-weight:800;font-size:13px;color:#4a2114;background:#fff;border:2px solid #d9b98a;border-radius:10px;padding:5px 10px;min-height:32px}
+#b25 .be48{display:grid;grid-template-columns:minmax(130px,34%) 1fr;gap:16px;align-items:center;text-align:left}#b25 .hinh48{text-align:center}#b25 .hinh48 img{width:min(100%,180px);aspect-ratio:1;object-fit:contain}#b25 .the34 .hinh48 h3{margin:0}#b25 .the34 .hinh48 p{margin:1px 0;font-size:14px}#b25 .ds48{max-height:min(300px,46vh);overflow:auto;display:flex;flex-direction:column;gap:7px}#b25 .ds48>div{display:flex;gap:11px;align-items:center;background:#fff;border-radius:14px;padding:7px 12px}#b25 .ds48 i{flex:none;width:34px;height:34px}#b25 .ds48 i svg{width:100%;height:100%}#b25 .ds48 span b{font-size:16px}#b25 .ds48 small{font-weight:800;font-size:11.5px;background:#ffe2ae;border-radius:8px;padding:2px 7px;margin-left:7px}#b25 .ds48 em{display:block;font-style:normal;font-size:14px;line-height:1.3}
+@media(max-height:430px){#b25 .hinh48 img{width:104px}#b25 .be48{gap:10px}#b25 .ds48{max-height:46vh;gap:5px}#b25 .ds48>div{padding:4px 9px}#b25 .ds48 i{width:26px;height:26px}#b25 .ds48 em{font-size:13px}#b25 .the34 .hinh48 p{font-size:12.5px}}
+
+a.o34{ text-decoration:none; color:inherit }
 </style>
 </head>
 <body class="b25mau">
@@ -19703,7 +19723,7 @@ const MAT={
   matcha:{gloss:.55,soft:.46,dark:.42,x:h=>`<g stroke="hsl(${h+20} 80% 88%)" stroke-width="1.300" fill="none" opacity=".3"><path d="M0 -30v92M0 6l-22-14M0 26l-28-12M0 6l22-14M0 26l28-12"/></g>`},
   cacao:{gloss:.7,soft:.36,dark:.52,x:()=>`<path d="M-20 -14q-14 28 -2 60M20 -14q14 28 2 60" stroke="#fff" stroke-width="2.200" fill="none" opacity=".16"/>`},
   citrus:{gloss:.8,soft:.48,dark:.36,x:()=>`<g fill="#5a2a00" opacity=".2">${times(22,i=>`<circle cx="${(i*37%80)-40}" cy="${(i*53%92)-30}" r="1.300"/>`)}</g><g fill="#fff" opacity=".4">${times(22,i=>`<circle cx="${(i*37%80)-39.400}" cy="${(i*53%92)-30.700}" r=".7"/>`)}</g>`},
-  glacio:{gloss:1,soft:.55,dark:.26,x:()=>`<path d="M-26 52L0 68l26-16-26-9z" fill="#fff" opacity=".42"/><path d="M-40 16l12-30 10 34-10 26z" fill="#fff" opacity=".2"/><path d="M12 -26l16 12 4 22z" fill="#fff" opacity=".35"/>`}
+  glacio:{gloss:1,soft:.55,dark:.26,x:(h,p)=>{ const R=hat49(p), v=(a,b)=>R(a,b).toFixed(0); return `<path d="M-26 52L0 68l26-16-26-${v(5,15)}z" fill="#fff" opacity=".42"/><path d="M-42 ${v(6,22)}l${v(9,16)}-${v(22,34)} ${v(6,13)} ${v(28,38)}-${v(6,12)} 26z" fill="#fff" opacity=".2"/><path d="M${v(4,16)} -${v(24,30)}l${v(12,20)} ${v(8,16)} ${v(0,8)} ${v(16,26)}z" fill="#fff" opacity=".35"/>` }}
 };
 let mUid=0;
 function material(p,d,cb){
@@ -19711,11 +19731,12 @@ function material(p,d,cb){
   return `<defs><radialGradient id="${id}" class="vg25" cx=".68" cy=".18" r=".98"><stop offset="0" stop-color="#fffdf0" stop-opacity="${M.soft+.12}"/><stop offset=".24" stop-color="#fff" stop-opacity="${M.soft*.3}"/><stop offset=".46" stop-color="#fff" stop-opacity="0"/><stop offset=".68" stop-color="${sh}" stop-opacity="${M.dark*.62}"/><stop offset=".88" stop-color="${sh}" stop-opacity="${Math.min(.8,M.dark*1.35)}"/><stop offset="1" stop-color="${sh}" stop-opacity="${M.dark}"/></radialGradient>
     <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset=".66" stop-color="${gr}" stop-opacity="0"/><stop offset=".9" stop-color="${gr}" stop-opacity=".34"/><stop offset=".94" stop-color="${sh}" stop-opacity=".18"/><stop offset="1" stop-color="${sh}" stop-opacity=".72"/></linearGradient>
     <radialGradient id="${id}s"><stop offset="0" stop-color="#fff" stop-opacity="${M.soft}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
-    <g clip-path="url(#${cb})">${M.x(h)}<path class="vol" d="${d}" fill="url(#${id})"/><path d="${d}" fill="url(#${id}b)"/><path class="rim25" d="${d}" fill="none" stroke="${SUN.rim}" stroke-opacity=".7" stroke-width="3.500" transform="translate(-4 4)"/><path d="${d}" fill="none" stroke="${gr}" stroke-opacity=".2" stroke-width="3" transform="translate(3 -2)"/>
+    <g clip-path="url(#${cb})">${M.x(h,p)}<path class="vol" d="${d}" fill="url(#${id})"/><path d="${d}" fill="url(#${id}b)"/><path class="rim25" d="${d}" fill="none" stroke="${SUN.rim}" stroke-opacity=".7" stroke-width="3.500" transform="translate(-4 4)"/><path d="${d}" fill="none" stroke="${gr}" stroke-opacity=".2" stroke-width="3" transform="translate(3 -2)"/>
     <ellipse cx="13" cy="-8" rx="21" ry="14" fill="url(#${id}s)"/><ellipse cx="18" cy="-12" rx="8.500" ry="4.300" fill="#fff" opacity="${M.gloss*.85}" transform="rotate(26 18 -12)"/><ellipse cx="28.500" cy="1" rx="2" ry="3.600" fill="#fff" opacity="${M.gloss*.7}" transform="rotate(-16 28 1)"/></g>`;
 }
 /* tai và đuôi cũng có khối: chép đúng nét gốc, phủ chuyển sắc trong suốt */
 function trimShade(s){
+  s=s.replace(/(<g class="ta49"[^>]*>)((?:(?!<g|<\/g>)[\s\S])*?)<!--ta-->/g,(m,a,b)=>{ const id='t'+(++mUid); return `<defs><linearGradient id="${id}" x1=".8" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1a0410" stop-opacity=".5"/></linearGradient></defs>${a}${b}${b.replace(/(fill|stroke)="(?!none)[^"]*"/g,`$1="url(#${id})"`)}` });
   return s.replace(/<g transform="translate\(0 0\)">((?:(?!<g|<\/g>)[\s\S])*)<\/g>\s*<g transform="scale\(1\)">((?:(?!<g|<\/g>)[\s\S])*)<\/g>/,(m,a,b)=>{ const id='t'+(++mUid), f=x=>x.replace(/(fill|stroke)="(?!none)[^"]*"/g,`$1="url(#${id})"`); return `<defs><linearGradient id="${id}" x1=".8" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1a0410" stop-opacity=".5"/></linearGradient></defs>${m}<g>${f(a)}</g><g>${f(b)}</g>` });
 }
 /* ---------- sức nặng ---------- */
@@ -19824,6 +19845,41 @@ const dangOf=p=>DANG_BAT&&p.stage==='evo'&&p.form&&DANG[p.species]&&DANG[p.speci
   speciesParts=function(p,c){ const D=dangOf(p); return D?{ears:D.tai,tail:D.duoi,accent:D.ranh}:s0(p,c) };
   if(DANG_BAT) for(const sp in DANG) for(const f in DANG[sp]) EVO_ART[sp][f]=()=>({back:DANG[sp][f].lung?`<g class="day25">${DANG[sp][f].lung}</g>`:'',front:DANG[sp][f].truoc}) }
 const dangMau=p=>{ const D=dangOf(p); if(!D) return p; const [h,s,l]=D.mau; return {...p,dna:{...p.dna,hue:h,sat:s,light:l,pattern:0}} };
+/* ==========================================================
+   MỖI BÉ MỘT KHÁC: hoa văn, dáng tai, dáng đuôi theo DNA riêng.
+   Bản gốc đã gieo dna.ear, dna.tail nhưng chưa vẽ ra, và mỗi kiểu hoa văn chỉ có một hình cho mọi bé.
+   Ở đây vị trí, cỡ, số lượng, hình đốm lấy từ chính DNA nên một bé luôn ra đúng một hình, không cần lưu thêm.
+   ========================================================== */
+function hat49(p){ const d=p.dna||{}, k=[p.species,Math.round(d.hue),d.size,d.ear,d.tail,d.pattern].join(); let h=2166136261; for(let i=0;i<k.length;i++){ h^=k.charCodeAt(i); h=Math.imul(h,16777619) }
+  return (a=0,b=1)=>{ h=h+0x6D2B79F5|0; let t=Math.imul(h^h>>>15,1|h); t=t+Math.imul(t^t>>>7,61|t)^t; return a+((t^t>>>14)>>>0)/4294967296*(b-a) } }
+const HINH49=[r=>`<circle r="${r}"/>`,
+  r=>`<path d="M0 ${-r*1.25}L${r*1.15} ${r*.8}H${-r*1.15}z" stroke-width="2" stroke-linejoin="round"/>`,
+  r=>`<path d="M0 ${-r*1.35}L${r} 0 0 ${r*1.35} ${-r} 0z" stroke-width="2" stroke-linejoin="round"/>`,
+  r=>`<path d="M0 ${-r*1.4}Q${r*1.3} ${r*.2} ${r*.7} ${r*.8}Q0 ${r*1.4} ${-r*.7} ${r*.8}Q${-r*1.3} ${r*.2} 0 ${-r*1.4}z"/>`,
+  r=>`<path d="M0 ${r}C${-r*2} ${-r*.3} ${-r*.8} ${-r*1.5} 0 ${-r*.4}C${r*.8} ${-r*1.5} ${r*2} ${-r*.3} 0 ${r}z"/>`,
+  r=>`<circle r="${r}" fill="none" stroke-width="${r*.55}"/>`];
+/* chỗ đặt đốm: trán, hai bên má ngoài, hông, chừa mắt miệng */
+const CHO49=[[-13,-27],[13,-26],[0,-34],[-33,-6],[33,-4],[-36,16],[36,18],[-31,36],[31,38],[-17,52],[16,53],[-26,-18],[26,-17]];
+function van49(p,c,idp){
+  const R=hat49(p), k=p.dna.pattern, sang=R()<.38, d=sang?c.lite:c.line, m=sang?1.35:1, op=v=>Math.min(.95,v*m).toFixed(2), n1=v=>v.toFixed(1), dat=(x,y,r,h,g)=>`<g transform="translate(${n1(x)} ${n1(y)}) rotate(${n1(g)})">${HINH49[h](+n1(r))}</g>`;
+  if(k===0){ const s=R()<.5?-1:1, h=Math.floor(R(0,6)); return `<g fill="${d}" stroke="${d}" opacity="${op(.6)}">${dat(s*R(20,30),R(-22,-15),R(4.2,6.2),h,R(-35,35))}</g>` }
+  if(k===1){ const h=Math.floor(R(0,6)), n=5+Math.floor(R(0,5)), L=CHO49.map(v=>[R(),v]).sort((a,b)=>a[0]-b[0]).slice(0,n); return `<g fill="${d}" stroke="${d}" opacity="${op(.58)}">${L.map(([,[x,y]])=>dat(x+R(-4,4),y+R(-4,4),R(4.6,8.6),h,h===4?R(-20,20):R(0,120))).join('')}</g>` }
+  if(k===2){ const n=3+Math.floor(R(0,3)), g=R(-24,24), w=R(4,7.5), nua=R()<.45, b=R(-7,7); let o=''; for(let i=0;i<n;i++){ const y=-26+i*78/(n-1); o+=nua?`<path d="M-52 ${n1(y)}q14 ${n1(b)} ${n1(R(19,29))} ${n1(R(-2,5))}"/><path d="M52 ${n1(y+R(-3,3))}q-14 ${n1(b)} ${n1(-R(19,29))} ${n1(R(-2,5))}"/>`:`<path d="M-54 ${n1(y)}Q0 ${n1(y+b*2)} 54 ${n1(y+R(-3,3))}"/>` } return `<g transform="rotate(${n1(nua?g*.3:g)} 0 16)" fill="none" stroke="${d}" stroke-width="${n1(w)}" stroke-linecap="round" opacity="${op(.5)}">${o}</g>` }
+  if(k===3){ const s=R()<.5?-1:1, kieu=Math.floor(R(0,3)), h=R(16,32); const A=kieu===0?`<path d="M-60 ${n1(h)}q${n1(R(12,20))} ${n1(R(-24,-8))} ${n1(R(34,46))} ${n1(R(-6,6))}t40 ${n1(R(-6,6))} 40 0V90H-60z"/>`:kieu===1?`<path d="M${s*-4} -60Q${n1(s*R(4,14))} ${n1(R(-10,2))} ${n1(s*R(24,34))} ${n1(R(10,20))}T${s*60} ${n1(R(24,44))}V-60z"/>`:`<path d="M-60 -60H60V${n1(R(-22,-12))}Q${n1(R(18,30))} ${n1(R(-12,-2))} 0 ${n1(R(-26,-18))}T-60 ${n1(R(-18,-8))}z"/>`;
+    return `<g fill="${d}" stroke="${d}" opacity="${op(.46)}">${A}${dat(-s*R(27,34),R(22,40),R(4,7),0,0)}</g>` }
+  if(k===4){ const a=Math.floor(R(0,8))*45; return `<g transform="rotate(${a} 0 16)"><rect x="-80" y="-70" width="160" height="172" fill="url(#gr${idp})" opacity="${n1(R(.75,.95))}"/></g><g fill="${c.lite}" opacity=".6">${[0,1,2].map(()=>{ const [x,y]=CHO49[Math.floor(R(0,11))]; return `<circle cx="${n1(x+R(-3,3))}" cy="${n1(y+R(-3,3))}" r="${n1(R(1.8,3.6))}"/>` }).join('')}</g>` }
+  const n=3+Math.floor(R(0,3)), am=R(5,12), bw=R(18,32), g=R(-30,30); let o=''; for(let i=0;i<n;i++){ const y=-26+i*80/(n-1), x=-66+R(-8,8); o+=`<path d="M${n1(x)} ${n1(y)}q${n1(bw/2)} ${n1(am)} ${n1(bw)} 0t${n1(bw)} 0 ${n1(bw)} 0 ${n1(bw)} 0 ${n1(bw)} 0"/>` }
+  return `<g transform="rotate(${n1(g)} 0 16)" fill="none" stroke="${d}" stroke-width="${n1(R(2.6,4.4))}" opacity="${op(.55)}">${o}</g>`;
+}
+/* Glacio: mặt cắt băng hình thoi, tam giác riêng từng bé, thay cho hai hình thoi giống nhau ở mọi bé */
+function bang49(p){ const R=hat49(p); for(let i=0;i<40;i++) R(); const n=3+Math.floor(R(0,3)), L=[[-24,-14],[25,-8],[-27,22],[27,26],[-9,44],[12,42],[2,-32]].map(v=>[R(),v]).sort((a,b)=>a[0]-b[0]).slice(0,n);
+  return `<g fill="#fff">${L.map(([,[x,y]])=>{ const a=R(5,11), b=a*R(1.3,1.9), t=R()<.5; return `<path transform="translate(${(x+R(-4,4)).toFixed(1)} ${(y+R(-4,4)).toFixed(1)}) rotate(${R(-28,28).toFixed(0)})" d="${t?`M0 ${(-b).toFixed(1)}L${a.toFixed(1)} ${(b*.6).toFixed(1)}H${(-a).toFixed(1)}z`:`M0 ${(-b).toFixed(1)}L${a.toFixed(1)} 0 0 ${b.toFixed(1)} ${(-a).toFixed(1)} 0z`}" opacity="${R(.28,.55).toFixed(2)}"/>` }).join('')}</g>` }
+const TAI49=['','translate(0 -34) scale(.94 1.32) translate(0 34)','translate(0 -34) scale(1.16 .92) translate(0 34)','translate(0 -34) scale(.86 .74) translate(0 34)'],
+  DUOI49=['','translate(35 39) rotate(16) scale(1.04 1.18) translate(-35 -39)','translate(35 39) scale(1.28) translate(-35 -39)','translate(35 39) scale(.76) translate(-35 -39)'];
+{ const s0=speciesParts, v0=patternDefs, rieng=p=>p.dna&&p.species!=='automa'&&!p.spirit&&!p.model&&!p._quai&&!p._tet, boc=(s,t,k)=>s?`<g class="ta49" data-k="${k}"${t?` transform="${t}"`:''}>${s}<!--ta--></g>`:s;
+  speciesParts=function(p,c){ const r=s0(p,c); return rieng(p)?{...r,accent:p.species==='glacio'?bang49(p):r.accent,ears:boc(r.ears,TAI49[p.dna.ear&3],'tai'),tail:boc(r.tail,DUOI49[p.dna.tail&3],'duoi')}:r };
+  patternDefs=function(p,c,id){ return rieng(p)?van49(p,c,id):v0(p,c,id) };
+}
 /* ==========================================================
    BOSS: báo chiêu, 12 chiêu riêng, cơ chế bị động, đổi pha.
    Boss lấy từ dữ liệu gốc (DB.bossSkills, mech); file này chỉ lo phần diễn.
@@ -20413,6 +20469,7 @@ ICO.evo='<svg viewBox="0 0 24 24"><path d="M12 1.500l6 6.500-2 11-4 3.500L8 19 6
    Pet đi bộ giữa các khu; mỗi khu có một việc; Vườn sau trồng cây thật theo gardenState().
    ========================================================== */
 const RW=640, WH=330, ZB=-300, ZF=170, DEP=ZF-ZB, NZ=ZONES.length, F0=()=>-TRAY;
+const LUONG=70; /* chiều cao luống sau của vườn */
 const HM={on:false,z:1,busy:false,tx:0,pick:null,plots:[],zoom:0};
 const XC=i=>(i+.5)*RW;
 Object.assign(ICO,{
@@ -20493,17 +20550,35 @@ const FURN={
     blob(x+110,-150,210,90); box3(x+30,-130,170,90,70,['none','#59606a','#3f4650'],V(170,90,bx(0,0,170,90,6,'#6d7680')+times(2,r=>bx(8,30+r*40,154,7,0,'#3f4650')+times(3,i=>`<g transform="translate(${14+i*50} ${10+r*40})">${bx(12,8,18,6,0,'#cfd6dc')}${bx(0,0,12,22,4,['#ffc93c','#5fc7b0','#ff7a6a'][i])}${bx(30,0,12,22,4,['#ffc93c','#5fc7b0','#ff7a6a'][i])}</g>`))));
     blob(x+540,-90,170,80); bill(V(170,150,bx(14,60,12,90,3,'#59606a')+bx(144,60,12,90,3,'#59606a')+bx(0,58,170,8,4,'#cfd6dc')+times(2,i=>el_(18+i*134,62,16,44,'#3f4650')+el_(18+i*134,62,9,28,'#e8483f'))),170,150,x+530,-110);
     blob(x+520,74,120,54); hot(bill(gemSVG({id:'nha',col:'#a07af0',d:'M12 4l6 7h-3.500v6h-5v-6H6z'},.8),84,160,x+520,74),'evo') },
+  /* bốn ô mở sẵn ở hàng trước cho dễ chạm; bốn ô mở thêm nằm phía sau, trên luống cao */
   garden(x){ for(let i=0;i<13;i++) bill(V(50,86,`<path d="M12 86V18l13-16 13 16v68z" fill="${i%2?'#e0b070':'#d9a460'}"/><path d="M25 2l13 16v68H28z" fill="#b57c40"/>`),50,86,x+25+i*49,ZB+16); bill(V(640,12,bx(0,0,640,11,3,'#a8713f')),640,12,x+320,ZB+18,46);
-    HM.plots=[]; for(let i=0;i<8;i++){ const px=x+58+(i%4)*136, z=i<4?-150:-20, f=hot(box3(px,z,116,24,92,['linear-gradient(#b57c40,#8a5a2c)','#5c3420','#8a5a2c']),'plot'+i), t=f.previousSibling; t.style.background='repeating-linear-gradient(0deg,#6b3d24 0 12px,#54301c 12px 18px)'; t.style.boxShadow='inset 0 0 0 7px #b57c40'; hot(t,'plot'+i);
-      HM.plots.push({x:px+58,z:z-34,el:hot(bill('',130,170,px+58,z-34,20,'pln'),'plot'+i),k:''}) }
+    HM.plots=[]; for(let i=0;i<8;i++){ const px=x+58+(i%4)*136, sau=i>3, z=sau?-150:-16, f=hot(box3(px,z,116,sau?LUONG:24,92,['linear-gradient(#b57c40,#8a5a2c)','#5c3420','#8a5a2c']),'plot'+i), t=f.previousSibling; t.style.background='repeating-linear-gradient(0deg,#6b3d24 0 12px,#54301c 12px 18px)'; t.style.boxShadow='inset 0 0 0 7px #b57c40'; hot(t,'plot'+i);
+      HM.plots.push({x:px+58,z:z-34,cao:sau?LUONG-24:0,el:hot(bill('',130,170,px+58,z-34,sau?LUONG-4:20,'pln'),'plot'+i),k:''}) }
     blob(x+604,-120,80,40); bill(V(70,90,bx(6,10,58,78,12,'#a8713f')+times(2,i=>bx(4,26+i*36,62,7,2,'#59606a'))+el_(35,12,29,8,'#6fc8ee')),66,86,x+606,-150) }
 };
 /* ---------- cây trong vườn: 4 nấc lớn, quả đúng loại hạt ---------- */
 const CROP={arabica:['#d9362c','#3f8a42'],robusta:['#a8402a','#356f3a'],green:['#b7e36a','#4f9a3c'],oolong:['#8fb84c','#3f7d3a'],cacao:['#c9782c','#3a7d42'],lemon:['#ffe23c','#55a040'],orange:['#ff9427','#43903a'],berry:['#f0324f','#4a9a4c'],mint:['#8ff0b8','#3fb070'],ginger:['#e8c070','#6fa848'],
   bo:['#5f8a34','#3a7a42'],saurieng:['#b8b04a','#4a8a3c'],dao:['#ff9a8a','#5a9a4c'],hong:['#ff7a2a','#4a8a42'],shan:['#dff0c0','#3f7a4a'],dua:['#9ac45a','#2f8a4c'],xoai:['#ffc02e','#3a8548'],buoi:['#e0e070','#4a9444'],atiso:['#a88ad0','#6aa88a']};
+/* mầm non: hạt nứt vỏ trên ụ đất, rồi thân vươn lên với hai lá mầm */
+function mamSVG(id,p,lf){
+  const vo=HATVO[id]||'#a86a3a', h=10+p*1.1, r=.55+p/52;
+  return el_(65,160,32,9,'#3f2114')+el_(63,157,27,8,'#6b3d24')+el_(54,155,8,3,'#8a5636')+
+   `<path d="M65 154q-3-${h*.6} 0-${h}" stroke="#8fce5a" stroke-width="6" fill="none" stroke-linecap="round"/>`+
+   `<g transform="translate(65 ${155-h}) scale(${r})"><path d="M0 2C-8-16-26-20-36-12-32 6-14 10 0 2z" fill="${lf}"/><path d="M0 2C6-20 26-28 38-18 34 2 16 10 0 2z" fill="${lf}"/><path d="M0 2C6-20 26-28 38-18 24-18 10-10 0 2zM0 2C-8-16-26-20-36-12-24-12-10-8 0 2z" fill="#fff" opacity=".28"/><path d="M0 2q3-9 1-17-7 7-1 17z" fill="#b8e87a"/></g>`+
+   (p<20?`<g transform="translate(78 153) rotate(24)">${el_(0,0,11,8,vo)}${el_(-3,-3,4,2,'#fff','opacity=".45"')}<path d="M-9 1q9 5 18-1" stroke="#0004" stroke-width="2" fill="none"/></g>`:'');
+}
+const HATVO={arabica:'#d9a45a',robusta:'#8a5230',green:'#7a5a34',oolong:'#7a5a34',shan:'#7a5a34',cacao:'#8a3f22',lemon:'#efe0a8',orange:'#f0dfb4',buoi:'#f0dfb4',berry:'#e0b040',mint:'#4a3a2a',ginger:'#e2b765',bo:'#a8683a',saurieng:'#d8b070',dao:'#b8683a',hong:'#6a3a1c',dua:'#8a5230',xoai:'#e8c884',atiso:'#8a7a5a'};
+/* gói hạt giống: túi giấy cùng màu với loại cây, hình nông sản ở giữa, mầm nhú trên miệng túi */
+const GOIHAT={};
+function goiHat(id){
+  if(GOIHAT[id]) return GOIHAT[id]; const [fc,lf]=CROP[id]||['#ffd24a','#4a9a5c'], O='stroke="#5a2c18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"', q=veNL(id).replace('<svg ','<svg x="13" y="20" width="22" height="22" ');
+  return GOIHAT[id]=`<svg viewBox="0 0 48 48"><path d="M24 12V8" ${O} fill="none"/><path d="M24 9Q15 10 13 2q10-1 11 7zM24 9q8 1 11-6-9-2-11 6z" fill="#7ec95a" ${O}/><path d="M9 12h30l1.500 31q-16.500 4-33 0z" fill="${lf}" ${O}/><path d="M33.500 17h5.700l1.300 26q-3 .8-6 1.300z" fill="#000" opacity=".14"/><path d="M8 11.500l3-2.500 3 2.500 3.300-2.500 3.300 2.500L24 9l3.400 2.500L30.700 9l3.300 2.500L37 9l3 2.500V17H8z" fill="${fc}" ${O}/><circle cx="24" cy="31" r="12.500" fill="#fffbe9" ${O}/>${q}</svg>`;
+}
+/* thời gian còn lại của cây, tính theo giờ thật */
+const conCay=st=>{ const m=Math.max(1,Math.ceil((st.left||0)*60)), h=Math.floor(m/60); return h?h+' giờ'+(m%60?' '+m%60+' phút':''):m+' phút' };
 function plantSVG(id,p){
   const [fc,lf]=CROP[id]||['#ffd24a','#4a9a5c'], n=p>=100?3:p>62?2:p>26?1:0, tea=id==='green'||id==='oolong'||id==='mint'||id==='shan', k=.7+.3*((p%37)/37); let s='';
-  if(n===0) s=`<g transform="translate(65 160) scale(${.8+p/40})"><path d="M0 0v-22" stroke="${lf}" stroke-width="5"/><path d="M0-18q-18-2-20-16 18-2 20 16zM0-20q2-16 20-16 0 16-20 16z" fill="${lf}"/></g>`;
+  if(n===0) s=mamSVG(id,p,lf);
   else { const h=[0,54,88,100][n], L=(x,y,r,c)=>el_(x,y,r,r*.82,c); s=`<path d="M65 162Q61 ${162-h*.5} 65 ${162-h*.7}" stroke="#7a4a2c" stroke-width="${5+n*2}" fill="none"/>`;
     const pts=[[0,0,1],[-.55,.22,.8],[.55,.24,.8],[-.3,-.42,.72],[.32,-.4,.72],[0,-.72,.55]], q=[0,17,28,34][n]; pts.forEach(a=>s+=L(65+a[0]*q*1.6,162-h*.72+a[1]*q*1.500,q*a[2],lf)); pts.forEach(a=>s+=L(68+a[0]*q*1.500,157-h*.72+a[1]*q*1.500,q*a[2]*.62,'#fff" opacity=".16'));
     if(n===2) [[-20,4],[16,-12],[2,18],[-6,-28],[28,14]].forEach(a=>s+=times(5,i=>el_(65+a[0]+Math.cos(i*1.257)*5,162-h*.72+a[1]+Math.sin(i*1.257)*5,4,4,id==='cacao'?'#ffb0c8':'#fff'))+el_(65+a[0],162-h*.72+a[1],3,3,'#ffd24a'));
@@ -20513,7 +20588,7 @@ function plantSVG(id,p){
 function gardenPaint(){
   HM.plots.forEach((q,i)=>{ const st=plotState(i), n=st.kind==='growing'?Math.floor(st.pct/6):0, k=st.kind+(st.seed||'')+n+(HM.pick===i?'p':''); if(k===q.k) return; const was=q.k; q.k=k;
     q.el.innerHTML=st.kind==='locked'?V(130,170,`<g transform="translate(40 96)">${bx(4,22,42,36,7,'#ffc93c','stroke="#8a5a14" stroke-width="3"')}<path d="M13 22v-8a12 12 0 0124 0v8" fill="none" stroke="#8a9aa8" stroke-width="6"/>${el_(25,38,5,5,'#8a5a14')}</g>`):st.kind==='empty'?V(130,170,`<g opacity="${HM.pick===i?1:.6}">${el_(65,146,17,17,HM.pick===i?'#ffd24a':'#fff3dc')}<path d="M65 137v18M56 146h18" stroke="#5a2c18" stroke-width="5" stroke-linecap="round"/></g>`):plantSVG(st.seed,st.pct);
-    q.el.classList.toggle('ripe',st.kind==='ready'); if(was&&st.kind==='ready'&&HM.on&&HM.z===NZ-1){ for(let j=0;j<6;j++) add({img:pic('star'),x:q.x+rnd(-40,40),y:-60-rnd(0,90),z:q.z+20,vy:-40,s:20,life:700}); S_('mem') } });
+    q.el.classList.toggle('ripe',st.kind==='ready'); if(was&&st.kind==='ready'&&HM.on&&HM.z===NZ-1){ for(let j=0;j<6;j++) add({img:pic('star'),x:q.x+rnd(-40,40),y:-60-q.cao-rnd(0,90),z:q.z+20,vy:-40,s:20,life:700}); S_('mem') } });
 }
 /* ---------- dựng cả dải ---------- */
 function homeScene(){
@@ -20558,20 +20633,21 @@ async function doRoom(i){
   } finally{ HM.busy=false; if(HM.on&&!BA.on){ await sleep(300); face(u,'ok'); Object.assign(u,{rot:0}) } }
 }
 const hearts=u=>{ for(let i=0;i<6;i++) add({img:pic('heart'),x:u.x+rnd(-46,46),y:-TRAY-u.h*rnd(.5,1),z:u.z+20,vy:-rnd(60,110),s:rnd(18,32),life:950,t:-i*60}) };
-const cropPic=id=>sprite('c:'+id,ITEM[id],96);
+const cropPic=id=>sprite('c:'+id,veNL(id),96);
 async function plotTap(i){
   if(HM.busy) return; const st=plotState(i), q=HM.plots[i]; if(st.kind==='locked'){ if(i===gardenState().plots){ datMua(); return } S_('nav'); q.el.classList.remove('nod'); void q.el.offsetWidth; q.el.classList.add('nod'); return }
-  if(st.kind==='empty'){ HM.pick=i; homeDock(); gardenPaint(); S_('tap'); walk(q.x,70); return }
+  if(st.kind==='empty'){ HM.pick=i; homeDock(); gardenPaint(); S_('tap'); walk(q.x+(i%4===3?-90:86),70); return }
   if(!await walk(q.x+(i%4===3?-90:86),70)||HM.busy||plotState(i).kind!==st.kind) return; q.el.classList.remove('nod'); void q.el.offsetWidth; q.el.classList.add('nod');
-  if(st.kind==='ready'){ HM.busy=true; const had=haveMat(st.seed); harvest(i); const n=haveMat(st.seed)-had; S_('coin'); face(U.A,'happy'); burst({x:q.x,y:-110,z:q.z+20},pic('leaf'),10,220,22); for(let j=0;j<Math.max(3,n);j++) add({img:cropPic(st.seed),s:54,life:900,t:-j*90,path:(p,t)=>{ p.x=lerp(q.x,U.A.x,E.io(t)); p.z=lerp(q.z+30,U.A.z+10,t); p.y=lerp(-110,-70,t)-Math.sin(Math.PI*t)*150 }}); gardenPaint(); await sleep(820); num(U.A,'+'+n,'#ffd93b',40); await tw(U.A,{y:-56},140); await tw(U.A,{y:0},130,'in'); face(U.A,'ok'); HM.busy=false; homeDock() }
+  if(st.kind==='growing'){ S_('nav'); bao34(veNL(st.seed),'Còn '+conCay(plotState(i))+' nữa là chín') }
+  if(st.kind==='ready'){ HM.busy=true; const had=haveMat(st.seed); harvest(i); const n=haveMat(st.seed)-had; S_('coin'); face(U.A,'happy'); burst({x:q.x,y:-110-q.cao,z:q.z+20},pic('leaf'),10,220,22); for(let j=0;j<Math.max(3,n);j++) add({img:cropPic(st.seed),s:54,life:900,t:-j*90,path:(p,t)=>{ p.x=lerp(q.x,U.A.x,E.io(t)); p.z=lerp(q.z+30,U.A.z+10,t); p.y=lerp(-110-q.cao,-70,t)-Math.sin(Math.PI*t)*150 }}); gardenPaint(); await sleep(820); num(U.A,'+'+n,'#ffd93b',40); await tw(U.A,{y:-56},140); await tw(U.A,{y:0},130,'in'); face(U.A,'ok'); HM.busy=false; homeDock() }
 }
 async function sow(seed){
   const i=HM.pick, q=HM.plots[i]; if(i==null||HM.busy) return; HM.busy=true; HM.pick=null; homeDock(); await walk(q.x+(i%4===3?-90:86),70); tw(U.A,{rot:12},120); S_('tap');
-  for(let j=0;j<5;j++) add({img:pic('bean'),s:15,life:420,t:-j*50,path:(p,t)=>{ p.x=lerp(U.A.x,q.x+(j-2)*14,t); p.z=lerp(U.A.z,q.z+20,t); p.y=lerp(-80,-40,t)-Math.sin(Math.PI*t)*70 }}); await sleep(560); plantSeed(i,seed); gardenPaint(); for(let j=0;j<5;j++) add({k:'puff',x:q.x+rnd(-30,30),y:-40,z:q.z+20,vy:-40,c:'#a8703f',s:20,life:420}); tw(U.A,{rot:0},140); HM.busy=false;
+  for(let j=0;j<5;j++) add({img:pic('bean'),s:15,life:420,t:-j*50,path:(p,t)=>{ p.x=lerp(U.A.x,q.x+(j-2)*14,t); p.z=lerp(U.A.z,q.z+20,t); p.y=lerp(-80,-40-q.cao,t)-Math.sin(Math.PI*t)*70 }}); await sleep(560); plantSeed(i,seed); gardenPaint(); for(let j=0;j<5;j++) add({k:'puff',x:q.x+rnd(-30,30),y:-40-q.cao,z:q.z+20,vy:-40,c:'#a8703f',s:20,life:420}); tw(U.A,{rot:0},140); HM.busy=false;
 }
 /* ---------- thanh dưới, đồng hồ chăm sóc ---------- */
 function homeDock(){
-  const e=$q('.rooms'); if(BA.on){ e.classList.remove('sao30','mo30'); return banDock() } e.classList.remove('sao30','mo30'); if(HM.pick!=null){ const inv=invOf(); e.innerHTML=Object.keys(CROP).filter(k=>DB.seedById[k]&&inv.seeds[k]>0).map(k=>`<button class="rm gieo25" data-seed="${k}" data-t="${DB.seedById[k].name}" data-d="${inv.seeds[k]} hạt" aria-label="Gieo ${DB.seedById[k].name}">${ITEM[k]}</button>`).join(''); return }
+  const e=$q('.rooms'); if(BA.on){ e.classList.remove('sao30','mo30'); return banDock() } e.classList.remove('sao30','mo30'); if(HM.pick!=null){ const inv=invOf(); e.innerHTML=Object.keys(CROP).filter(k=>DB.seedById[k]&&inv.seeds[k]>0).map(k=>`<button class="rm gieo25" data-seed="${k}" data-t="${DB.seedById[k].name}" data-d="${inv.seeds[k]} hạt, lớn trong ${DB.seedById[k].hours} giờ" aria-label="Gieo ${DB.seedById[k].name}, lớn trong ${DB.seedById[k].hours} giờ">${goiHat(k)}<em>${DB.seedById[k].hours} giờ</em><u>${inv.seeds[k]}</u></button>`).join(''); return }
   saoVe(e);
 }
 const GA=[['hunger','kitchen'],['energy','loft'],['happy','play'],['clean','wash']];
@@ -21176,7 +21252,9 @@ async function ghep(){
    Lưu S của bản gốc cùng vài biến chỉ bản 2.5D có. Trình duyệt chặn ô nhớ thì vẫn chơi được, chỉ là không lưu.
    ========================================================== */
 /* bản phát hành: build.py đổi thành true. Bỏ quán thử, chế độ thử, bảng xếp hạng (mở ở bản sau) */
-const PHAT=true, BANSO='2.0.0';
+const PHAT=true, BANSO='2.1.0';
+/* bảng xếp hạng (may-chu/). Khi MOBANG còn tắt, bản phát hành giấu bảng và không gửi gì đi. Tới bản cập nhật mở bảng thì đổi thành true */
+const MOBANG=false, MAYCHU=PHAT&&MOBANG?'https://petdrink-bang.kcb-sol.workers.dev':'', coBang=!PHAT||!!MAYCHU;
 const LUU={khoa:'petdrink25.v1',ban:false,t:0,ok:true,xoa:false};
 function luuGhi(){
   if(LUU.xoa||!LUU.san||SAVE_STALE) return; LUU.ban=false; S.last=Date.now();
@@ -22147,6 +22225,38 @@ function amXem(id){ const e=dangAp().find(x=>x.id===id); if(!e) return; const t=
 VH.am=id=>{ if(!amUong(id)) return; const e=dangAp().find(x=>x.id===id); bao34(ITEM.potWarm,e?'Bớt 4 giờ, còn '+conGio(e):'Trứng sắp nở'); if(e&&EG.on) amXem(id); else { hopDong(true); if(SO.on) soVe() } };
 function amChon(){ const L=dangAp(); if(!L.length||amLoi()) return; hop(`<h3>Ủ ấm quả nào?</h3><div class="chonam25">${L.map(e=>`<button data-h="am" data-v="${e.id}" aria-label="Ủ ấm ${DB.eggById[e.type].name}">${eggSVG(e.type)}<b>${DB.eggById[e.type].name}</b><small>còn ${conGio(e)}</small></button>`).join('')}</div><p><small>Chỉ quả được chọn bớt 4 giờ.</small></p>`) }
 /* ==========================================================
+   VẼ LẠI HÌNH CŨ: những hình còn lấy từ bản gốc (hạt kinh nghiệm, xu, vé, thuốc, hộp quà, đồ nghề) vẽ lại
+   cùng một nét viền nâu, màu tươi. Ghi đè vào ITEM, ICO và hai hàm hình của bản gốc nên chỗ nào dùng cũng đổi theo.
+   ========================================================== */
+const O46='stroke="#5a2c18" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"', v46=s=>`<svg viewBox="0 0 40 40">${s}</svg>`;
+const ve46=(nen,dam,x)=>v46(`<g transform="rotate(-7 20 20)"><path d="M3 9h34v7.500a3.500 3.500 0 000 7V31H3v-7.500a3.500 3.500 0 000-7z" fill="${nen}" ${O46}/><path d="M4.200 27h31.600v2.800H4.200z" fill="${dam}"/><path d="M29 9.500v21" stroke="#5a2c18" stroke-width="1.700" stroke-dasharray="2.200 2.600"/><path d="M33 17.500l.8 1.700 1.800.2-1.300 1.300.3 1.800-1.600-.9-1.600.9.3-1.800-1.300-1.300 1.800-.2z" fill="#fff6d8"/>${x}</g>`);
+const thuoc46=(c,d,x)=>v46(`<path d="M14 4h12v5q9 5 9 15 0 13-15 13T5 24Q5 14 14 9z" fill="#eaf7fb" ${O46}/><path d="M7.300 21q6-3 12.700 0t12.700 0Q35 35 20 35T7.300 21z" fill="${c}"/><path d="M29.500 21.800q2 11-9 12.900 12 .3 12.300-10.200z" fill="${d}"/><path d="M13 2.500h14v5.500H13z" fill="#c98a52" ${O46}/><path d="M10 17q1.500-3.500 4.500-5" stroke="#fff" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M14 4h12v5q9 5 9 15 0 13-15 13T5 24Q5 14 14 9z" fill="none" ${O46}/>${x}`);
+Object.assign(ITEM,VE,{
+  expSeed:v46(`<path d="M20 11q-1-7 7-9 1 7-7 9z" fill="#8fdc62" ${O46}/><path d="M20 9q13 4 13 16 0 12-13 12T7 25Q7 13 20 9z" fill="#2fb89a" ${O46}/><path d="M31 21q3 14-11 15 9-3 11-15z" fill="#1c8a78"/><path d="M20 15.500l2.700 5.800 6.300.8-4.600 4.300 1.200 6.200-5.600-3-5.600 3 1.200-6.200-4.600-4.300 6.300-.8z" fill="#ffe06a" ${O46.replace('2.2','1.6')}/><path d="M11 20q1-4.500 5-6.500" stroke="#c8fff0" stroke-width="2.600" fill="none" stroke-linecap="round"/>`),
+  coin:v46(`<circle cx="20" cy="21.500" r="15.500" fill="#b8701a" ${O46}/><circle cx="20" cy="19" r="15.500" fill="#ffc93c" ${O46}/><circle cx="20" cy="19" r="11" fill="#ffdf70" stroke="#d98a1e" stroke-width="1.800"/><ellipse cx="20" cy="19" rx="5.200" ry="7.400" transform="rotate(28 20 19)" fill="#8a4a1c"/><path d="M23.200 12.800q-5 3.200-3.200 6.200t-3.200 6.200" stroke="#ffdf70" stroke-width="1.900" fill="none" stroke-linecap="round"/><path d="M8.800 15q2-5 7-7" stroke="#fff" stroke-width="2.400" fill="none" stroke-linecap="round" opacity=".85"/>`),
+  potWarm:thuoc46('#ff8a3c','#e0602a','<path d="M20 20q5 4.500 3 9-1 2.500-3 2.500t-3-2.500q-1-2 1-4 0 1.500 1 1.800 1.500-3 1-6.800z" fill="#ffe27a"/>'),
+  potGrow:thuoc46('#6fd06a','#46a84e','<path d="M20 33V26M20 27q-6 0-6-5 6 0 6 5zM20 26q0-5 6-5 0 5-6 5z" fill="#eaffc8" stroke="#2f7a3a" stroke-width="1.400" stroke-linejoin="round"/>')
+});
+/* vé leo tháp có hình tháp, vé phiêu lưu có hình núi và cờ: nhìn là phân biệt được */
+ICO.ve34=ITEM.ticket=ve46('#ffcf4a','#f0a02a','<path d="M10 26v-9h11v9z" fill="#b48af0" stroke="#5a2c18" stroke-width="1.500"/><path d="M8.500 17.500l7-7 7 7z" fill="#e8483f" stroke="#5a2c18" stroke-width="1.500" stroke-linejoin="round"/><path d="M13.700 26v-3.500q1.800-2 3.600 0V26z" fill="#5a2c18"/><path d="M10 20.500h11" stroke="#5a2c18" stroke-width="1.200"/>');
+ICO.luot34=ve46('#9fdc8a','#5fae5a','<path d="M6 26l6.500-11 4 6 2.500-3.500L25.500 26z" fill="#5a9a78" stroke="#5a2c18" stroke-width="1.500" stroke-linejoin="round"/><path d="M12.500 15l2.200 3.600-2.200 1.200-1.900-1.300z" fill="#fff"/><path d="M19 17.500v-6l5 2-5 2" fill="#e8483f" stroke="#5a2c18" stroke-width="1.400" stroke-linejoin="round"/>');
+/* hộp quà: gỗ, bạc, vàng; nắp cong, nẹp hai bên, khóa giữa, hộp vàng có ngôi sao */
+boxArt=function(kind){
+  const c={thuong:['#c9853f','#a5642a','#7a431c','#e8b070'],hiem:['#b9cdd8','#8fa8b8','#5f7a8c','#eaf4fa'],vang:['#ffc93c','#eaa022','#c0761a','#fff0a8']}[kind]||['#c9853f','#a5642a','#7a431c','#e8b070'];
+  return v46(`<path d="M5 18h30v15q0 3-3 3H8q-3 0-3-3z" fill="${c[1]}" ${O46}/><path d="M3.500 18q0-13 16.500-13t16.500 13z" fill="${c[0]}" ${O46}/><path d="M8 13.500Q11 8.500 18 7.800" stroke="${c[3]}" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M9 18.500h4.500V36H9zM26.500 18.500H31V36h-4.500zM9.500 17.500q0-6 3.500-9.500l3-.8q-3 4-3 10.300zM27 17.500q0-6-3-10.300l3 .8q3.500 3.500 3.500 9.500z" fill="${c[2]}"/><path d="M5.500 26.500h30" stroke="${c[2]}" stroke-width="1.500" opacity=".6"/><path d="M5 18h30" ${O46}/>`+(kind==='vang'?`<path d="M20 12l2.800 5.500 6 .9-4.400 4.200 1 6-5.400-2.800-5.400 2.800 1-6-4.400-4.200 6-.9z" fill="#ff6a4a" ${O46.replace('2.2','1.8')}/>`:`<path d="M15 15h10v8q-5 5-10 0z" fill="${kind==='hiem'?'#7ed0ff':'#ffcf4a'}" ${O46.replace('2.2','1.8')}/><circle cx="20" cy="19" r="1.700" fill="#5a2c18"/>`));
+};
+/* đồ nghề của pet: giữ dáng từng món, đổi màu tươi, viền dày, thêm vệt sáng */
+const MAU46={plastic:'#4fb4ee',paper:'#e8b26a',glass:'#a4ecec',ceramic:'#ff9fbc',steel:'#b8c6d6'};
+gearArt=function(g){
+  const f=(GEAR_ART[g.slot]||{})[g.mat]; if(!f) return v46('');
+  const s=f(MAU46[g.mat],'#5a2c18').replace(/stroke-width="([\d.]+)"/g,(_,n)=>`stroke-width="${(+n*(+n<1.45?1.15:1.35)).toFixed(2)}"`).replace(/(stroke="#5a2c18")/g,'$1 stroke-linejoin="round"').replace(/opacity="\.(55|62|72|78|8)"/g,(m,n)=>n==='55'?m:'opacity=".92"');
+  const sang={weapon:'M15.500 8v5',armor:'M14.500 15l1.200 13',shield:'M9.500 20q3-3.500 7-4',cloak:'M13.500 20v10'}[g.slot];
+  const b=s+`<path d="${sang}" stroke="#fff" stroke-width="2.200" stroke-linecap="round" fill="none" opacity=".75"/>`;
+  return g.slot==='weapon'?`<svg viewBox="0 0 42 42"><g transform="rotate(38 21 21) translate(3 0)">${b}</g></svg>`:g.slot==='shield'?`<svg viewBox="1 5 38 30">${b}</svg>`:`<svg viewBox="0 0 40 42">${b}</svg>`;
+};
+/* thời trang: cùng nét viền nâu dày với các hình khác, màu tươi hơn một chút */
+{ const cu=fashArt; fashArt=function(f,m){ return cu(f,m).replace(/#2b3733/g,'#5a2c18').replace(/stroke-width="([\d.]+)"/g,(_,n)=>`stroke-width="${(+n*(+n<1.3?1.1:1.4)).toFixed(2)}"`).replace('<svg ','<svg style="filter:saturate(1.25) brightness(1.12)" stroke-linejoin="round" ') } }
+/* ==========================================================
    NUÔI PET: điểm cốt, mốc gắn bó, mong muốn, lịch sinh hoạt, lời nói theo tính cách, cuốn đời, nét nhà,
    lật thẻ pet, đồ riêng từng pet, Automa, linh hồn vùng, sổ quái. Luật và số của bản gốc.
    ========================================================== */
@@ -22223,11 +22333,11 @@ function matSau(p){
   const e=effStats(p), g=(p.dna&&p.dna.genes)||{}, mx=Math.max(...CSO35.map(([k])=>e[k]||0),1), r=petRole(p)[1], hoang=isWild(p)||p.species==='automa', BUC=['baby','teen','adult','evo'], bi=BUC.indexOf(p.stage), phu=p!==S.pet&&p.species!=='automa';
   const b=[...new Set(Object.values(DB.species[p.species].base||{}))].length;
   return `<div class="sau35"><div class="dau35">${lucGiac(118,[{v:CSO35.map(([k])=>(e[k]||0)/mx),c:'#5fae4a'}])}${CSO35.map(([k,ic,t],i)=>{ const a=i/6*TAU-TAU/4, h=geneGrade(g[k]||0); return `<span style="--x:${Math.cos(a).toFixed(3)};--y:${Math.sin(a).toFixed(3)}" aria-label="${t} ${Math.round(e[k])}, gen hạng ${h}">${ICO[ic]}<b>${Math.round(e[k])}</b><u class="g${h}35">${h}</u></span>` }).join('')}</div>
-   <div class="ben35"><h3>${esc25(p.name)}</h3><p>${r}, ${p.spirit?DB.spiritById[p.spirit].name:p.model?DB.automaById[p.model].name:DB.persById[p.pers].name}</p>${(p.traits||[]).length?`<p class="tt35">${p.traits.map(t=>DB.traitById[t]).filter(Boolean).map(t=>`<i title="${esc25(t.desc)}">${t.name}</i>`).join('')}</p>`:''}${p.model?`<p>${viet(DB.automaById[p.model].note)}</p>`:p.spirit?`<p>${viet(DB.spiritById[p.spirit].note||DB.spiritById[p.spirit].d||'')}</p>`:''}
+   <div class="ben35"><h3>${esc25(p.name)}</h3><p>${r}, ${p.spirit?DB.spiritById[p.spirit].name:p.model?DB.automaById[p.model].name:DB.persById[p.pers].name}</p>${(p.traits||[]).length?chip48(p):''}${p.model?`<p>${viet(DB.automaById[p.model].note)}</p>`:p.spirit?`<p>${viet(DB.spiritById[p.spirit].note||DB.spiritById[p.spirit].d||'')}</p>`:''}
    ${hoang?'':`<div class="chuoi35">${BUC.map((s,i)=>`<img class="${i<=bi?'':'bong'}" src="${s==='evo'&&!p.form?anhPet({key:p.species+':care',sp:p.species,stage:'evo',form:'care'}):svgPetNho({...p,id:p.id+s,stage:s,form:s==='evo'?p.form:null})}" alt="">`).join(`<s>${ICO.toi}</s>`)}</div>`}
    ${phu?`<div class="do35">${DB.supGearSlots.map(s=>{ const id=(p.gearSet||{})[s], it=id&&DB.gearById[id]; return `<button data-so="dophu" data-v="${s}" data-p="${esc25(p.id)}" aria-label="${it?it.name:'Chọn đồ'}">${it?gearArt(it):ICO[s==='weapon'?'cs_atk':'cs_hp']}<small>${it?esc25(it.name):'Trống'}</small></button>` }).join('')}</div>`:''}</div></div>`;
 }
-{ const t0=TRANG.chuong; TRANG.chuong=()=>{ const L=t0(), id=(L[1].match(/data-so="ten" data-v="([^"]*)"/)||[])[1], p=nhaPet().find(x=>esc25(x.id)===id)||S.pet; if(SO.lat===p.id) L[1]=`<div class="lat35">${matSau(p)}</div><div class="cuoi27"><button class="nhan26 dem" data-so="lat" data-v="">${ICO.lat35}Mặt trước</button></div>`; else L[1]=L[1].replace('<div class="to26">',`<div class="to26" data-so="lat" data-v="${id}">`).replace('<div class="chi26">',`<div class="chi26"><button class="nutlat35" data-so="lat" data-v="${id}" aria-label="Lật thẻ">${ICO.lat35}</button>`); return L } }
+{ const t0=TRANG.chuong; TRANG.chuong=()=>{ const L=t0(), id=(L[1].match(/data-so="ten" data-v="([^"]*)"/)||[])[1], p=nhaPet().find(x=>esc25(x.id)===id)||S.pet; if(SO.lat===p.id) L[1]=`<div class="lat35">${matSau(p)}</div><div class="cuoi27"><button class="nhan26 dem" data-so="lat" data-v="">${ICO.lat35}Mặt trước</button></div>`; else L[1]=L[1].replace('<div class="chi26">',(p.traits||[]).length?chip48(p)+'<div class="chi26">':'<div class="chi26">').replace('<div class="to26">',`<div class="to26" data-so="lat" data-v="${id}">`).replace('<div class="chi26">',`<div class="chi26"><button class="nutlat35" data-so="lat" data-v="${id}" aria-label="Lật thẻ">${ICO.lat35}</button>`); return L } }
 function doPhu(p,s){ const L=DB.gear.filter(g=>g.slot===s&&(gearFree(g.id,p)>0||(p.gearSet||{})[s]===g.id)); hop(`<h3>Đồ cho ${esc25(p.name)}</h3><div class="luoi34 do34">${L.map(g=>`<button class="o34 ${(p.gearSet||{})[s]===g.id?'on':''}" data-h="macphu" data-v="${g.id}" data-p="${esc25(p.id)}" data-s="${s}"><i>${gearArt(g)}</i><b>${g.name}</b><small>${gearBuffText(g.id)}</small></button>`).join('')||'<p>Chưa có món nào rảnh. Mua thêm ở phòng Trang bị.</p>'}</div>`,'rong34') }
 VH.macphu=(v,b)=>{ const p=khoPet().find(x=>x.id===b.dataset.p), s=b.dataset.s; if(!p) return; p.gearSet=p.gearSet||{}; p.gearSet[s]=p.gearSet[s]===v?null:v; S_('levelup'); LUU.ban=true; hopDong(true); if(SO.on) soVe() };
 /* pet chính nhớ bộ đồ của mình: đổi bé đi cùng thì bộ đồ đổi theo */
@@ -22351,7 +22461,7 @@ function troiVe(){
 }
 /* ---------- mục 44: tên quán ---------- */
 VH.tenquan=()=>{ hop(`<h3>Tên quán của bạn</h3><input class="nhap34" maxlength="20" value="${esc25(shopState().name)}" aria-label="Tên quán"><div class="cuoi34"><button class="nut34" data-h="luuquan">Lưu</button></div>`); const i=$q('.nhap34'); i.focus(); i.select() };
-VH.luuquan=()=>{ const v=$q('.nhap34').value.trim().slice(0,20); if(!v){ lac34($q('.nhap34')); return } shopState().name=v; LUU.ban=true; S_('levelup'); hopDong(true); if(SO.on) soVe() };
+VH.luuquan=()=>{ const v=$q('.nhap34').value.trim().slice(0,20); if(!v){ lac34($q('.nhap34')); return } shopState().name=v; LUU.ban=true; S_('levelup'); hopDong(true); if(SO.on) soVe(); else if(PHAT&&MAYCHU&&S.hoi39&&S.hang39==null) moi39() };
 { const n0=TRANG.nv; TRANG.nv=()=>{ const L=n0(); L[0]=`<button class="bienq36" data-h="tenquan" aria-label="Đổi tên quán"><b>${esc25(shopState().name)}</b>${ICO.but36}</button>`+L[0]; return L } }
 const quanCham=k=>VH[k]&&VH[k]();
 function tiemTick(){ troiVe() }
@@ -22363,8 +22473,9 @@ Object.assign(ICO,{
   luu38:v24(`<path d="M3 3h15l3 3v15H3z" fill="#5fb2e8" ${OSO}/><path d="M7 3h9v6H7zM6.500 13h11v8h-11z" fill="#fff" ${OSO}/><path d="M13 4.500v3" ${OSO}/>`),
   trang38:v24(`<path d="M20 14.500A9 9 0 119.500 4a7 7 0 0010.500 10.500z" fill="#ffe27a" ${OSO}/><path d="M15 3h5l-5 5h5" fill="none" ${OSO}/>`),
   dk38:v24(`<path d="M5 2h11l4 4v16H5z" fill="#fff" ${OSO}/><path d="M9 9h7M9 13h7M9 17h4" ${OSO}/>`),
+  nhac46:v24(`<path d="M9 18V5l11-2v13" fill="none" ${OSO}/><path d="M9 5l11-2v4L9 9z" fill="#ff8a5a" ${OSO}/><ellipse cx="6.200" cy="18" rx="3.400" ry="2.800" fill="#ffd24a" ${OSO}/><ellipse cx="17.200" cy="16" rx="3.400" ry="2.800" fill="#ffd24a" ${OSO}/>`),
   loa38:v24(`<path d="M3 9v6h4l6 5V4L7 9z" fill="#ffd24a" ${OSO}/><path d="M16 9q2 3 0 6M18.500 6.500q4 5.500 0 11" fill="none" ${OSO}/>`),
-  nhap38:v24(`<path d="M4 13v8h16v-8" fill="#ffd9a0" ${OSO}/><path d="M12 2v13M7 10.500l5 5 5-5" fill="none" ${OSO} stroke-width="2.400"/>`)
+  nhap38:v24(`<path d="M4 13v8h16v-8" fill="#ffd9a0" ${OSO}/><path d="M12 2v13M7 10.500l5 5 5-5" fill="none" ${OSO}/>`)
 });
 /* ---------- mục 45: ván mới đúng luật bản gốc (150 xu, 2 vé tháp, 2 lượt đi), thêm một cây chín và nguyên liệu cho phần hướng dẫn ---------- */
 function nguoiMoi(){
@@ -22407,7 +22518,7 @@ function docMa(t){ let o; try{ o=decodeB64(String(t).replace(/\s+/g,'')) }catch(
 function thayLuu(o){ try{ const cu=localStorage.getItem(LUU.khoa); if(cu) localStorage.setItem(LUU.khoa+'.truoc',cu); LUU.xoa=true; localStorage.setItem(LUU.khoa,JSON.stringify(o)); location.reload(); return true }catch(_){ LUU.xoa=false; bao34(null,'Máy không cho lưu, chưa thay được',1); return false } }
 VH.saoluu=()=>{ luuGhi(); S_('tap'); let m=''; try{ m=encodeB64(goiLuu()) }catch(_){} let cu=false, goc=false; try{ cu=!!localStorage.getItem(LUU.khoa+'.truoc'); goc=!!localStorage.getItem('petpocket.v1') }catch(_){}
   hop(`<h3>Sao lưu, chuyển máy</h3><div class="so36"><div><p><b>Mang đi.</b> Chép mã này, cất vào ghi chú hoặc gửi cho mình.</p><textarea class="ma38" readonly aria-label="Mã sao lưu">${m}</textarea><button class="nut34" data-h="chep">${ICO.luu38}Chép mã</button></div><div><p><b>Nhận vào.</b> Dán mã sao lưu của game này, hoặc mã từ bản Pet Drink cũ.</p><textarea class="ma38 vao38" aria-label="Dán mã vào đây" placeholder="Dán mã vào đây"></textarea><button class="nut34" data-h="nhan">${ICO.nhap38}Nhận tiến độ</button></div></div>${goc?`<button class="nut34 phu34" data-h="tugoc">Máy này có tiến độ bản cũ, lấy sang</button>`:''}${(()=>{ try{ return localStorage.getItem(KHOA0+'.'+LANMOI) }catch(_){} })()?`<button class="nut34 phu34" data-h="laycu">Lấy lại quán trước bản mới</button>`:''}${cu?`<button class="nut34 phu34" data-h="quaylai">Quay lại tiến độ trước lần nhận</button>`:''}`,'rong34') };
-VH.chep=async()=>{ const t=$q('.ma38'); let ok=false; try{ await navigator.clipboard.writeText(t.value); ok=true }catch(_){ t.focus(); t.setSelectionRange(0,t.value.length); try{ ok=document.execCommand('copy') }catch(_){} } bao34(ICO.luu38,ok?'Đã chép mã':'Nhấn giữ vào ô mã để chép',!ok) };
+VH.chep=async()=>{ const t=$q('.ma38'); let ok=false; try{ await navigator.clipboard.writeText(t.value); ok=true }catch(_){ t.focus(); t.setSelectionRange(0,t.value.length); try{ ok=document.execCommand('copy') }catch(_){} } if(ok){ S.nhacLuu=Date.now()+30*NGAY49; LUU.ban=true } bao34(ICO.luu38,ok?'Đã chép mã':'Nhấn giữ vào ô mã để chép',!ok) };
 const nhanHoi=o=>{ HOP.ma=o; const p=(o.mine&&o.mine[o.me])||o.S.pet, n=Object.keys(o.mine).length+(o.S.stash||[]).length; hop(`<h3>Nhận tiến độ này?</h3><div class="moi34"><img src="${petTo(p,'happy')}" alt=""></div><p><b>${esc25(p.name)}</b>, cấp ${+p.level||1}. ${n} pet, ${Math.round(+o.S.coin||0)} xu, tháp tầng ${Math.round(+o.best||0)}.</p><p><small>Tiến độ đang chơi được cất lại, có nút quay về.</small></p><div class="cuoi34"><button class="nut34 phu34" data-h="saoluu">Thôi</button><button class="nut34" data-h="nhanok">Nhận</button></div>`) };
 VH.nhan=()=>{ const e=$q('.vao38'), o=docMa(e.value); if(!o){ S_('nav'); lac34(e); bao34(null,'Mã này không đọc được',1); return } o.S=safeDeep(o.S); o.mine=safeDeep(o.mine); nhanHoi(o) };
 VH.tugoc=()=>{ let o=null; try{ o=JSON.parse(localStorage.getItem('petpocket.v1')) }catch(_){} if(!o||!o.pet||!DB.species[o.pet.species]){ bao34(null,'Bản lưu cũ không đọc được',1); return } nhanHoi(tuBanGoc(o)) };
@@ -22425,16 +22536,30 @@ VH.thuc=()=>{ const h=hibState(), t=Date.now(), d=(t-h.since)/864e5, du=Math.max
 /* bài lo-fi tự soạn cho game (nhac-lofi.py), thay bài 8-bit của bản gốc. Tải trọn tệp rồi mới phát để iPhone tua lặp được. Không có tệp thì im lặng, không dùng nhạc tút */
 mmOn=()=>false; bgmWanted=()=>true; bgmFail=()=>{ BGM.failed=true; SND.playing=false; SND.mode=null };
 Object.assign(DB.bgm,{src:'nhac-lofi.mp3',title:'Quán chiều',by:'Pet Drink',from:'tự soạn',gain:.7}); const NHAC={tai:null}; const nhacTai=()=>NHAC.tai||(NHAC.tai=fetch(DB.bgm.src).then(r=>{ if(!r.ok) throw 0; return r.blob() }).then(b=>{ DB.bgm.src=URL.createObjectURL(b.type.startsWith('audio')?b:new Blob([b],{type:'audio/mpeg'})) }).catch(()=>{}).then(()=>{ NHAC.co=true }));
-const nhacDat=()=>{ const s=sndState(); s.music=true; s.sfx=true; if(s.vol<=.01){ if(SND.playing) musicStop(); return } if(BGM.failed) return; if(!NHAC.co){ nhacTai(); return } if(SND.ready&&!SND.playing&&!document.hidden) try{ musicStart() }catch(_){} };
+/* hiệu ứng đi đường riêng ra loa, không qua nút tổng: nút tổng giờ chỉ còn chỉnh nhạc nền. s.hu là âm lượng hiệu ứng, 0 là tắt hẳn */
+const huVol=()=>{ const s=sndState(); return s.hu==null?s.vol:s.hu };
+function huDat(){
+  sndState().sfx=huVol()>.01; if(!SND.ready||!SND.sfxBus) return;
+  if(!SND.hu46) try{ const g=SND.ctx.createGain(); g.connect(SND.ctx.destination); SND.sfxBus.disconnect(); SND.sfxBus.connect(g); if(SND.verb){ const w=SND.ctx.createGain(); w.gain.value=.22; SND.verb.disconnect(); SND.verb.connect(w); w.connect(g) } SND.hu46=g }catch(_){ return }
+  SND.hu46.gain.value=huVol();
+}
+const nhacDat=()=>{ const s=sndState(); s.music=true; huDat(); if(s.vol<=.01){ if(SND.playing) musicStop(); return } if(BGM.failed) return; if(!NHAC.co){ nhacTai(); return } if(SND.ready&&!SND.playing&&!document.hidden) try{ musicStart() }catch(_){} };
 document.addEventListener('visibilitychange',()=>{ if(!SND.ready) return; if(document.hidden){ try{ musicStop() }catch(_){} } else nhacDat() });
 /* ---------- mục 60: điều khoản, đọc một lần đầu ---------- */
-const DKN=()=>DB.terms.items.map(([t,d])=>`<p><b>${t}.</b> ${d.replace(/hãy dùng Sao lưu tiến độ trong Cài đặt/,'hãy dùng Sao lưu trong Cài đặt').replace(PHAT?'~':'không gửi dữ liệu cá nhân đi đâu.','không gửi dữ liệu cá nhân đi đâu. Riêng khi bạn bấm Tham gia ở Bảng xếp hạng thì tên quán, pet và điểm được đưa lên bảng chung; bấm Rời bảng là gỡ xuống.')}</p>`).join('');
+const DKN=()=>DB.terms.items.map(([t,d])=>`<p><b>${t}.</b> ${d.replace(/hãy dùng Sao lưu tiến độ trong Cài đặt/,'hãy dùng Sao lưu trong Cài đặt').replace(!coBang?'~':'không gửi dữ liệu cá nhân đi đâu.','không gửi dữ liệu cá nhân đi đâu. Riêng khi bạn bấm Tham gia ở Bảng xếp hạng thì tên quán, pet và điểm được đưa lên bảng chung; bấm Rời bảng là gỡ xuống.')}</p>`).join('');
 VH.dieukhoan=()=>{ S_('tap'); hop(`<h3>${DB.terms.title}</h3><div class="dk38">${DKN()}</div>`,'rong34') };
 function dkHoi(){ hop(`<h3>${DB.terms.title}</h3><div class="dk38">${DKN()}</div><label class="ok38"><input type="checkbox" data-h="tich"><span>${DB.terms.agree}</span></label><div class="cuoi34"><button class="nut34" data-h="dongy" disabled>Vào chơi</button></div>`,'rong34',null,true) }
 VH.tich=(v,b)=>{ $q('[data-h=dongy]').disabled=!b.checked; S_('tap') };
 VH.dongy=()=>{ S.dk=DB.terms.v; LUU.ban=true; luuGhi(); hopDong(true); S_('levelup') };
+/* ---------- nhóm Zalo của game và nhắc sao lưu ---------- */
+const NHOM49='https://zalo.me/g/ardoy9nf92u7e6dkoep9';
+ICO.gop49=v24(`<path d="M4 4.500h16a1.500 1.500 0 0 1 1.500 1.500v9a1.500 1.500 0 0 1-1.500 1.500h-8L7 21v-4.500H4A1.500 1.500 0 0 1 2.500 15V6A1.500 1.500 0 0 1 4 4.500z" fill="#8fd0ff" ${OSO}/><path d="M7 9h10M7 12.300h6" fill="none" stroke="#5a2c18" stroke-width="1.800" stroke-linecap="round"/>`);
+/* chơi đủ 3 ngày mà chưa chép mã thì nhắc; để sau thì 7 ngày nữa nhắc lại, đã chép thì 30 ngày */
+const NGAY49=864e5;
+function luuNhac(){ const n=Date.now(); if(!S.nhacLuu||S.nhacLuu>n+31*NGAY49){ S.nhacLuu=n+3*NGAY49; LUU.ban=true; return } if(n<S.nhacLuu||fighting||S.dau||S.thu||!ranh34()) return; S.nhacLuu=n+7*NGAY49; LUU.ban=true;
+  hop(`<h3>Cất một bản sao lưu nhé</h3><div class="to34">${ICO.luu38}</div><p>Quán và các bé đang lưu trên máy này. Xóa dữ liệu trình duyệt là mất hết. Chép mã sao lưu rồi cất vào ghi chú là yên tâm.</p><div class="cuoi34"><button class="nut34 phu34" data-h="dong">Để sau</button><button class="nut34" data-h="saoluu">Sao lưu ngay</button></div>`) }
 /* ---------- bảng Cài đặt ---------- */
-VH.cai=()=>{ if(fighting) return; S_('tap'); const v=Math.round(sndState().vol*100), N=(h,ic,t,x='')=>`<button class="o34" data-h="${h}" ${x}><i>${ic}</i><b>${t}</b></button>`; hop(`<h3>Cài đặt</h3><label class="am38">${ICO.loa38}<input type="range" min="0" max="100" value="${v}" aria-label="Âm lượng"></label><div class="luoi34">${N('saoluu',ICO.luu38,'Sao lưu')}${N('ngudong',ICO.trang38,'Ngủ đông')}${N('tenquan',ICO.but36,'Tên quán')}${N('dieukhoan',ICO.dk38,'Điều khoản')}${N('huongdan',ICO.hoi,'Hướng dẫn')}${daCai()?'':N('caimay',ICO.may44,'Cài lên máy')}${PHAT?'':N('thu',ICO.cai,'Chế độ thử','data-v="mo"')}</div>${PHAT?`<p><small>Bản ${BANSO}</small></p>`:''}`,'rong34'); $q('.am38 input').addEventListener('input',e=>{ setVol(e.target.value/100); mute=false; LUU.ban=true; nhacDat() }) };
+VH.cai=()=>{ if(fighting) return; S_('tap'); const v=Math.round(sndState().vol*100), AM=(k,ic,t,v)=>`<label class="am38 ${v?'':'tat46'}" data-am="${k}"><i>${ic}</i><b>${t}</b><input type="range" min="0" max="100" value="${v}" aria-label="Âm lượng ${t.toLowerCase()}"><em>${v||'Tắt'}</em></label>`, N=(h,ic,t,x='')=>`<button class="o34" data-h="${h}" ${x}><i>${ic}</i><b>${t}</b></button>`; hop(`<h3>Cài đặt</h3><div class="am46">${AM('nhac',ICO.nhac46,'Nhạc nền',v)}${AM('hu',ICO.loa38,'Hiệu ứng',Math.round(huVol()*100))}</div><div class="luoi34">${N('saoluu',ICO.luu38,'Sao lưu')}${N('ngudong',ICO.trang38,'Ngủ đông')}${N('tenquan',ICO.but36,'Tên quán')}${N('dieukhoan',ICO.dk38,'Điều khoản')}${N('huongdan',ICO.hoi,'Hướng dẫn')}${N('banmoi',ICO.thu35,'Có gì mới')}<a class="o34 gop49" href="${NHOM49}" target="_blank" rel="noopener"><i>${ICO.gop49}</i><b>Góp ý, báo lỗi</b></a>${daCai()?'':N('caimay',ICO.may44,'Cài lên máy')}${PHAT?'':N('thu',ICO.cai,'Chế độ thử','data-v="mo"')}</div>${PHAT?`<p><small>Bản ${BANSO}</small></p>`:''}`,'rong34'); root.querySelectorAll('.am38 input').forEach(o=>{ const l=o.closest('.am38'), hu=l.dataset.am==='hu'; o.addEventListener('input',()=>{ const n=+o.value; if(hu) sndState().hu=n/100; else{ const h=huVol(); setVol(n/100); sndState().hu=h } mute=false; LUU.ban=true; l.classList.toggle('tat46',!n); l.querySelector('em').textContent=n||'Tắt'; nhacDat() }); if(hu) o.addEventListener('change',()=>S_('coin')) }) };
 VH.huongdan=()=>{ hopDong(true); hdMo(); if(mode!=='home') setMode('home') };
 function homeOpenNut(){ khoaVe(); if(HM.on) pickDock() }
 /* ---------- cài lên máy: Android có hộp cài sẵn, iPhone và iPad thì chỉ cách ---------- */
@@ -22448,8 +22573,8 @@ const quanCu=()=>{ if(!PHAT) return null; try{ const o=JSON.parse(localStorage.g
 function chaoCu(){ const o=quanCu(); let im=''; try{ im=petTo(safeDeep(o.pet),'happy') }catch(_){} hop(`<h3>Quán cũ của bạn vẫn còn đây</h3><div class="moi34">${im?`<img src="${im}" alt="">`:''}</div><p>${esc25(o.pet.name||'Bé')}, cấp ${Math.round(o.pet.level||1)}, ${Math.round(o.coin||0)} xu. Mang hết sang bản mới nhé? Quán cũ vẫn giữ nguyên.</p><div class="cuoi34"><button class="nut34 phu34" data-h="moihan">Chơi từ đầu</button><button class="nut34" data-h="mangsang">Mang sang</button></div>`,'rong34',null,true) }
 VH.mangsang=()=>{ const o=quanCu(); if(o) thayLuu(tuBanGoc(o)) }; VH.moihan=()=>{ hopDong(true); dkHoi() };
 /* chạy một lần lúc mở game */
-function heMo(co){ maQuan(); if(!co&&quanCu()){ nhacTai(); root.addEventListener('pointerup',()=>setTimeout(nhacDat,60)); return chaoCu() } nhacTai(); root.addEventListener('pointerup',()=>setTimeout(nhacDat,60)); S.moKhoa=S.moi?0:1; if(!S.thu&&S.dk!==DB.terms.v) dkHoi(); else if(hibState().on) nguVe(); }
-function heTick(){ quaTick(); if(!PHAT) hangTick(); moKiem(); khoaVe() }
+function heMo(co){ maQuan(); if(!co) S.banXem=BANSO; if(!co&&quanCu()){ nhacTai(); root.addEventListener('pointerup',()=>setTimeout(nhacDat,60)); return chaoCu() } nhacTai(); root.addEventListener('pointerup',()=>setTimeout(nhacDat,60)); S.moKhoa=S.moi?0:1; if(!S.thu&&S.dk!==DB.terms.v) dkHoi(); else if(hibState().on) nguVe(); }
+function heTick(){ quaTick(); if(coBang) hangTick(); moKiem(); khoaVe(); banXet(); luuNhac() }
 /* ==========================================================
    CỐT TRUYỆN VÀ DỊP ĐẶC BIỆT: thoại chạm để tiếp, tám chương, thẻ truyện của tháp, đoạn kết, thư cuối tuần,
    mốc 7/30/100/365 ngày, bảng tên, sự kiện mùa. Lời thoại, thưởng: của bản gốc.
@@ -22535,10 +22660,13 @@ ICO.hang39=v24(`<path d="M2 14h6.500v8H2zM15.500 16H22v6h-6.500z" fill="#c9d6de"
 const HX={ds:[],id:null,tt:'cho',xem:null,luc:0,gui:0,ma:''};
 const han39=(p,ms)=>Promise.race([p,new Promise((_,k)=>setTimeout(()=>k(new Error('lau')),ms))]);
 const MAY39={
+  /* bản phát hành: máy chủ Cloudflare. Bản mẫu trên claude.ai: kho dữ liệu của trang */
+  goi:(p,b)=>fetch(MAYCHU+p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{cache:'no-store'}).then(async r=>{ const o=await r.json().catch(()=>({})); if(!r.ok) throw new Error(o.loi||'mang'); return o }),
+  khoa(){ if(!/^[0-9a-f]{48}$/.test(S.khoaQuan||'')){ const b=crypto.getRandomValues(new Uint8Array(24)); S.khoaQuan=[...b].map(x=>x.toString(16).padStart(2,'0')).join(''); LUU.ban=true; luuGhi() } return {id:maQuan(),khoa:S.khoaQuan} },
   noi(){ if(!MAY39.p) MAY39.p=(async()=>{ const c=window.claude; if(!c||!c.use) return null; const db=await c.use('db'); if(!db) return null; const u=await c.use('user').catch(()=>null); return {db,id:u?await u.id().catch(()=>null):null} })().catch(()=>null); return MAY39.p },
-  async tai(){ const m=await MAY39.noi(); if(!m) return null; HX.id=m.id; const s=await m.db.collection('bxh').limit(300).get(); return s.docs.map(d=>sach39(d.id,d.data())).filter(Boolean) },
-  async gui(o){ const m=await MAY39.noi(); if(!m||!m.id) throw new Error('khong'); await m.db.doc('bxh/'+m.id).set(o) },
-  async bo(){ const m=await MAY39.noi(); if(m&&m.id) await m.db.doc('bxh/'+m.id).delete() }
+  async tai(){ if(MAYCHU){ HX.id=maQuan(); const r=await MAY39.goi('/bang?id='+HX.id); HX.hang=r.toi; return (r.ds||[]).map(d=>sach39(d.id,d)).filter(Boolean) } const m=await MAY39.noi(); if(!m) return null; HX.id=m.id; const s=await m.db.collection('bxh').limit(300).get(); return s.docs.map(d=>sach39(d.id,d.data())).filter(Boolean) },
+  async gui(o){ if(MAYCHU) return MAY39.goi('/gui',{...o,...MAY39.khoa()}); const m=await MAY39.noi(); if(!m||!m.id) throw new Error('khong'); await m.db.doc('bxh/'+m.id).set(o) },
+  async bo(){ if(MAYCHU) return MAY39.goi('/bo',MAY39.khoa()); const m=await MAY39.noi(); if(m&&m.id) await m.db.doc('bxh/'+m.id).delete() }
 };
 /* gói pet gọn; khi đọc về thì dựng lại từng trường, vì dữ liệu do máy người khác gửi */
 const DN39=['hue','sat','light','pattern','size','ear','tail'];
@@ -22560,24 +22688,33 @@ async function tai39(){
 }
 async function gui39(){ const o=minh39(), m=JSON.stringify(o); if(HX.ma!==m){ await han39(MAY39.gui(o),12000); HX.ma=m; HX.gui=Date.now() } HX.ds=HX.ds.filter(x=>x.id!==HX.id); HX.ds.push(sach39(HX.id,JSON.parse(m))) }
 const ve39=()=>{ if(SO.on&&SO.loai==='hang') soVe() };
-function hangTick(){ if(S.hang39&&HX.id&&!HX.ban&&!fighting&&Date.now()-HX.gui>300000&&HX.tt==='co'){ HX.gui=Date.now(); gui39().catch(()=>{}) } }
+function hangTick(){ if(MAYCHU) return tuGui(); if(S.hang39&&HX.id&&!HX.ban&&!fighting&&Date.now()-HX.gui>300000&&HX.tt==='co'){ HX.gui=Date.now(); gui39().catch(()=>{}) } }
+/* bản phát hành: hỏi một lần, đồng ý rồi thì điểm tự lên, 10 phút một lần và chỉ khi có thay đổi. Mất mạng thì để lần sau */
+function tuGui(){
+  if(fighting||S.dau||HX.ban) return; if(S.hang39==null&&!S.hoi39&&!khoaM('hang')&&ranh34()&&navigator.onLine!==false){ S.hoi39=1; LUU.ban=true; moi39(); return }
+  if(S.hang39&&Date.now()-HX.gui>600000&&navigator.onLine!==false){ HX.gui=Date.now(); HX.id=maQuan(); const o=minh39(), m=JSON.stringify(o); if(HX.ma!==m) han39(MAY39.gui(o),12000).then(()=>HX.ma=m).catch(()=>{}) }
+}
+function moi39(){ hop(`<h3>Bảng xếp hạng đã mở</h3><div class="to34">${ICO.hang39}</div><p>Quán <b>${esc25(shopState().name)}</b> có ${(S.achGot||[]).length} thành tựu, ${esc25(S.pet.name)} đạt sức ${minh39().luc}.</p><p><small>Lên bảng thì mọi người thấy tên quán, tên pet và điểm. Đừng dùng tên thật. Điểm tự cập nhật, rời bảng lúc nào cũng được.</small></p><div class="cuoi34"><button class="nut34 phu34" data-h="tenquan">Đổi tên quán</button><button class="nut34 phu34" data-h="dong">Để sau</button><button class="nut34" data-h="lenbang">Lên bảng</button></div>`,'rong34',()=>{}) }
+VH.lenbang=()=>{ hopDong(true); S.hang39=1; HX.gui=0; HX.ma=''; LUU.ban=true; S_('levelup'); setMode('hang') };
 /* ---------- hai trang: danh sách bên trái, quán đang xem bên phải ---------- */
 const anh39=p=>{ const k='h39'+p.id+p.stage+p.form+p.traits.join('')+Object.values(p.dna).slice(0,7).join('_'); return anhSo[k]||(anhSo[k]=svgImg(petSVG(p,'happy','hx',{}),300,300)) };
 TABSO.hang=[['luc','swords','Lực chiến'],['tich','cup','Thành tựu']];
 function trang39(k){
   const ta={...sach39('toi',minh39()),toi:1}, vao=!!(S.hang39&&HX.id), diem=x=>k==='luc'?x.luc:x.tt, L=HX.ds.map(x=>x.id===HX.id?{...x,toi:1}:x).sort((a,b)=>diem(b)-diem(a)||b.tang-a.tang||(a.id<b.id?-1:1)), i0=L.findIndex(x=>x.toi), s=L.find(x=>x.id===HX.xem)||(i0>=0?L[i0]:L[0])||ta;
-  const H=(x,i)=>`<button data-so="hang" data-v="${esc25(x.id)}" class="h39 ${x===s?'on':''} ${x.toi?'toi39':''}"><i class="b39 n${i<3?i+1:0}">${i<0?'?':i+1}</i><img src="${anh39(x.pets[0])}" alt=""><span><b>${esc25(x.ten)}</b><small>${esc25(x.pets[0].name)}${x.thu?' · bản thử':''}</small></span><em>${ICO[k==='luc'?'swords':'cup']}${diem(x)}</em></button>`;
-  const loi={cho:'Đang mở bảng...',khong:'Chưa nối được bảng chung. Đăng nhập rồi mở lại game để xem các quán khác.',loi:'Mạng đang chậm, chưa tải được bảng.',co:'Chưa có quán nào. Vào bảng đầu tiên nhé.'}[HX.tt];
+  /* trùng tên quán thì thêm 4 ký tự mã quán để phân biệt */
+  const dem={}; for(const x of L){ const n=x.ten.toLowerCase(); dem[n]=(dem[n]||0)+1 } const tenQ=x=>esc25(x.ten)+(dem[x.ten.toLowerCase()]>1&&!(x.id==='toi')?` <u>#${esc25(x.id.slice(0,4).toUpperCase())}</u>`:'');
+  const H=(x,i)=>`<button data-so="hang" data-v="${esc25(x.id)}" class="h39 ${x===s?'on':''} ${x.toi?'toi39':''}"><i class="b39 n${i<3?i+1:0}">${i<0?HX.hang&&vao?HX.hang[k==='luc'?'luc':'tt']:'?':i+1}</i><img src="${anh39(x.pets[0])}" alt=""><span>${k==='luc'?`<b>${esc25(x.pets[0].name)}</b><small>${/^quán /i.test(x.ten)?'':'quán '}${tenQ(x)}`:`<b>${tenQ(x)}</b><small>${x.tang?'qua tầng '+x.tang:'chưa leo tháp'}`}${x.thu?' · bản thử':''}</small></span><em>${ICO[k==='luc'?'swords':'cup']}${diem(x)}</em></button>`;
+  const loi={cho:'Đang mở bảng...',khong:MAYCHU?'Chưa nối được bảng chung.':'Chưa nối được bảng chung. Đăng nhập rồi mở lại game để xem các quán khác.',loi:'Mạng đang chậm, chưa tải được bảng.',co:'Chưa có quán nào. Vào bảng đầu tiên nhé.'}[HX.tt];
   const nut=HX.tt==='co'&&HX.id?(vao?`<button class="nhan26 dem" data-so="hangbo">Rời bảng</button>`:`<button class="nhan26 lon" data-so="hangvao">${ICO.hang39}Tham gia</button>`):HX.tt==='loi'?`<button class="nhan26" data-so="hangtai">Thử lại</button>`:'';
   const p=s.pets[0], phu=s.pets.slice(1);
   return [`<div class="ds39">${L.length?L.slice(0,100).map(H).join(''):`<p class="ghi26">${loi}</p>`}${i0<0||i0>99?H(ta,i0):''}</div><div class="cuoi27 ch39">${nut}</div>${vao||!nut?'':'<p class="ghi26">Mọi người sẽ thấy tên quán, pet và điểm của bạn.</p>'}`,
-   `<h3>${esc25(s.ten)}</h3><div class="to26 to39"><img src="${anh39(p)}" alt="">${phu.map((q,i)=>`<img class="phu39 p${i}" src="${anh39(q)}" alt="${esc25(q.name)}">`).join('')}</div><h3>${esc25(p.name)}${huyF(p)}</h3><p>${esc25(formName(p))}, cấp ${p.level}</p><div class="cs39">${STATK.map(c=>`<span><i>${viet(STN[c])}</i><b>${p.cs[c]}</b></span>`).join('')}</div><div class="so39"><span>${ICO.swords}<b>${s.luc}</b></span><span>${ICO.cup}<b>${s.tt}/${TT39}</b></span><span>${ICO.tower}<b>${s.tang}</b></span></div>`];
+   `<h3>${tenQ(s)}</h3><div class="to26 to39"><img src="${anh39(p)}" alt="">${phu.map((q,i)=>`<img class="phu39 p${i}" src="${anh39(q)}" alt="${esc25(q.name)}">`).join('')}</div><h3>${esc25(p.name)}${huyF(p)}</h3><p>${esc25(formName(p))}, cấp ${p.level}</p><div class="cs39">${STATK.map(c=>`<span><i>${viet(STN[c])}</i><b>${p.cs[c]}</b></span>`).join('')}</div><div class="so39"><span>${ICO.swords}<b>${s.luc}</b></span><span>${ICO.cup}<b>${s.tt}/${TT39}</b></span><span>${ICO.tower}<b>${s.tang}</b></span></div>`];
 }
 TRANG.luc=()=>trang39('luc'); TRANG.tich=()=>trang39('tich');
 function hangBam(b){
   const {so:k,v}=b.dataset; if(k==='hang'){ HX.xem=v; S_('tap') }
   else if(k==='hangtai'){ S_('tap'); tai39() }
-  else if(k==='hangvao'){ if(HX.ban) return true; S_('tap'); HX.ban=true; (async()=>{ try{ HX.ma=''; await gui39(); S.hang39=1; LUU.ban=true; S_('levelup') }catch(e){ bao34(ICO.o_khoa,e&&e.message==='lau'?'Mạng chậm, thử lại sau':'Tài khoản này chỉ xem được bảng',1) } HX.ban=false; ve39() })(); return true }
+  else if(k==='hangvao'){ if(HX.ban) return true; S_('tap'); HX.ban=true; (async()=>{ try{ HX.ma=''; await gui39(); S.hang39=1; LUU.ban=true; S_('levelup') }catch(e){ bao34(ICO.o_khoa,e&&e.message==='lau'||MAYCHU?'Chưa gửi được, thử lại sau':'Tài khoản này chỉ xem được bảng',1) } HX.ban=false; ve39() })(); return true }
   else if(k==='hangbo'){ if(HX.ban) return true; S_('nav'); HX.ban=true; (async()=>{ try{ await han39(MAY39.bo(),12000); S.hang39=0; HX.ma=''; HX.ds=HX.ds.filter(x=>x.id!==HX.id); LUU.ban=true }catch(_){ bao34(null,'Chưa rời được, thử lại sau',1) } HX.ban=false; ve39() })(); return true }
   else return false; soVe(); return true;
 }
@@ -22965,6 +23102,50 @@ function quaTick(){ if(!DB.plates.includes(bien44)&&((plateState().owned||[]).in
 /* hai cửa sổ cùng mở: cửa sổ cũ dừng lưu, không ghi đè lên cửa sổ mới */
 staleShow=()=>{ hop(`<h3>Quán đang mở ở cửa sổ khác</h3><p>Cửa sổ này đã dừng lưu để không ghi đè lên bên kia.</p><div class="cuoi34"><button class="nut34" data-h="choiday">Chơi ở đây</button></div>`,'',null,true) };
 VH.choiday=()=>{ LUU.xoa=true; location.reload() };
+/* ==========================================================
+   CHẠM VÀO BÉ: hiện đặc điểm ngoại hình và gen (Bạch tạng, Hắc thể, Tai to...) kèm lời giải thích.
+   Gen đột biến chỉ nói mơ hồ (lời ở tienhoa25.js), không nhắc nhánh bí ẩn.
+   ========================================================== */
+const LOAI48={look:['anh32','Ngoại hình'],stat:['cs_atk','Chỉ số'],care:['khoe','Chăm sóc'],rare:['gen','Quý hiếm']}, CS48={hp:'Máu',atk:'Công',def:'Thủ',spd:'Tốc độ',int:'Trí lực',luck:'May mắn'};
+const dac48=p=>(p.traits||[]).map(t=>DB.traitById[t]).filter(Boolean);
+const chip48=p=>`<p class="tt35">${dac48(p).map(t=>`<button data-be="${esc25(p.id)}" aria-label="${t.name}, xem giải thích">${t.name}</button>`).join('')}</p>`;
+const loi48=t=>{ const l=viet(t.desc).replace(/Bond/g,'Gắn bó').replace(/LUCK/g,'May mắn').replace(/1 trait/g,'một đặc điểm').replace(/(\d+)h–(\d+)h/,'Từ $1 giờ đến $2 giờ'); const m=t.kind==='look'&&t.mod?Object.entries(t.mod).map(([k,v])=>`${CS48[k]} ${v>1?'+':'-'}${Math.round(Math.abs(v-1)*100)}%`).join(', '):''; return l+(m?` ${m}.`:'') };
+function beXem(p){
+  const L=dac48(p), T=(DB.stages.find(s=>s.id===p.stage)||{}).name||'', goc=p.spirit||p.model; S_('tap'); if(p===S.pet&&HM.on) hearts(U.A);
+  hop(`<div class="be48"><div class="hinh48"><img src="${petTo(p,'happy')}" alt=""><h3>${esc25(p.name)}</h3><p>${DB.species[p.species]?DB.species[p.species].name:''}, ${T.toLowerCase()}, cấp ${p.level||1}</p><p>${(DB.rarityById[p.rarity]||{}).name||''}${!goc&&DB.persById[p.pers]?', '+DB.persById[p.pers].name.toLowerCase():''}</p></div>
+   <div class="ds48"><b>Đặc điểm riêng</b>${L.length?L.map(t=>`<div><i>${ICO[LOAI48[t.kind][0]]}</i><span><b>${t.name}</b><small>${LOAI48[t.kind][1]}</small><em>${loi48(t)}</em></span></div>`).join(''):'<p>Bé chưa có đặc điểm riêng. Các bé nở từ trứng hoặc ghép đôi có thể mang màu lạ, tai to, đuôi đôi.</p>'}</div></div><div class="cuoi34">${p===S.pet&&HM.on?'<button class="nut34" data-h="the48">Xem thẻ của bé</button>':'<button class="nut34" data-h="dong">Đóng</button>'}</div>`,'rong34');
+}
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#b25 [data-be]'); if(!b) return; e.stopPropagation(); e.preventDefault(); const p=[S.pet,...nhaPet()].find(x=>String(x.id)===b.dataset.be); if(p) beXem(p) },true);
+VH.the48=()=>{ hopDong(true); VH.the() };
+/* chạm trúng thân bé: lấy phần giữa người, chừa hai bên để vẫn chạm được đồ phía sau */
+function chamBe(x,y){ const u=U.A, b=u.base.getBoundingClientRect(); if(!b.width||!u.pet) return false; const cx=b.left+b.width/2, d=u.sh.getBoundingClientRect(), y1=d.top+d.height/2, h=(u.h||100)*b.width/BOX; return Math.abs(x-cx)<b.width*.2&&y<y1&&y>y1-h*1.02 }
+/* ==========================================================
+   CÓ GÌ MỚI: vào game lần đầu sau mỗi bản cập nhật thì hiện một lần; xem lại trong Cài đặt.
+   RA BẢN MỚI: tăng BANSO ở luu25.js, thêm một mục vào đầu BAN46. Ba nhóm: moi (tính năng), sk (sự kiện), sua (sửa lỗi).
+   KHÔNG viết vào đây những thứ để người chơi tự khám phá: nhánh bí ẩn, món bí mật, khách đêm mưa, manh mối.
+   ========================================================== */
+const BE49=(q=>{ Object.assign(q.dna,{hue:46,sat:84,light:58,pattern:1,size:1.1,ear:1,tail:2}); q.stage='adult'; q.traits=[]; return q })(makePet({species:'citrus',rarity:'common'}));
+const BAN46=[
+  {v:'2.1.0',ngay:'2027-01',
+   moi:[[goiHat('orange'),'Vườn dễ trồng hơn: ô đang mở nằm phía trước, ô chờ mở nằm phía sau. Gói hạt ghi sẵn số giờ lớn.'],
+        [ICO.gio,'Chạm vào cây đang lớn để xem còn bao lâu thì chín.'],
+        [ICO.chan,'Chạm vào bé để xem đặc điểm riêng: bạch tạng, hắc thể, đuôi đôi và lời giải thích.'],
+        [petSVG(BE49,'happy','ban49'),'Mỗi bé một hoa văn, dáng tai, dáng đuôi riêng. Bé bạn đang nuôi cũng có nét riêng của mình.'],
+        [ICO.gop49,'Nút Góp ý, báo lỗi trong Cài đặt mở nhóm Zalo của game. Chơi vài ngày sẽ có lời nhắc sao lưu.'],
+        [ICO.loa38,'Chỉnh riêng nhạc nền và âm hiệu ứng, kéo hết về trái là tắt.'],
+        [ICO.luot34,'Vẽ lại hạt giống, hạt kinh nghiệm, vé, xu, thuốc, hộp quà, đồ nghề và thời trang.'],
+        ...(MAYCHU?[[ICO.hang39,'Bảng xếp hạng giữa các quán: quán nhiều thành tựu nhất và pet khỏe nhất.']]:[])],
+   sk:[], sua:['Thanh chọn hạt không còn che tên bé và luống đất.']},
+  {v:'2.0.0',ngay:'2026-12',
+   moi:[[ICO.home,'Bản 2.5D đầu tiên: tám phòng, vườn sau, phiêu lưu sáu vùng, tháp 110 tầng.'],[eggSVG('ancient'),'Tự chọn trứng muốn ấp. Thuốc ủ ấm chỉ tác dụng lên quả được chọn.']],sk:[],sua:[]}
+];
+const nhom46=(ic,t,L,f)=>L&&L.length?`<h4>${ic}${t}</h4><ul>${L.map(f).join('')}</ul>`:'', ban46=b=>nhom46(ICO.star,'Mới',b.moi,x=>`<li><i>${x[0]}</i><span>${x[1]}</span></li>`)+nhom46(ICO.tuoi34,'Sự kiện',b.sk,x=>`<li><i>${x[0]}</i><span>${x[1]}</span></li>`)+nhom46(ICO.sua36,'Đã sửa',b.sua,x=>`<li class="cham46"><span>${x}</span></li>`);
+function banVe(het){ const L=het?BAN46:BAN46.slice(0,1); hop(`<h3>Có gì mới</h3><div class="ban46">${L.map(b=>`<p class="so46">Bản ${b.v}</p>${ban46(b)}`).join('')}</div><div class="cuoi34">${het||BAN46.length<2?'':'<button class="nut34 phu34" data-h="bancu">Các bản trước</button>'}<button class="nut34" data-h="dong">Vào chơi</button></div>`,'rong34') }
+VH.banmoi=()=>{ S_('tap'); banVe() }; VH.bancu=()=>{ S_('tap'); banVe(true) };
+function banXet(){ if(S.banXem===BANSO||fighting||S.dau||!ranh34()) return; S.banXem=BANSO; LUU.ban=true; S_('levelup'); banVe() }
+/* đang chơi mà bản mới tải xong: mời mở lại, không tự tải lại trang */
+if(PHAT&&navigator.serviceWorker&&navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange',async()=>{ if(LUU.moi46) return; /* trang đang mở đã là bản mới thì thôi */ try{ const t=await (await fetch('sw.js',{cache:'no-store'})).text(); if((t.match(/VER='([\d.]+)-/)||[])[1]===BANSO) return }catch(_){ return } LUU.moi46=1; XEP.push(()=>hop(`<h3>Có bản cập nhật</h3><div class="to34">${ICO.nhap38}</div><p>Mở lại game để dùng bản mới. Quán và các bé giữ nguyên.</p><div class="cuoi34"><button class="nut34 phu34" data-h="dong">Để sau</button><button class="nut34" data-h="molai46">Mở lại</button></div>`)) });
+VH.molai46=()=>{ luuGhi(); location.reload() };
 
 /* ---------- pet: giữ nét vẽ gốc, thêm khối ---------- */
 function petSVG(p,mood,tag,o){
@@ -23278,7 +23459,7 @@ function mountUI(){
       <div class="plate b" data-t=""><div class="face25"></div><div><div class="bar25"><i class="gh25"></i><i class="h"></i></div><div class="suc25"><i></i></div><div class="bufs"></div></div></div>
       <div class="ctl"><button data-a="spd" aria-label="Tốc độ">${ICO.s1}</button><button data-a="skip" aria-label="Bỏ qua trận">${ICO.skip}</button><button data-a="day" aria-label="Đổi giờ trong ngày">${ICO.day}</button><button data-h="cai" aria-label="Cài đặt">${ICO.cai}</button><button data-a="hoi" aria-label="Xem hướng dẫn">${ICO.hoi}</button></div>
       <div class="gau"></div><div class="sign" data-t=""></div><div class="ttl"></div><div class="loot"></div>
-      <div class="modes">${nutNgan('modes',ICO.home)}${[['home','home','Nhà'],['quick','swords','Đấu nhanh'],['boss','crown','Đánh boss'],['tower','tower','Leo tháp'],['adv','map','Phiêu lưu'],['egg','egg','Lò ấp'],['evo','evo','Tiến hoá'],['hang','hang39','Bảng xếp hạng']].filter(m=>!PHAT||m[0]!=='hang').map(m=>`<button data-m="${m[0]}" aria-label="${m[2]}">${ICO[m[1]]}</button>`).join('')}</div><div class="side"></div>
+      <div class="modes">${nutNgan('modes',ICO.home)}${[['home','home','Nhà'],['quick','swords','Đấu nhanh'],['boss','crown','Đánh boss'],['tower','tower','Leo tháp'],['adv','map','Phiêu lưu'],['egg','egg','Lò ấp'],['evo','evo','Tiến hoá'],['hang','hang39','Bảng xếp hạng']].filter(m=>coBang||m[0]!=='hang').map(m=>`<button data-m="${m[0]}" aria-label="${m[2]}">${ICO[m[1]]}</button>`).join('')}</div><div class="side"></div>
       <div class="dk rooms off"></div><div class="dk pick25"></div><div class="dk fight off"></div></div><div class="so25"></div><div class="lt31"></div><div class="tren31"></div><div class="fade"></div>`;
   document.body.append(root); stage=$q('.st25'); hud=$q('.hud'); cams=[...root.querySelectorAll('.cam3')]; [world1,world2]=[...root.querySelectorAll('.w25')]; [bk,fx]=[...root.querySelectorAll('canvas.fx')]; twc=$q('canvas.tw').getContext('2d'); bkc=bk.getContext('2d'); fxc=fx.getContext('2d'); dimEl=$q('.dim25'); flashEl=$q('.flash'); ambEl=$q('.amb25'); sunEl=$q('.sun'); duskEl=$q('.dusk25'); nightEl=$q('.night25'); nearEl=$q('.near25');
   $q('.sun').style.cssText='position:absolute;left:0;top:0;width:150px;height:150px;border-radius:50%;background:radial-gradient(closest-side,#fffbe0 32%,rgba(255,236,160,.75) 36%,rgba(255,226,150,.25) 65%,transparent)';
@@ -23372,7 +23553,7 @@ function touch(){
     if(BA.on){ const k=q.t&&q.t.dataset.h; if(k&&k.startsWith('khach')) chonKhach(+k.slice(5)); else if(k&&k.startsWith('q36:')) quanCham(k.slice(4)); return } if(TD.on){ const k=q.t&&q.t.dataset.h; if(k) doiBam(k); return } if(PD.on){ const k=q.t&&q.t.dataset.h; if(k&&k.startsWith('o:')&&!PD.busy) oBam(k); return }
     if(AD.map){ const h=AD.hits.filter(h=>Math.hypot(h.x-p.x,h.y-p.y)<h.r).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0]; if(h) mapTap(h.i); return } if(AD.on){ roadTap(q.t&&q.t.dataset.h,p); return }
     if(EG.on){ eggTap(q.t&&q.t.dataset.h); return } if(EV25.on){ const k=q.t&&q.t.dataset.h; if(k&&k.startsWith('cry')) evoSel(+k.slice(3)); return }
-    if(!HM.on||HM.busy) return; const k=q.t&&q.t.dataset.h; if(k==='act'){ const r=zoneIx(+q.t.style.transform.match(/translate3d\(([-\d.]+)/)[1]+60); HM.z=r; homeDock(); doRoom(r) } else if(k&&k.startsWith('plot')) plotTap(+k.slice(4)); else if(k&&k.startsWith('q36:')) quanCham(k.slice(4)); else if(k&&k.startsWith('noi:')) noiCham(k.slice(4)); else if(k) enter(k); else { const f=floorAt(p.x,p.y); if(f.z>ZB&&f.z<ZF+200){ HM.pick=null; homeDock(); ring(f.x,Math.min(130,Math.max(30,f.z)),'#fff3cf',40,360,6); walk(f.x,f.z) } } });
+    if(!HM.on||HM.busy) return; if(HM.pick==null&&chamBe(e.clientX,e.clientY)) return beXem(S.pet); const k=q.t&&q.t.dataset.h; if(k==='act'){ const r=zoneIx(+q.t.style.transform.match(/translate3d\(([-\d.]+)/)[1]+60); HM.z=r; homeDock(); doRoom(r) } else if(k&&k.startsWith('plot')) plotTap(+k.slice(4)); else if(k&&k.startsWith('q36:')) quanCham(k.slice(4)); else if(k&&k.startsWith('noi:')) noiCham(k.slice(4)); else if(k) enter(k); else { const f=floorAt(p.x,p.y); if(f.z>ZB&&f.z<ZF+200){ HM.pick=null; homeDock(); ring(f.x,Math.min(130,Math.max(30,f.z)),'#fff3cf',40,360,6); walk(f.x,f.z) } } });
 }
 async function enter(m){ HM.busy=true; await walk({tower:120,boss:335,quick:530,adv:618,egg:5*RW+400,evo:6*RW+410}[m],40); await tw(U.A,{z:-60,y:-40},200); await fade(1); HM.busy=false; HM.z=zoneIx(U.A.x); setMode(m); fade(0) }
 const B={

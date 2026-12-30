@@ -77,7 +77,7 @@ function troiVe(){
 }
 /* ---------- mục 44: tên quán ---------- */
 VH.tenquan=()=>{ hop(`<h3>Tên quán của bạn</h3><input class="nhap34" maxlength="20" value="${esc25(shopState().name)}" aria-label="Tên quán"><div class="cuoi34"><button class="nut34" data-h="luuquan">Lưu</button></div>`); const i=$q('.nhap34'); i.focus(); i.select() };
-VH.luuquan=()=>{ const v=$q('.nhap34').value.trim().slice(0,20); if(!v){ lac34($q('.nhap34')); return } shopState().name=v; LUU.ban=true; S_('levelup'); hopDong(true); if(SO.on) soVe() };
+VH.luuquan=()=>{ const v=$q('.nhap34').value.trim().slice(0,20); if(!v){ lac34($q('.nhap34')); return } shopState().name=v; LUU.ban=true; S_('levelup'); hopDong(true); if(SO.on) soVe(); else if(PHAT&&MAYCHU&&S.hoi39&&S.hang39==null) moi39() };
 { const n0=TRANG.nv; TRANG.nv=()=>{ const L=n0(); L[0]=`<button class="bienq36" data-h="tenquan" aria-label="Đổi tên quán"><b>${esc25(shopState().name)}</b>${ICO.but36}</button>`+L[0]; return L } }
 const quanCham=k=>VH[k]&&VH[k]();
 function tiemTick(){ troiVe() }

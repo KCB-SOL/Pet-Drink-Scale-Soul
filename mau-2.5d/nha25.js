@@ -3,6 +3,7 @@
    Pet đi bộ giữa các khu; mỗi khu có một việc; Vườn sau trồng cây thật theo gardenState().
    ========================================================== */
 const RW=640, WH=330, ZB=-300, ZF=170, DEP=ZF-ZB, NZ=ZONES.length, F0=()=>-TRAY;
+const LUONG=70; /* chiều cao luống sau của vườn */
 const HM={on:false,z:1,busy:false,tx:0,pick:null,plots:[],zoom:0};
 const XC=i=>(i+.5)*RW;
 Object.assign(ICO,{
@@ -83,17 +84,35 @@ const FURN={
     blob(x+110,-150,210,90); box3(x+30,-130,170,90,70,['none','#59606a','#3f4650'],V(170,90,bx(0,0,170,90,6,'#6d7680')+times(2,r=>bx(8,30+r*40,154,7,0,'#3f4650')+times(3,i=>`<g transform="translate(${14+i*50} ${10+r*40})">${bx(12,8,18,6,0,'#cfd6dc')}${bx(0,0,12,22,4,['#ffc93c','#5fc7b0','#ff7a6a'][i])}${bx(30,0,12,22,4,['#ffc93c','#5fc7b0','#ff7a6a'][i])}</g>`))));
     blob(x+540,-90,170,80); bill(V(170,150,bx(14,60,12,90,3,'#59606a')+bx(144,60,12,90,3,'#59606a')+bx(0,58,170,8,4,'#cfd6dc')+times(2,i=>el_(18+i*134,62,16,44,'#3f4650')+el_(18+i*134,62,9,28,'#e8483f'))),170,150,x+530,-110);
     blob(x+520,74,120,54); hot(bill(gemSVG({id:'nha',col:'#a07af0',d:'M12 4l6 7h-3.500v6h-5v-6H6z'},.8),84,160,x+520,74),'evo') },
+  /* bốn ô mở sẵn ở hàng trước cho dễ chạm; bốn ô mở thêm nằm phía sau, trên luống cao */
   garden(x){ for(let i=0;i<13;i++) bill(V(50,86,`<path d="M12 86V18l13-16 13 16v68z" fill="${i%2?'#e0b070':'#d9a460'}"/><path d="M25 2l13 16v68H28z" fill="#b57c40"/>`),50,86,x+25+i*49,ZB+16); bill(V(640,12,bx(0,0,640,11,3,'#a8713f')),640,12,x+320,ZB+18,46);
-    HM.plots=[]; for(let i=0;i<8;i++){ const px=x+58+(i%4)*136, z=i<4?-150:-20, f=hot(box3(px,z,116,24,92,['linear-gradient(#b57c40,#8a5a2c)','#5c3420','#8a5a2c']),'plot'+i), t=f.previousSibling; t.style.background='repeating-linear-gradient(0deg,#6b3d24 0 12px,#54301c 12px 18px)'; t.style.boxShadow='inset 0 0 0 7px #b57c40'; hot(t,'plot'+i);
-      HM.plots.push({x:px+58,z:z-34,el:hot(bill('',130,170,px+58,z-34,20,'pln'),'plot'+i),k:''}) }
+    HM.plots=[]; for(let i=0;i<8;i++){ const px=x+58+(i%4)*136, sau=i>3, z=sau?-150:-16, f=hot(box3(px,z,116,sau?LUONG:24,92,['linear-gradient(#b57c40,#8a5a2c)','#5c3420','#8a5a2c']),'plot'+i), t=f.previousSibling; t.style.background='repeating-linear-gradient(0deg,#6b3d24 0 12px,#54301c 12px 18px)'; t.style.boxShadow='inset 0 0 0 7px #b57c40'; hot(t,'plot'+i);
+      HM.plots.push({x:px+58,z:z-34,cao:sau?LUONG-24:0,el:hot(bill('',130,170,px+58,z-34,sau?LUONG-4:20,'pln'),'plot'+i),k:''}) }
     blob(x+604,-120,80,40); bill(V(70,90,bx(6,10,58,78,12,'#a8713f')+times(2,i=>bx(4,26+i*36,62,7,2,'#59606a'))+el_(35,12,29,8,'#6fc8ee')),66,86,x+606,-150) }
 };
 /* ---------- cây trong vườn: 4 nấc lớn, quả đúng loại hạt ---------- */
 const CROP={arabica:['#d9362c','#3f8a42'],robusta:['#a8402a','#356f3a'],green:['#b7e36a','#4f9a3c'],oolong:['#8fb84c','#3f7d3a'],cacao:['#c9782c','#3a7d42'],lemon:['#ffe23c','#55a040'],orange:['#ff9427','#43903a'],berry:['#f0324f','#4a9a4c'],mint:['#8ff0b8','#3fb070'],ginger:['#e8c070','#6fa848'],
   bo:['#5f8a34','#3a7a42'],saurieng:['#b8b04a','#4a8a3c'],dao:['#ff9a8a','#5a9a4c'],hong:['#ff7a2a','#4a8a42'],shan:['#dff0c0','#3f7a4a'],dua:['#9ac45a','#2f8a4c'],xoai:['#ffc02e','#3a8548'],buoi:['#e0e070','#4a9444'],atiso:['#a88ad0','#6aa88a']};
+/* mầm non: hạt nứt vỏ trên ụ đất, rồi thân vươn lên với hai lá mầm */
+function mamSVG(id,p,lf){
+  const vo=HATVO[id]||'#a86a3a', h=10+p*1.1, r=.55+p/52;
+  return el_(65,160,32,9,'#3f2114')+el_(63,157,27,8,'#6b3d24')+el_(54,155,8,3,'#8a5636')+
+   `<path d="M65 154q-3-${h*.6} 0-${h}" stroke="#8fce5a" stroke-width="6" fill="none" stroke-linecap="round"/>`+
+   `<g transform="translate(65 ${155-h}) scale(${r})"><path d="M0 2C-8-16-26-20-36-12-32 6-14 10 0 2z" fill="${lf}"/><path d="M0 2C6-20 26-28 38-18 34 2 16 10 0 2z" fill="${lf}"/><path d="M0 2C6-20 26-28 38-18 24-18 10-10 0 2zM0 2C-8-16-26-20-36-12-24-12-10-8 0 2z" fill="#fff" opacity=".28"/><path d="M0 2q3-9 1-17-7 7-1 17z" fill="#b8e87a"/></g>`+
+   (p<20?`<g transform="translate(78 153) rotate(24)">${el_(0,0,11,8,vo)}${el_(-3,-3,4,2,'#fff','opacity=".45"')}<path d="M-9 1q9 5 18-1" stroke="#0004" stroke-width="2" fill="none"/></g>`:'');
+}
+const HATVO={arabica:'#d9a45a',robusta:'#8a5230',green:'#7a5a34',oolong:'#7a5a34',shan:'#7a5a34',cacao:'#8a3f22',lemon:'#efe0a8',orange:'#f0dfb4',buoi:'#f0dfb4',berry:'#e0b040',mint:'#4a3a2a',ginger:'#e2b765',bo:'#a8683a',saurieng:'#d8b070',dao:'#b8683a',hong:'#6a3a1c',dua:'#8a5230',xoai:'#e8c884',atiso:'#8a7a5a'};
+/* gói hạt giống: túi giấy cùng màu với loại cây, hình nông sản ở giữa, mầm nhú trên miệng túi */
+const GOIHAT={};
+function goiHat(id){
+  if(GOIHAT[id]) return GOIHAT[id]; const [fc,lf]=CROP[id]||['#ffd24a','#4a9a5c'], O='stroke="#5a2c18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"', q=veNL(id).replace('<svg ','<svg x="13" y="20" width="22" height="22" ');
+  return GOIHAT[id]=`<svg viewBox="0 0 48 48"><path d="M24 12V8" ${O} fill="none"/><path d="M24 9Q15 10 13 2q10-1 11 7zM24 9q8 1 11-6-9-2-11 6z" fill="#7ec95a" ${O}/><path d="M9 12h30l1.500 31q-16.500 4-33 0z" fill="${lf}" ${O}/><path d="M33.500 17h5.700l1.300 26q-3 .8-6 1.300z" fill="#000" opacity=".14"/><path d="M8 11.500l3-2.500 3 2.500 3.300-2.500 3.300 2.500L24 9l3.400 2.500L30.700 9l3.300 2.500L37 9l3 2.500V17H8z" fill="${fc}" ${O}/><circle cx="24" cy="31" r="12.500" fill="#fffbe9" ${O}/>${q}</svg>`;
+}
+/* thời gian còn lại của cây, tính theo giờ thật */
+const conCay=st=>{ const m=Math.max(1,Math.ceil((st.left||0)*60)), h=Math.floor(m/60); return h?h+' giờ'+(m%60?' '+m%60+' phút':''):m+' phút' };
 function plantSVG(id,p){
   const [fc,lf]=CROP[id]||['#ffd24a','#4a9a5c'], n=p>=100?3:p>62?2:p>26?1:0, tea=id==='green'||id==='oolong'||id==='mint'||id==='shan', k=.7+.3*((p%37)/37); let s='';
-  if(n===0) s=`<g transform="translate(65 160) scale(${.8+p/40})"><path d="M0 0v-22" stroke="${lf}" stroke-width="5"/><path d="M0-18q-18-2-20-16 18-2 20 16zM0-20q2-16 20-16 0 16-20 16z" fill="${lf}"/></g>`;
+  if(n===0) s=mamSVG(id,p,lf);
   else { const h=[0,54,88,100][n], L=(x,y,r,c)=>el_(x,y,r,r*.82,c); s=`<path d="M65 162Q61 ${162-h*.5} 65 ${162-h*.7}" stroke="#7a4a2c" stroke-width="${5+n*2}" fill="none"/>`;
     const pts=[[0,0,1],[-.55,.22,.8],[.55,.24,.8],[-.3,-.42,.72],[.32,-.4,.72],[0,-.72,.55]], q=[0,17,28,34][n]; pts.forEach(a=>s+=L(65+a[0]*q*1.6,162-h*.72+a[1]*q*1.500,q*a[2],lf)); pts.forEach(a=>s+=L(68+a[0]*q*1.500,157-h*.72+a[1]*q*1.500,q*a[2]*.62,'#fff" opacity=".16'));
     if(n===2) [[-20,4],[16,-12],[2,18],[-6,-28],[28,14]].forEach(a=>s+=times(5,i=>el_(65+a[0]+Math.cos(i*1.257)*5,162-h*.72+a[1]+Math.sin(i*1.257)*5,4,4,id==='cacao'?'#ffb0c8':'#fff'))+el_(65+a[0],162-h*.72+a[1],3,3,'#ffd24a'));
@@ -103,7 +122,7 @@ function plantSVG(id,p){
 function gardenPaint(){
   HM.plots.forEach((q,i)=>{ const st=plotState(i), n=st.kind==='growing'?Math.floor(st.pct/6):0, k=st.kind+(st.seed||'')+n+(HM.pick===i?'p':''); if(k===q.k) return; const was=q.k; q.k=k;
     q.el.innerHTML=st.kind==='locked'?V(130,170,`<g transform="translate(40 96)">${bx(4,22,42,36,7,'#ffc93c','stroke="#8a5a14" stroke-width="3"')}<path d="M13 22v-8a12 12 0 0124 0v8" fill="none" stroke="#8a9aa8" stroke-width="6"/>${el_(25,38,5,5,'#8a5a14')}</g>`):st.kind==='empty'?V(130,170,`<g opacity="${HM.pick===i?1:.6}">${el_(65,146,17,17,HM.pick===i?'#ffd24a':'#fff3dc')}<path d="M65 137v18M56 146h18" stroke="#5a2c18" stroke-width="5" stroke-linecap="round"/></g>`):plantSVG(st.seed,st.pct);
-    q.el.classList.toggle('ripe',st.kind==='ready'); if(was&&st.kind==='ready'&&HM.on&&HM.z===NZ-1){ for(let j=0;j<6;j++) add({img:pic('star'),x:q.x+rnd(-40,40),y:-60-rnd(0,90),z:q.z+20,vy:-40,s:20,life:700}); S_('mem') } });
+    q.el.classList.toggle('ripe',st.kind==='ready'); if(was&&st.kind==='ready'&&HM.on&&HM.z===NZ-1){ for(let j=0;j<6;j++) add({img:pic('star'),x:q.x+rnd(-40,40),y:-60-q.cao-rnd(0,90),z:q.z+20,vy:-40,s:20,life:700}); S_('mem') } });
 }
 /* ---------- dựng cả dải ---------- */
 function homeScene(){
@@ -148,20 +167,21 @@ async function doRoom(i){
   } finally{ HM.busy=false; if(HM.on&&!BA.on){ await sleep(300); face(u,'ok'); Object.assign(u,{rot:0}) } }
 }
 const hearts=u=>{ for(let i=0;i<6;i++) add({img:pic('heart'),x:u.x+rnd(-46,46),y:-TRAY-u.h*rnd(.5,1),z:u.z+20,vy:-rnd(60,110),s:rnd(18,32),life:950,t:-i*60}) };
-const cropPic=id=>sprite('c:'+id,ITEM[id],96);
+const cropPic=id=>sprite('c:'+id,veNL(id),96);
 async function plotTap(i){
   if(HM.busy) return; const st=plotState(i), q=HM.plots[i]; if(st.kind==='locked'){ if(i===gardenState().plots){ datMua(); return } S_('nav'); q.el.classList.remove('nod'); void q.el.offsetWidth; q.el.classList.add('nod'); return }
-  if(st.kind==='empty'){ HM.pick=i; homeDock(); gardenPaint(); S_('tap'); walk(q.x,70); return }
+  if(st.kind==='empty'){ HM.pick=i; homeDock(); gardenPaint(); S_('tap'); walk(q.x+(i%4===3?-90:86),70); return }
   if(!await walk(q.x+(i%4===3?-90:86),70)||HM.busy||plotState(i).kind!==st.kind) return; q.el.classList.remove('nod'); void q.el.offsetWidth; q.el.classList.add('nod');
-  if(st.kind==='ready'){ HM.busy=true; const had=haveMat(st.seed); harvest(i); const n=haveMat(st.seed)-had; S_('coin'); face(U.A,'happy'); burst({x:q.x,y:-110,z:q.z+20},pic('leaf'),10,220,22); for(let j=0;j<Math.max(3,n);j++) add({img:cropPic(st.seed),s:54,life:900,t:-j*90,path:(p,t)=>{ p.x=lerp(q.x,U.A.x,E.io(t)); p.z=lerp(q.z+30,U.A.z+10,t); p.y=lerp(-110,-70,t)-Math.sin(Math.PI*t)*150 }}); gardenPaint(); await sleep(820); num(U.A,'+'+n,'#ffd93b',40); await tw(U.A,{y:-56},140); await tw(U.A,{y:0},130,'in'); face(U.A,'ok'); HM.busy=false; homeDock() }
+  if(st.kind==='growing'){ S_('nav'); bao34(veNL(st.seed),'Còn '+conCay(plotState(i))+' nữa là chín') }
+  if(st.kind==='ready'){ HM.busy=true; const had=haveMat(st.seed); harvest(i); const n=haveMat(st.seed)-had; S_('coin'); face(U.A,'happy'); burst({x:q.x,y:-110-q.cao,z:q.z+20},pic('leaf'),10,220,22); for(let j=0;j<Math.max(3,n);j++) add({img:cropPic(st.seed),s:54,life:900,t:-j*90,path:(p,t)=>{ p.x=lerp(q.x,U.A.x,E.io(t)); p.z=lerp(q.z+30,U.A.z+10,t); p.y=lerp(-110-q.cao,-70,t)-Math.sin(Math.PI*t)*150 }}); gardenPaint(); await sleep(820); num(U.A,'+'+n,'#ffd93b',40); await tw(U.A,{y:-56},140); await tw(U.A,{y:0},130,'in'); face(U.A,'ok'); HM.busy=false; homeDock() }
 }
 async function sow(seed){
   const i=HM.pick, q=HM.plots[i]; if(i==null||HM.busy) return; HM.busy=true; HM.pick=null; homeDock(); await walk(q.x+(i%4===3?-90:86),70); tw(U.A,{rot:12},120); S_('tap');
-  for(let j=0;j<5;j++) add({img:pic('bean'),s:15,life:420,t:-j*50,path:(p,t)=>{ p.x=lerp(U.A.x,q.x+(j-2)*14,t); p.z=lerp(U.A.z,q.z+20,t); p.y=lerp(-80,-40,t)-Math.sin(Math.PI*t)*70 }}); await sleep(560); plantSeed(i,seed); gardenPaint(); for(let j=0;j<5;j++) add({k:'puff',x:q.x+rnd(-30,30),y:-40,z:q.z+20,vy:-40,c:'#a8703f',s:20,life:420}); tw(U.A,{rot:0},140); HM.busy=false;
+  for(let j=0;j<5;j++) add({img:pic('bean'),s:15,life:420,t:-j*50,path:(p,t)=>{ p.x=lerp(U.A.x,q.x+(j-2)*14,t); p.z=lerp(U.A.z,q.z+20,t); p.y=lerp(-80,-40-q.cao,t)-Math.sin(Math.PI*t)*70 }}); await sleep(560); plantSeed(i,seed); gardenPaint(); for(let j=0;j<5;j++) add({k:'puff',x:q.x+rnd(-30,30),y:-40-q.cao,z:q.z+20,vy:-40,c:'#a8703f',s:20,life:420}); tw(U.A,{rot:0},140); HM.busy=false;
 }
 /* ---------- thanh dưới, đồng hồ chăm sóc ---------- */
 function homeDock(){
-  const e=$q('.rooms'); if(BA.on){ e.classList.remove('sao30','mo30'); return banDock() } e.classList.remove('sao30','mo30'); if(HM.pick!=null){ const inv=invOf(); e.innerHTML=Object.keys(CROP).filter(k=>DB.seedById[k]&&inv.seeds[k]>0).map(k=>`<button class="rm gieo25" data-seed="${k}" data-t="${DB.seedById[k].name}" data-d="${inv.seeds[k]} hạt" aria-label="Gieo ${DB.seedById[k].name}">${ITEM[k]}</button>`).join(''); return }
+  const e=$q('.rooms'); if(BA.on){ e.classList.remove('sao30','mo30'); return banDock() } e.classList.remove('sao30','mo30'); if(HM.pick!=null){ const inv=invOf(); e.innerHTML=Object.keys(CROP).filter(k=>DB.seedById[k]&&inv.seeds[k]>0).map(k=>`<button class="rm gieo25" data-seed="${k}" data-t="${DB.seedById[k].name}" data-d="${inv.seeds[k]} hạt, lớn trong ${DB.seedById[k].hours} giờ" aria-label="Gieo ${DB.seedById[k].name}, lớn trong ${DB.seedById[k].hours} giờ">${goiHat(k)}<em>${DB.seedById[k].hours} giờ</em><u>${inv.seeds[k]}</u></button>`).join(''); return }
   saoVe(e);
 }
 const GA=[['hunger','kitchen'],['energy','loft'],['happy','play'],['clean','wash']];
