@@ -86,7 +86,7 @@ function banBam(b){
 }
 async function banPha(){
   const id=donNay(), u=U.A, sq=seq; if(!id) return; const r=DB.recipeById[id], need=unitsOf(r).sort().join(), co=[...BA.pha].sort().join(), me_=BA.me, i=BA.sel, g=BA.g[i];
-  if(BA.pha.length<unitsOf(r).length){ S_('nav'); BA.goi=1; homeDock(); const b=$q('.lac26'); b&&b.classList.add('lac25'); return }
+  if(BA.pha.length<unitsOf(r).length&&!(CT_MOI&&!(g&&g.la&&!me_)&&monBi(co))){ S_('nav'); BA.goi=1; homeDock(); const b=$q('.lac26'); b&&b.classList.add('lac25'); return }
   BA.busy=true; if(!me_) g.giu=true; root.classList.add('lacban'); face(u,'happy');
   add({img:sprite('binh',ICO.binh,160),life:1050,s:78,path:(p,t)=>{ p.x=u.x+34+Math.sin(t*46)*12; p.y=-TRAY-u.h*.72-Math.abs(Math.sin(t*23))*46; p.z=u.z+30; p.rot=Math.sin(t*46)*.5 }}); for(let n=0;n<5;n++){ S_('tap'); await tw(u,{rot:7,sy:1.05},100); await tw(u,{rot:-7,sy:.96},100) } tw(u,{rot:0,sy:1},80); if(seq!==sq||!BA.on) return;
   const bm=need!==co&&!(g&&g.la&&!me_)?monBi(co):null; if(g&&g.la&&!me_) await phaLa(g,i,need===co,sq); else if(bm) await phaBi(bm,me_,g,i,sq);
