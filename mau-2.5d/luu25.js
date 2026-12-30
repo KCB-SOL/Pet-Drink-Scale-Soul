@@ -4,8 +4,8 @@
    ========================================================== */
 /* bản phát hành: build.py đổi thành true. Bỏ quán thử, chế độ thử, bảng xếp hạng (mở ở bản sau) */
 const PHAT=false, BANSO='2.1.0';
-/* địa chỉ máy chủ bảng xếp hạng (may-chu/). Để trống thì bản phát hành giấu bảng xếp hạng và không gửi gì đi; điền vào là bảng mở */
-const MAYCHU='', coBang=!PHAT||!!MAYCHU;
+/* bảng xếp hạng (may-chu/). Khi MOBANG còn tắt, bản phát hành giấu bảng và không gửi gì đi. Tới bản cập nhật mở bảng thì đổi thành true */
+const MOBANG=false, MAYCHU=PHAT&&MOBANG?'https://petdrink-bang.kcb-sol.workers.dev':'', coBang=!PHAT||!!MAYCHU;
 const LUU={khoa:'petdrink25.v1',ban:false,t:0,ok:true,xoa:false};
 function luuGhi(){
   if(LUU.xoa||!LUU.san||SAVE_STALE) return; LUU.ban=false; S.last=Date.now();

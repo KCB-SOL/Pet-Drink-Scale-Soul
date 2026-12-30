@@ -7,6 +7,7 @@ const BAN46=[
   {v:'2.1.0',ngay:'2027-01',
    moi:[[goiHat('orange'),'Vườn dễ trồng hơn: ô đang mở nằm phía trước, ô chờ mở nằm phía sau. Gói hạt ghi sẵn số giờ lớn.'],
         [ICO.gio,'Chạm vào cây đang lớn để xem còn bao lâu thì chín.'],
+        [ICO.chan,'Chạm vào bé để xem đặc điểm riêng: bạch tạng, hắc thể, đuôi đôi và lời giải thích.'],
         [ICO.loa38,'Chỉnh riêng nhạc nền và âm hiệu ứng, kéo hết về trái là tắt.'],
         [ICO.luot34,'Vẽ lại hạt giống, hạt kinh nghiệm, vé, xu, thuốc, hộp quà, đồ nghề và thời trang.'],
         ...(MAYCHU?[[ICO.hang39,'Bảng xếp hạng giữa các quán: quán nhiều thành tựu nhất và pet khỏe nhất.']]:[])],
