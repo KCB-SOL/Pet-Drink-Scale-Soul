@@ -6,8 +6,9 @@ Object.assign(ICO,{
   luu38:v24(`<path d="M3 3h15l3 3v15H3z" fill="#5fb2e8" ${OSO}/><path d="M7 3h9v6H7zM6.500 13h11v8h-11z" fill="#fff" ${OSO}/><path d="M13 4.500v3" ${OSO}/>`),
   trang38:v24(`<path d="M20 14.500A9 9 0 119.500 4a7 7 0 0010.500 10.500z" fill="#ffe27a" ${OSO}/><path d="M15 3h5l-5 5h5" fill="none" ${OSO}/>`),
   dk38:v24(`<path d="M5 2h11l4 4v16H5z" fill="#fff" ${OSO}/><path d="M9 9h7M9 13h7M9 17h4" ${OSO}/>`),
+  nhac46:v24(`<path d="M9 18V5l11-2v13" fill="none" ${OSO}/><path d="M9 5l11-2v4L9 9z" fill="#ff8a5a" ${OSO}/><ellipse cx="6.200" cy="18" rx="3.400" ry="2.800" fill="#ffd24a" ${OSO}/><ellipse cx="17.200" cy="16" rx="3.400" ry="2.800" fill="#ffd24a" ${OSO}/>`),
   loa38:v24(`<path d="M3 9v6h4l6 5V4L7 9z" fill="#ffd24a" ${OSO}/><path d="M16 9q2 3 0 6M18.500 6.500q4 5.500 0 11" fill="none" ${OSO}/>`),
-  nhap38:v24(`<path d="M4 13v8h16v-8" fill="#ffd9a0" ${OSO}/><path d="M12 2v13M7 10.500l5 5 5-5" fill="none" ${OSO} stroke-width="2.400"/>`)
+  nhap38:v24(`<path d="M4 13v8h16v-8" fill="#ffd9a0" ${OSO}/><path d="M12 2v13M7 10.500l5 5 5-5" fill="none" ${OSO}/>`)
 });
 /* ---------- mục 45: ván mới đúng luật bản gốc (150 xu, 2 vé tháp, 2 lượt đi), thêm một cây chín và nguyên liệu cho phần hướng dẫn ---------- */
 function nguoiMoi(){
@@ -68,16 +69,23 @@ VH.thuc=()=>{ const h=hibState(), t=Date.now(), d=(t-h.since)/864e5, du=Math.max
 /* bài lo-fi tự soạn cho game (nhac-lofi.py), thay bài 8-bit của bản gốc. Tải trọn tệp rồi mới phát để iPhone tua lặp được. Không có tệp thì im lặng, không dùng nhạc tút */
 mmOn=()=>false; bgmWanted=()=>true; bgmFail=()=>{ BGM.failed=true; SND.playing=false; SND.mode=null };
 Object.assign(DB.bgm,{src:'nhac-lofi.mp3',title:'Quán chiều',by:'Pet Drink',from:'tự soạn',gain:.7}); const NHAC={tai:null}; const nhacTai=()=>NHAC.tai||(NHAC.tai=fetch(DB.bgm.src).then(r=>{ if(!r.ok) throw 0; return r.blob() }).then(b=>{ DB.bgm.src=URL.createObjectURL(b.type.startsWith('audio')?b:new Blob([b],{type:'audio/mpeg'})) }).catch(()=>{}).then(()=>{ NHAC.co=true }));
-const nhacDat=()=>{ const s=sndState(); s.music=true; s.sfx=true; if(s.vol<=.01){ if(SND.playing) musicStop(); return } if(BGM.failed) return; if(!NHAC.co){ nhacTai(); return } if(SND.ready&&!SND.playing&&!document.hidden) try{ musicStart() }catch(_){} };
+/* hiệu ứng đi đường riêng ra loa, không qua nút tổng: nút tổng giờ chỉ còn chỉnh nhạc nền. s.hu là âm lượng hiệu ứng, 0 là tắt hẳn */
+const huVol=()=>{ const s=sndState(); return s.hu==null?s.vol:s.hu };
+function huDat(){
+  sndState().sfx=huVol()>.01; if(!SND.ready||!SND.sfxBus) return;
+  if(!SND.hu46) try{ const g=SND.ctx.createGain(); g.connect(SND.ctx.destination); SND.sfxBus.disconnect(); SND.sfxBus.connect(g); if(SND.verb){ const w=SND.ctx.createGain(); w.gain.value=.22; SND.verb.disconnect(); SND.verb.connect(w); w.connect(g) } SND.hu46=g }catch(_){ return }
+  SND.hu46.gain.value=huVol();
+}
+const nhacDat=()=>{ const s=sndState(); s.music=true; huDat(); if(s.vol<=.01){ if(SND.playing) musicStop(); return } if(BGM.failed) return; if(!NHAC.co){ nhacTai(); return } if(SND.ready&&!SND.playing&&!document.hidden) try{ musicStart() }catch(_){} };
 document.addEventListener('visibilitychange',()=>{ if(!SND.ready) return; if(document.hidden){ try{ musicStop() }catch(_){} } else nhacDat() });
 /* ---------- mục 60: điều khoản, đọc một lần đầu ---------- */
-const DKN=()=>DB.terms.items.map(([t,d])=>`<p><b>${t}.</b> ${d.replace(/hãy dùng Sao lưu tiến độ trong Cài đặt/,'hãy dùng Sao lưu trong Cài đặt').replace(PHAT?'~':'không gửi dữ liệu cá nhân đi đâu.','không gửi dữ liệu cá nhân đi đâu. Riêng khi bạn bấm Tham gia ở Bảng xếp hạng thì tên quán, pet và điểm được đưa lên bảng chung; bấm Rời bảng là gỡ xuống.')}</p>`).join('');
+const DKN=()=>DB.terms.items.map(([t,d])=>`<p><b>${t}.</b> ${d.replace(/hãy dùng Sao lưu tiến độ trong Cài đặt/,'hãy dùng Sao lưu trong Cài đặt').replace(!coBang?'~':'không gửi dữ liệu cá nhân đi đâu.','không gửi dữ liệu cá nhân đi đâu. Riêng khi bạn bấm Tham gia ở Bảng xếp hạng thì tên quán, pet và điểm được đưa lên bảng chung; bấm Rời bảng là gỡ xuống.')}</p>`).join('');
 VH.dieukhoan=()=>{ S_('tap'); hop(`<h3>${DB.terms.title}</h3><div class="dk38">${DKN()}</div>`,'rong34') };
 function dkHoi(){ hop(`<h3>${DB.terms.title}</h3><div class="dk38">${DKN()}</div><label class="ok38"><input type="checkbox" data-h="tich"><span>${DB.terms.agree}</span></label><div class="cuoi34"><button class="nut34" data-h="dongy" disabled>Vào chơi</button></div>`,'rong34',null,true) }
 VH.tich=(v,b)=>{ $q('[data-h=dongy]').disabled=!b.checked; S_('tap') };
 VH.dongy=()=>{ S.dk=DB.terms.v; LUU.ban=true; luuGhi(); hopDong(true); S_('levelup') };
 /* ---------- bảng Cài đặt ---------- */
-VH.cai=()=>{ if(fighting) return; S_('tap'); const v=Math.round(sndState().vol*100), N=(h,ic,t,x='')=>`<button class="o34" data-h="${h}" ${x}><i>${ic}</i><b>${t}</b></button>`; hop(`<h3>Cài đặt</h3><label class="am38">${ICO.loa38}<input type="range" min="0" max="100" value="${v}" aria-label="Âm lượng"></label><div class="luoi34">${N('saoluu',ICO.luu38,'Sao lưu')}${N('ngudong',ICO.trang38,'Ngủ đông')}${N('tenquan',ICO.but36,'Tên quán')}${N('dieukhoan',ICO.dk38,'Điều khoản')}${N('huongdan',ICO.hoi,'Hướng dẫn')}${daCai()?'':N('caimay',ICO.may44,'Cài lên máy')}${PHAT?'':N('thu',ICO.cai,'Chế độ thử','data-v="mo"')}</div>${PHAT?`<p><small>Bản ${BANSO}</small></p>`:''}`,'rong34'); $q('.am38 input').addEventListener('input',e=>{ setVol(e.target.value/100); mute=false; LUU.ban=true; nhacDat() }) };
+VH.cai=()=>{ if(fighting) return; S_('tap'); const v=Math.round(sndState().vol*100), AM=(k,ic,t,v)=>`<label class="am38 ${v?'':'tat46'}" data-am="${k}"><i>${ic}</i><b>${t}</b><input type="range" min="0" max="100" value="${v}" aria-label="Âm lượng ${t.toLowerCase()}"><em>${v||'Tắt'}</em></label>`, N=(h,ic,t,x='')=>`<button class="o34" data-h="${h}" ${x}><i>${ic}</i><b>${t}</b></button>`; hop(`<h3>Cài đặt</h3><div class="am46">${AM('nhac',ICO.nhac46,'Nhạc nền',v)}${AM('hu',ICO.loa38,'Hiệu ứng',Math.round(huVol()*100))}</div><div class="luoi34">${N('saoluu',ICO.luu38,'Sao lưu')}${N('ngudong',ICO.trang38,'Ngủ đông')}${N('tenquan',ICO.but36,'Tên quán')}${N('dieukhoan',ICO.dk38,'Điều khoản')}${N('huongdan',ICO.hoi,'Hướng dẫn')}${N('banmoi',ICO.thu35,'Có gì mới')}${daCai()?'':N('caimay',ICO.may44,'Cài lên máy')}${PHAT?'':N('thu',ICO.cai,'Chế độ thử','data-v="mo"')}</div>${PHAT?`<p><small>Bản ${BANSO}</small></p>`:''}`,'rong34'); root.querySelectorAll('.am38 input').forEach(o=>{ const l=o.closest('.am38'), hu=l.dataset.am==='hu'; o.addEventListener('input',()=>{ const n=+o.value; if(hu) sndState().hu=n/100; else{ const h=huVol(); setVol(n/100); sndState().hu=h } mute=false; LUU.ban=true; l.classList.toggle('tat46',!n); l.querySelector('em').textContent=n||'Tắt'; nhacDat() }); if(hu) o.addEventListener('change',()=>S_('coin')) }) };
 VH.huongdan=()=>{ hopDong(true); hdMo(); if(mode!=='home') setMode('home') };
 function homeOpenNut(){ khoaVe(); if(HM.on) pickDock() }
 /* ---------- cài lên máy: Android có hộp cài sẵn, iPhone và iPad thì chỉ cách ---------- */
@@ -91,5 +99,5 @@ const quanCu=()=>{ if(!PHAT) return null; try{ const o=JSON.parse(localStorage.g
 function chaoCu(){ const o=quanCu(); let im=''; try{ im=petTo(safeDeep(o.pet),'happy') }catch(_){} hop(`<h3>Quán cũ của bạn vẫn còn đây</h3><div class="moi34">${im?`<img src="${im}" alt="">`:''}</div><p>${esc25(o.pet.name||'Bé')}, cấp ${Math.round(o.pet.level||1)}, ${Math.round(o.coin||0)} xu. Mang hết sang bản mới nhé? Quán cũ vẫn giữ nguyên.</p><div class="cuoi34"><button class="nut34 phu34" data-h="moihan">Chơi từ đầu</button><button class="nut34" data-h="mangsang">Mang sang</button></div>`,'rong34',null,true) }
 VH.mangsang=()=>{ const o=quanCu(); if(o) thayLuu(tuBanGoc(o)) }; VH.moihan=()=>{ hopDong(true); dkHoi() };
 /* chạy một lần lúc mở game */
-function heMo(co){ maQuan(); if(!co&&quanCu()){ nhacTai(); root.addEventListener('pointerup',()=>setTimeout(nhacDat,60)); return chaoCu() } nhacTai(); root.addEventListener('pointerup',()=>setTimeout(nhacDat,60)); S.moKhoa=S.moi?0:1; if(!S.thu&&S.dk!==DB.terms.v) dkHoi(); else if(hibState().on) nguVe(); }
-function heTick(){ quaTick(); if(!PHAT) hangTick(); moKiem(); khoaVe() }
+function heMo(co){ maQuan(); if(!co) S.banXem=BANSO; if(!co&&quanCu()){ nhacTai(); root.addEventListener('pointerup',()=>setTimeout(nhacDat,60)); return chaoCu() } nhacTai(); root.addEventListener('pointerup',()=>setTimeout(nhacDat,60)); S.moKhoa=S.moi?0:1; if(!S.thu&&S.dk!==DB.terms.v) dkHoi(); else if(hibState().on) nguVe(); }
+function heTick(){ quaTick(); if(coBang) hangTick(); moKiem(); khoaVe(); banXet() }
