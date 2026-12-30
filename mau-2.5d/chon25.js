@@ -4,6 +4,8 @@
    Chỉ giới thiệu 6 nhánh trong DB.lifePath. Muốn đổi phần thưởng nuôi hợp nhánh: sửa THUONG.
    ========================================================== */
 const LT={on:false,man:1,sp:'beano',f:'care',dich:null,vao:'dau',ban:false,cho:null};
+/* tên phái hiện cho người chơi, đủ hai tiếng như các phái khác; mã id giữ nguyên nên quán đang chơi không đổi gì */
+for(const [id,name] of [['care','Chăm Sóc'],['mind','Thông Thái'],['battle','Đấu Sĩ']]) DB.lifePath.find(l=>l.id===id).name=name;
 const THUONG=.06; /* nuôi khớp nhánh 100% thì cộng thêm 6% tiềm năng của 4 chỉ số */
 const CSO=[['hp',1/1.2,'#ef5a5a','Máu','<path d="M12 20s-8-5-8-11a4.500 4.500 0 018-2.700A4.500 4.500 0 0120 9c0 6-8 11-8 11z" fill="#ef5a5a" stroke="#5a2c18" stroke-width="1.800"/>'],
   ['atk',1.9,'#f08a3c','Công','<path d="M19 3l2 2-9 11-4-4zM6 12l6 6M4 20l4-4" fill="#dfe6ec" stroke="#5a2c18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'],
