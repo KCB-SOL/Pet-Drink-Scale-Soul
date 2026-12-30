@@ -5,6 +5,10 @@
    ========================================================== */
 const BE49=(q=>{ Object.assign(q.dna,{hue:46,sat:84,light:58,pattern:1,size:1.1,ear:1,tail:2}); q.stage='adult'; q.traits=[]; return q })(makePet({species:'citrus',rarity:'common'}));
 const BAN46=[
+  {v:'2.1.1',ngay:'2027-01',
+   moi:[[eggSVG('golden'),'Trứng càng hiếm, bé nở ra càng nhiều đặc điểm: Cực hiếm 2 đến 3, Huyền thoại 3 đến 4, Thần thoại luôn có 4.'],
+        [ICO.heart,'Ghép đôi khéo thì bé con nhận thêm đặc điểm của bố mẹ, nhiều nhất là 5.']],
+   sk:[], sua:['Tai to và Đuôi đôi vẽ lại, nhìn rõ hơn. Các bé bạn đang nuôi giữ nguyên đặc điểm.']},
   {v:'2.1.0',ngay:'2027-01',
    moi:[[goiHat('orange'),'Vườn dễ trồng hơn: ô đang mở nằm phía trước, ô chờ mở nằm phía sau. Gói hạt ghi sẵn số giờ lớn.'],
         [ICO.gio,'Chạm vào cây đang lớn để xem còn bao lâu thì chín.'],

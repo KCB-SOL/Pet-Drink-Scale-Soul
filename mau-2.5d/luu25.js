@@ -3,7 +3,7 @@
    Lưu S của bản gốc cùng vài biến chỉ bản 2.5D có. Trình duyệt chặn ô nhớ thì vẫn chơi được, chỉ là không lưu.
    ========================================================== */
 /* bản phát hành: build.py đổi thành true. Bỏ quán thử, chế độ thử, bảng xếp hạng (mở ở bản sau) */
-const PHAT=false, BANSO='2.1.0';
+const PHAT=false, BANSO='2.1.1';
 /* bảng xếp hạng (may-chu/). Khi MOBANG còn tắt, bản phát hành giấu bảng và không gửi gì đi. Tới bản cập nhật mở bảng thì đổi thành true */
 const MOBANG=false, MAYCHU=PHAT&&MOBANG?'https://petdrink-bang.kcb-sol.workers.dev':'', coBang=!PHAT||!!MAYCHU;
 const LUU={khoa:'petdrink25.v1',ban:false,t:0,ok:true,xoa:false};

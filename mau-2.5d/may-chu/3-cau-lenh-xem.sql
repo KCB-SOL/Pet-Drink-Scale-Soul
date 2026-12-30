@@ -10,7 +10,7 @@ SELECT COUNT(*) AS choi_7_ngay FROM quan2 WHERE sua > (unixepoch() - 7*86400) * 
 SELECT date(tao/1000 + 7*3600, 'unixepoch') AS ngay, COUNT(*) AS quan_moi FROM quan2 GROUP BY ngay ORDER BY ngay DESC LIMIT 30;
 
 -- 20 quán mạnh nhất
-SELECT substr(id,1,4) AS ma, ten, luc, tt, tang, an FROM quan2 ORDER BY luc DESC LIMIT 20;
+SELECT substr(id,1,4) AS ma, ten, luc, tt, tang, lai, an FROM quan2 ORDER BY luc DESC LIMIT 20;
 
 -- Top 10 các tháng đã chốt
 SELECT thang, loai, hang, ten, diem, datetime(luc_dat/1000 + 7*3600, 'unixepoch') AS luc_dat FROM chot ORDER BY thang DESC, loai, hang;
