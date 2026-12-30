@@ -54,10 +54,11 @@ function ltTam(){
 }
 ICO.lui31='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#5a2c18" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* ---------- đặt sân đấu thật vào ô diễn thử ---------- */
+/* cắt mép bằng hộp bọc ngoài, không dùng clip-path: Safari iOS để các lớp trời, đồi, màn đêm lọt ra ngoài clip-path khi máy quay chuyển động */
 function ltKhung(){
-  const o=LT.on&&$q('.dien31'), t=$q('.tren31'); root.classList.toggle('dien32',!!o); if(!o){ stage.style.transform=`scale(${SC})`; stage.style.clipPath=''; t.innerHTML=''; return }
-  const r=o.getBoundingClientRect(), q=root.getBoundingClientRect(), x=r.left-q.left, y=r.top-q.top, w=r.width, h=o.clientHeight, k=Math.max(w/W,h/H), cx=(W-w/k)/2, cy=(H-h/k)*.8, bo=(sanhSau()?14:21)/k, c=chieu({species:LT.sp,form:LT.f});
-  stage.style.transform=`translate(${x-cx*k}px,${y-cy*k}px) scale(${k})`; stage.style.clipPath=`inset(${cy}px ${cx}px ${H-cy-h/k}px ${cx}px round ${bo}px ${bo}px 0 0)`;
+  const o=LT.on&&$q('.dien31'), t=$q('.tren31'), hop=stage.parentNode; root.classList.toggle('dien32',!!o); if(!o){ stage.style.transform=`scale(${SC})`; hop.style.cssText=''; t.innerHTML=''; return }
+  const r=o.getBoundingClientRect(), q=root.getBoundingClientRect(), x=r.left-q.left, y=r.top-q.top, w=r.width, h=o.clientHeight, k=Math.max(w/W,h/H), cx=(W-w/k)/2, cy=(H-h/k)*.8, bo=sanhSau()?14:21, c=chieu({species:LT.sp,form:LT.f});
+  stage.style.transform=`translate(${-cx*k}px,${-cy*k}px) scale(${k})`; hop.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${bo}px ${bo}px 0 0`;
   t.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`; t.innerHTML=`<button data-lt="dien" aria-label="Diễn lại chiêu ${c.ten}">${ICO.s1}</button><span><i>${ICO[c.ic]}</i>${c.ten}</span>`;
 }
 function ltPet(){ const p=demoPet(LT.sp), s=DB.species[LT.sp]; p.dna={...p.dna,hue:Math.round((s.hue[0]+s.hue[1])/2),pattern:0,size:1}; p.form=LT.f; setPet('A',p,1); const b=demoPet(LOAI()[(LOAI().indexOf(LT.sp)+2)%6]); setPet('B',b,1); for(const k of ['A','B']) Object.assign(U[k],spot(k),{y:0}); return p }

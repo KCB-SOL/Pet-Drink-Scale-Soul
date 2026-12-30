@@ -7,8 +7,8 @@ def once(a,b):
     global s
     assert s.count(a)==1,(a,s.count(a)); s=s.replace(a,b)
 doc=lambda n:(here/n).read_text(encoding='utf-8')
-js=doc('tran25.js').replace('/*@GHEP*/',''.join(doc(n+'25.js') for n in ('canh','sang','dang','van','boss','trung','san','chieu','dong','tienhoa','nha','vong','thap','quai','phieuluu','bando','quan','do','luu','so','noi','doi','nghe','huongdan','an','kynang','chon','gia','gen','uong','can','hinh','tinh','tiem','he','truyen','hang','vung','sotc','bimat','nhiemvu','tanthu','congthuc','dautruong','be','banmoi')))
 PHAT=len(sys.argv)>2 and sys.argv[2]=='phathanh'
+js=doc('tran25.js').replace('/*@GHEP*/',''.join(doc(n+'25.js') for n in ('canh','sang','dang','van','boss','trung','san','chieu','dong','tienhoa','nha','vong','thap','quai','phieuluu','bando','quan','do','luu','so','noi','doi','nghe','huongdan','an','kynang','chon','gia','gen','uong','can','hinh','tinh','tiem','he','truyen','hang','vung','sotc','bimat','nhiemvu','tanthu','congthuc','dautruong','be','banmoi') if not (PHAT and n=='dautruong')))   # Đấu trường còn là bản thử, chưa vào bản phát hành
 if PHAT:
     assert js.count('const PHAT=false')==1; js=js.replace('const PHAT=false','const PHAT=true')
 # ô nhớ của bản gốc: đổi tên hết để không ghi vào dữ liệu của bản 1.x nằm cùng địa chỉ (js của bản 2.5D đọc 'petpocket.v1' có chủ đích, ghép vào sau bước này)

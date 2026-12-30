@@ -414,7 +414,7 @@
 #b25 .so25 .mohop26.ra30{background:rgba(40,14,8,.88)}#b25 .ra30>div>*{position:relative}#b25 .ra30>div>.tia30{position:absolute;opacity:.55}#b25 .so25 .ra30 .nhan26{color:#4a2414}
 /* ---------- chọn bé và lộ trình ---------- */
 #b25 .lt31{position:absolute;inset:0;display:none;z-index:7;box-sizing:border-box;overflow:hidden;padding:0 max(22px,env(safe-area-inset-right)) 0 max(22px,env(safe-area-inset-left));background:radial-gradient(circle at 50% 28%,rgba(255,240,190,.9),rgba(255,240,190,0) 48%),repeating-linear-gradient(90deg,#dfae76 0 94px,#cf9a62 94px 97px,#e6b880 97px 190px,#cf9a62 190px 193px);color:#4a2414}
-#b25 .lt31 *{box-sizing:border-box}#b25[data-mode=chon] .lt31{display:block}#b25[data-mode=chon] .hud{visibility:hidden}#b25[data-mode=chon]:not(.dien32) .st25{visibility:hidden}#b25.dien32 .st25{z-index:8;pointer-events:none}
+#b25 .lt31 *{box-sizing:border-box}#b25[data-mode=chon] .lt31{display:block}#b25[data-mode=chon] .hud{visibility:hidden}#b25[data-mode=chon]:not(.dien32) .st25{visibility:hidden}#b25 .hop25{position:absolute;left:0;top:0}#b25.dien32 .hop25{z-index:8;pointer-events:none;overflow:hidden;isolation:isolate;-webkit-transform:translateZ(0);transform:translateZ(0)}
 #b25 .lt31 svg{display:block;width:100%;height:100%}#b25 .lt31 img{display:block;pointer-events:none}
 #b25 .lt31 h2{position:absolute;left:50%;top:26px;transform:translateX(-50%);margin:0;background:#5a2c18;color:#fff4dc;font-size:25px;font-weight:800;line-height:1.2;padding:9px 30px;border-radius:99px;white-space:nowrap}
 #b25 .ke31{position:absolute;left:max(24px,env(safe-area-inset-left));right:max(24px,env(safe-area-inset-right));top:92px;bottom:24px;display:flex;gap:12px}

@@ -5,6 +5,7 @@
    ========================================================== */
 const BE49=(q=>{ Object.assign(q.dna,{hue:46,sat:84,light:58,pattern:1,size:1.1,ear:1,tail:2}); q.stage='adult'; q.traits=[]; return q })(makePet({species:'citrus',rarity:'common'}));
 const BAN46=[
+  {v:'2.2.1',ngay:'2027-01', moi:[], sk:[], sua:['Trên iPhone và iPad, ô xem trước chiêu ở màn chọn hướng tiến hoá không còn tràn ra ngoài khung.']},
   {v:'2.2.0',ngay:'2027-01',
    moi:[[lySVG('tra_dao_cam_sa'),'Vẽ lại cả 42 món đồ uống, nhìn ly là biết bên trong có gì.'],
         [lySVG('sua_tuoi_tcdd'),'Công thức sát ngoài đời hơn: Trà Đào Cam Sả có trà, đào, cam và sả. Bấm vào món trong Sổ để xem lại trước khi pha.'],
