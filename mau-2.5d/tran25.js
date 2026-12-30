@@ -80,7 +80,7 @@ const bufIcon=t=>{ const b=BUF[t]; return b?(b[0]==='g'?glyphSVG(b[1]):ICO[b[1]]
 function petSVG(p,mood,tag,o){
   if(!o&&p===S.pet) o=mac(); p=dangMau(p);
   if(o&&o.industrial&&p.dna.light<44) p={...p,dna:{...p.dna,light:p.dna.light+10,sat:Math.min(95,p.dna.sat+14)}};
-  let s=renderPet(p,{scale:1,static:1,mood,tag,...o});
+  let s=duoiDoi(p,renderPet(p,{scale:1,static:1,mood,tag,...o}));
   s=s.replace(/<ellipse cx="100" cy="186"[^>]*\/>/,''); if(o&&o.industrial) s=s.replace(/(<rect x="(?:-20|7)" y="-6")/g,'$1 stroke="#fff1cf" stroke-width="2"').replace(/#c8973f/g,'#ffc93c').replace(/<rect [^>]*opacity="\.4"[^>]*\/>/,'');
   const D=dangOf(p); if(D){ const n=++mUid; s=s.replace(/(id="|url\(#)z(\d+)/g,`$1z$2_${n}`) } if(D&&D.mauMat) s=s.replace(/#2a2320/g,D.mauMat);
   const d=(s.match(/<clipPath id="[^"]*"><path d="([^"]+)"/)||[])[1], cb=(s.match(/<clipPath id="([^"]+)"/)||[])[1];
