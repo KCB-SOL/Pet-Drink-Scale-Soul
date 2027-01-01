@@ -19466,6 +19466,8 @@ let shake=0, dim=0, flash=0, U={}, parts=[], tweens=[], sleeps=[];
 
 /* ---------- đồng hồ riêng: tua nhanh, quay chậm, khựng đòn đều đi qua đây ---------- */
 const E={out:t=>1-Math.pow(1-t,3),in:t=>t*t*t,io:t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,back:t=>1+2.7*Math.pow(t-1,3)+1.7*Math.pow(t-1,2),lin:t=>t};
+/* nút x2 chỉ tăng tốc trận đấu và đường đi; chăm bé, ấp trứng, tiến hoá, lai tạo luôn chạy nhịp thường để còn kịp xem */
+const nhip=()=>HM.on||EG.on||EV25.on||TD.on||LT.on?1:speed;
 const sleep=ms=>skip?Promise.resolve():new Promise(r=>sleeps.push({at:T+ms,r}));
 function tw(o,to,ms,ease='out'){
   tweens=tweens.filter(t=>{ if(t.o!==o) return true; for(const k in to) delete t.to[k]; if(Object.keys(t.to).length) return true; t.r(); return false });
@@ -19755,7 +19757,7 @@ function trimShade(s){
 }
 /* ---------- sức nặng ---------- */
 function weigh(u,ms){
-  const dt=ms*speed*slow, s=u.wt||(u.wt={y:u.y,x:u.x,vy:0,vx:0,q:0,qv:0,l:0,lv:0,air:0}); if(dt<=0||stop>0) return s; if(calm||skip||Math.abs(u.x-s.x)>260){ Object.assign(s,{y:u.y,x:u.x,vy:0,vx:0,q:0,qv:0,l:0,lv:0}); return s }
+  const dt=ms*nhip()*slow, s=u.wt||(u.wt={y:u.y,x:u.x,vy:0,vx:0,q:0,qv:0,l:0,lv:0,air:0}); if(dt<=0||stop>0) return s; if(calm||skip||Math.abs(u.x-s.x)>260){ Object.assign(s,{y:u.y,x:u.x,vy:0,vx:0,q:0,qv:0,l:0,lv:0}); return s }
   const M=u.k0>1.2?1.7:1, vy=(u.y-s.y)/dt, vx=(u.x-s.x)/dt;
   if(s.vy>.22&&vy<s.vy*.35&&u.y>-60){ const f=Math.min(1.5,s.vy); s.qv+=f*5.2; if(f>.55&&u.y>-4){ if(M>1) bump(f*9); if(f>.8) dust(u,M>1?8:4) } }  /* chạm đất */
   if(vy<-.25&&s.vy>=-.05) s.qv-=1.6;                                                   /* bật lên */
@@ -20356,7 +20358,7 @@ async function thuChieu(f){
   fighting=true; if(U.A.down||U.B.down||U.A.wasDown){ fighting=false; choose(me); fighting=true; await sleep(420) }
   const p=MINE[me], k=DB.ult[f], b={hp1:100,max1:100,hp2:100,max2:100,b1:[],b2:[]};
   if(p.form!==f||p.stage!=='evo'){ p.stage='evo'; p.form=f; setPet('A',p,1); plate('a',p); await sleep(260) } thuDock(); root.classList.add('danh');
-  try{ await play({kind:'ult',a:'A',sk:k.id}); if(k.pow>0){ const n=(k.fx&&k.fx.hits)||1; for(let i=0;i<n;i++) await play({kind:'hit',a:'A',sk:k.id,dmg:n>1?24:64,...b}) } else await play({kind:k.type==='heal'?'heal':'buff',a:'A',sk:k.id,heal:k.fx.healPct||0,...b}) } finally { if(ultK) ultEnd(); if(my===seq){ combo={}; full(); root.classList.remove('danh') } fighting=false }
+  try{ await play({kind:'ult',a:'A',sk:k.id}); if(k.pow>0){ const n=(k.fx&&k.fx.hits)||1; for(let i=0;i<n;i++) await play({kind:'hit',a:'A',sk:k.id,dmg:n>1?24:64,...b}) } else await play({kind:k.type==='heal'?'heal':'buff',a:'A',sk:k.id,heal:k.fx.healPct||0,...b}) } finally { if(ultK) ultEnd(); if(my===seq){ combo={}; full(); root.classList.remove('danh') } fighting=false; skip=false }
 }
 /* ==================== chuyển động khi tung skill, trúng đòn, né đòn ==================== */
 /* bóng sáng để lại phía sau khi di chuyển nhanh: chép dáng pet một lần rồi dùng lại */
@@ -20825,7 +20827,7 @@ async function towerFight(){
   sauTran(won); if(won&&moi){ TV.best=f; towerState().best=f; towerState().floor=Math.min(110,f+1); S.pet.bond=clamp(S.pet.bond+1); if(b){ sqMark&&sqGhi34(f); lifeAdd('boss','Hạ '+b.name) } loot(f); exp34(18+f) } else if(!won&&moi){ exp34(6); if(b) sqGhi34(f,1) } await sleep(won?2600:1500); if(seq!==id) return; await fade(1); if(seq!==id){ fade(0); return } setMode('tower'); fade(0); if(won&&f<110){ await sleep(350); if(TV.on&&TV.f===f) climbTo(f+1); if(moi||keChua(f)) quaTang35(f) }
 }
 function loot(f){ let r; try{ r=floorReward(f) }catch(_){ return } const L=[[ITEM.coin,r.coin],[ITEM.expSeed,r.expSeed],...(r.gear?[[gearArt(r.gear),1]]:[]),...(r.core?[[ICO.loi34,1]]:[]),...(r.goldEgg?[[eggSVG('golden'),1]]:[]),...Object.entries((r.seeds||[]).reduce((o,s)=>(o[s]=(o[s]||0)+1,o),{})).map(([s,n])=>[ITEM[s],n])].filter(x=>x[0]&&x[1]); lootShow(L) }
-function lootShow(L){ const e=$q('.loot'); e.innerHTML=L.map((x,i)=>`<span style="animation-delay:${i*110}ms">${x[0]}<b>+${x[1]}</b></span>`).join(''); e.classList.add('on'); S_('coin'); clearTimeout(lootShow.t); lootShow.t=setTimeout(()=>e.classList.remove('on'),2600/speed) }
+function lootShow(L){ const e=$q('.loot'); e.innerHTML=L.map((x,i)=>`<span style="animation-delay:${i*110}ms">${x[0]}<b>+${x[1]}</b></span>`).join(''); e.classList.add('on'); S_('coin'); clearTimeout(lootShow.t); lootShow.t=setTimeout(()=>e.classList.remove('on'),2600) }
 /* ==========================================================
    QUÁI TRÊN ĐƯỜNG: 24 con theo đúng tên trong DB.critters (sâu, mọt, nấm, chuột, sương...).
    Thân lấy của bộ hình gốc, gắn thêm râu, cánh, chân, mũ nấm, vỏ ốc. Vẽ phẳng, viền đậm như pet.
@@ -21274,7 +21276,7 @@ async function ghep(){
    Lưu S của bản gốc cùng vài biến chỉ bản 2.5D có. Trình duyệt chặn ô nhớ thì vẫn chơi được, chỉ là không lưu.
    ========================================================== */
 /* bản phát hành: build.py đổi thành true. Bỏ quán thử, chế độ thử, bảng xếp hạng (mở ở bản sau) */
-const PHAT=true, BANSO='2.2.2';
+const PHAT=true, BANSO='2.2.3';
 /* bảng xếp hạng (may-chu/). Khi MOBANG còn tắt, bản phát hành giấu bảng và không gửi gì đi. Tới bản cập nhật mở bảng thì đổi thành true */
 const MOBANG=false, MAYCHU=PHAT&&MOBANG?'https://petdrink-bang.kcb-sol.workers.dev':'', coBang=!PHAT||!!MAYCHU;
 const LUU={khoa:'petdrink25.v1',ban:false,t:0,ok:true,xoa:false};
@@ -22117,7 +22119,7 @@ function ltBam(b){
   else if(k==='huong'){ S_('levelup'); LT.man=3; LT.f=DB.lifePath[0].id; ltVe() }
   else if(k==='nhanh'){ if(v===LT.f) return; S_('mem'); LT.f=v; ltVe() }
   else if(k==='dien'){ S_('tap'); ltDien() }
-  else if(k==='thoi') skip=true;
+  else if(k==='thoi'){ if(LT.ban) skip=true }
   else if(k==='lui'){ S_('nav'); if(LT.man>1){ LT.man=1; ltVe() } else setMode('egg') }
   else if(k==='nuoi'){ S_('levelup'); LT.dich=LT.f; ltXong(ltNuoi) }
 }
@@ -23584,6 +23586,7 @@ function chamBe(x,y){ const u=U.A, b=u.base.getBoundingClientRect(); if(!b.width
    ========================================================== */
 const BE49=(q=>{ Object.assign(q.dna,{hue:46,sat:84,light:58,pattern:1,size:1.1,ear:1,tail:2}); q.stage='adult'; q.traits=[]; return q })(makePet({species:'citrus',rarity:'common'}));
 const BAN46=[
+  {v:'2.2.3',ngay:'2027-01', moi:[], sk:[], sua:['Cho bé ăn, tắm, chơi, ngủ, tập luyện không còn lướt qua trong chớp mắt sau khi đấu. Nút x2 giờ chỉ tăng tốc trận đấu và đường đi.']},
   {v:'2.2.2',ngay:'2027-01', moi:[[ICO.chonbe,'Hai phái có tên mới: Trí thành Thông Thái, Chiến thành Đấu Sĩ. Bé, chiêu và tiến trình giữ nguyên.']], sk:[], sua:[]},
   {v:'2.2.1',ngay:'2027-01',
    moi:[[ICO.chonbe,'Màn chọn bé vẽ mới: sáu nhà, mỗi nhà một vùng đất, và sáu lá cờ môn phái. Mở từ lò ấp lúc đặt trứng mới.'],
@@ -23718,7 +23721,7 @@ function draw(dt){
 
 /* ---------- vòng lặp ---------- */
 function tick(ms){
-  let dt=Math.min(50,ms); const raw=dt; if(stop>0){ stop-=dt; dt=0 } dt*=speed*slow; T+=dt;
+  let dt=Math.min(50,ms); const raw=dt; if(stop>0){ stop-=dt; dt=0 } dt*=nhip()*slow; T+=dt;
   tweens=tweens.filter(t=>{ const u=clamp01((T-t.t0)/t.ms),e=t.e(u); for(const k in t.to) t.o[k]=lerp(t.from[k],t.to[k],e); if(u>=1){ t.r(); return false } return true });
   sleeps=sleeps.filter(s=>{ if(T>=s.at||skip){ s.r(); return false } return true });
   hdTick(raw); if(TV.on){ towerDraw(raw); return } if(AD.map){ mapDraw(raw); return } luuTick(raw); if(TD.k) TD.k(); if(HM.on) homeTick(raw); if(BA.on) banTick(raw); if(AD.on) roadTick(raw); if(EG.on) eggTick(raw); if(U.B.charge) chargeTick(U.B,dt);
@@ -23998,7 +24001,7 @@ const fade=v=>{ const e=$q('.fade'); e.style.opacity=v; return new Promise(r=>B.
 /* ---------- bốn chế độ: nhà, đấu nhanh, boss, tháp ---------- */
 let seq=0;
 function setMode(m){
-  ltDong(); seq++; mode=m; $q('.loot').classList.remove('on'); for(const x of root.querySelectorAll('.khay34,.lon34,.ten35,.bong35,.troi36')) x.remove(); parts=[]; stop=0; slow=1; dimBase=0; dim=0; tweens.splice(0).forEach(t=>t.r()); root.dataset.mode=m; HM.on=m==='home'; banDong(); SO.on=false; TD.on=TD.busy=false; TD.k=null; TD.tran=[]; root.classList.remove('doi27'); if($q('.con27')) $q('.con27').remove(); if($q('.so25').firstChild) $q('.so25').innerHTML=''; PD.on=false; PD.k_=''; AD.on=m==='road'; AD.map=m==='adv'; AD.busy=false; AD.wid++; $q('.sign').className='sign'; EG.on=m==='egg'; EV25.on=m==='evo'; EG.busy=EV25.busy=false; EG.tap=null; if(EG.hero){ EG.hero.el.remove(); EG.hero=null } U.A.body.style.filter=''; title(); root.classList.remove('le25'); $q('.sign').style.visibility=''; TV.on=false; HM.busy=false; root.classList.remove('thap','cho','duong','phongdo','ban','lacban','moso'); hud.classList.remove('cine'); homeCam(); uncharge(U.B); HM.tub&&HM.tub.remove();
+  ltDong(); seq++; mode=m; skip=false; $q('.loot').classList.remove('on'); for(const x of root.querySelectorAll('.khay34,.lon34,.ten35,.bong35,.troi36')) x.remove(); parts=[]; stop=0; slow=1; dimBase=0; dim=0; tweens.splice(0).forEach(t=>t.r()); root.dataset.mode=m; HM.on=m==='home'; banDong(); SO.on=false; TD.on=TD.busy=false; TD.k=null; TD.tran=[]; root.classList.remove('doi27'); if($q('.con27')) $q('.con27').remove(); if($q('.so25').firstChild) $q('.so25').innerHTML=''; PD.on=false; PD.k_=''; AD.on=m==='road'; AD.map=m==='adv'; AD.busy=false; AD.wid++; $q('.sign').className='sign'; EG.on=m==='egg'; EV25.on=m==='evo'; EG.busy=EV25.busy=false; EG.tap=null; if(EG.hero){ EG.hero.el.remove(); EG.hero=null } U.A.body.style.filter=''; title(); root.classList.remove('le25'); $q('.sign').style.visibility=''; TV.on=false; HM.busy=false; root.classList.remove('thap','cho','duong','phongdo','ban','lacban','moso'); hud.classList.remove('cine'); homeCam(); uncharge(U.B); HM.tub&&HM.tub.remove();
   root.querySelectorAll('.modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===(m==='road'?'adv':m))); modesVe(); $q('.rooms').classList.remove('sao30'); $q('.rooms').classList.toggle('off',m!=='home'&&m!=='egg'); $q('.pick25').classList.toggle('off',m==='home'||m==='egg'); $q('.fight').classList.add('off'); $q('.side').className='side'; $q('.side').innerHTML='';
   if(m==='home'){ setPet('A',S.pet,.86); homeOpen(); plate('a',S.pet); pickDock(); return }
   if(m==='chon'){ ltVao(); return }
@@ -24044,7 +24047,7 @@ const B={
       battleStep(c); c.f1.tay=null; tayMark();
     }
     res.winner=c.winner; hp(res.log[res.log.length-1]); skip=false; stop=0; slow=1; await finish(res.winner);
-    fighting=false; B.live=null; doiRa(); U.A.wasDown=res.winner==='B'; root.classList.remove('danh'); $q('.fight').classList.add('off'); if(mode!=='tower'&&mode!=='road'&&mode!=='dau'){ $q('.pick25').classList.remove('off'); $q('.go').innerHTML=ICO.again } return res.winner;
+    fighting=false; skip=false; B.live=null; doiRa(); /* bấm Bỏ qua lúc đang ăn mừng thì cũng hết hiệu lực ở đây, không theo về nhà */ U.A.wasDown=res.winner==='B'; root.classList.remove('danh'); $q('.fight').classList.add('off'); if(mode!=='tower'&&mode!=='road'&&mode!=='dau'){ $q('.pick25').classList.remove('off'); $q('.go').innerHTML=ICO.again } return res.winner;
   },
   async fight(){ if(U.A.down||U.B.down||U.A.wasDown){ choose(me); await sleep(420) } camTo({},300); const f=U.B.pet, b=f._boss; if(!b&&met34(15)) return; if(b){ const id=seq; await truocBoss('v:'+boss,f); if(seq!==id) return } const w=await B.run(battleLive(U.A.pet,f,truocTran(b?{mult:bossV(boss),yeu:b.weak}:{}),b?{mech:b.mech,mechP:b.mechP,mult:b.mult,name:b.name,bossSkill:DB.bossSkills[b.name]||null}:{mult:f._he||1,ai:.7})); if(b){ sauTran(w==='A'); thuongBoss(boss,w==='A') } else { thangTran(w==='A'); thuongDau(w==='A') } return w },
   tick, choose, demoPet, petSVG, dang(sp,f){ const p=MINE[sp]=demoPet(sp); p.stage='evo'; p.form=f; choose(sp); const q=demoPet(sp); q.stage='evo'; q.form=f; if(mode==='quick') putFoe(q) }, baseDna:s=>({...demoPet(s).dna,...(DB.species[s].dna||{})}), san(id,vo){ FLOOR.pick=id; sanMoi(); if(vo) sanVo(U.B.x,U.B.z+26,vo>1) }, manual:false, mode:setMode, climbTo, goRoom, thuChieu, CHIEU, set tay(v){ tay25=v },  tower:towerFight, eggHatch, evoSel, evoGo, quaiFoe, putFoe, banMo, luuGhi, get so(){ return SO }, luu:LUU, MINE, gapPet, ngayMoi, get me(){ return me }, get ban(){ return BA }, get do(){ return PD }, avGo, roadGo, mapTap, get state(){ return {AD,SUN,PERF,LV,setLV,EG,EV25,fighting,mode,parts:parts.length,T,U,cam,HM,TV} }

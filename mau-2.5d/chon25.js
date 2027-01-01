@@ -98,7 +98,7 @@ function ltBam(b){
   else if(k==='huong'){ S_('levelup'); LT.man=3; LT.f=DB.lifePath[0].id; ltVe() }
   else if(k==='nhanh'){ if(v===LT.f) return; S_('mem'); LT.f=v; ltVe() }
   else if(k==='dien'){ S_('tap'); ltDien() }
-  else if(k==='thoi') skip=true;
+  else if(k==='thoi'){ if(LT.ban) skip=true }
   else if(k==='lui'){ S_('nav'); if(LT.man>1){ LT.man=1; ltVe() } else setMode('egg') }
   else if(k==='nuoi'){ S_('levelup'); LT.dich=LT.f; ltXong(ltNuoi) }
 }

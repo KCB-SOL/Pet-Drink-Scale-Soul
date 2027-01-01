@@ -149,5 +149,5 @@ async function thuChieu(f){
   fighting=true; if(U.A.down||U.B.down||U.A.wasDown){ fighting=false; choose(me); fighting=true; await sleep(420) }
   const p=MINE[me], k=DB.ult[f], b={hp1:100,max1:100,hp2:100,max2:100,b1:[],b2:[]};
   if(p.form!==f||p.stage!=='evo'){ p.stage='evo'; p.form=f; setPet('A',p,1); plate('a',p); await sleep(260) } thuDock(); root.classList.add('danh');
-  try{ await play({kind:'ult',a:'A',sk:k.id}); if(k.pow>0){ const n=(k.fx&&k.fx.hits)||1; for(let i=0;i<n;i++) await play({kind:'hit',a:'A',sk:k.id,dmg:n>1?24:64,...b}) } else await play({kind:k.type==='heal'?'heal':'buff',a:'A',sk:k.id,heal:k.fx.healPct||0,...b}) } finally { if(ultK) ultEnd(); if(my===seq){ combo={}; full(); root.classList.remove('danh') } fighting=false }
+  try{ await play({kind:'ult',a:'A',sk:k.id}); if(k.pow>0){ const n=(k.fx&&k.fx.hits)||1; for(let i=0;i<n;i++) await play({kind:'hit',a:'A',sk:k.id,dmg:n>1?24:64,...b}) } else await play({kind:k.type==='heal'?'heal':'buff',a:'A',sk:k.id,heal:k.fx.healPct||0,...b}) } finally { if(ultK) ultEnd(); if(my===seq){ combo={}; full(); root.classList.remove('danh') } fighting=false; skip=false }
 }
