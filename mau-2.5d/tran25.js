@@ -20,6 +20,8 @@ let shake=0, dim=0, flash=0, U={}, parts=[], tweens=[], sleeps=[];
 
 /* ---------- đồng hồ riêng: tua nhanh, quay chậm, khựng đòn đều đi qua đây ---------- */
 const E={out:t=>1-Math.pow(1-t,3),in:t=>t*t*t,io:t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,back:t=>1+2.7*Math.pow(t-1,3)+1.7*Math.pow(t-1,2),lin:t=>t};
+/* nút x2 chỉ tăng tốc trận đấu và đường đi; chăm bé, ấp trứng, tiến hoá, lai tạo luôn chạy nhịp thường để còn kịp xem */
+const nhip=()=>HM.on||EG.on||EV25.on||TD.on||LT.on?1:speed;
 const sleep=ms=>skip?Promise.resolve():new Promise(r=>sleeps.push({at:T+ms,r}));
 function tw(o,to,ms,ease='out'){
   tweens=tweens.filter(t=>{ if(t.o!==o) return true; for(const k in to) delete t.to[k]; if(Object.keys(t.to).length) return true; t.r(); return false });
@@ -175,7 +177,7 @@ function draw(dt){
 
 /* ---------- vòng lặp ---------- */
 function tick(ms){
-  let dt=Math.min(50,ms); const raw=dt; if(stop>0){ stop-=dt; dt=0 } dt*=speed*slow; T+=dt;
+  let dt=Math.min(50,ms); const raw=dt; if(stop>0){ stop-=dt; dt=0 } dt*=nhip()*slow; T+=dt;
   tweens=tweens.filter(t=>{ const u=clamp01((T-t.t0)/t.ms),e=t.e(u); for(const k in t.to) t.o[k]=lerp(t.from[k],t.to[k],e); if(u>=1){ t.r(); return false } return true });
   sleeps=sleeps.filter(s=>{ if(T>=s.at||skip){ s.r(); return false } return true });
   hdTick(raw); if(TV.on){ towerDraw(raw); return } if(AD.map){ mapDraw(raw); return } luuTick(raw); if(TD.k) TD.k(); if(HM.on) homeTick(raw); if(BA.on) banTick(raw); if(AD.on) roadTick(raw); if(EG.on) eggTick(raw); if(U.B.charge) chargeTick(U.B,dt);
@@ -455,7 +457,7 @@ const fade=v=>{ const e=$q('.fade'); e.style.opacity=v; return new Promise(r=>B.
 /* ---------- bốn chế độ: nhà, đấu nhanh, boss, tháp ---------- */
 let seq=0;
 function setMode(m){
-  ltDong(); seq++; mode=m; $q('.loot').classList.remove('on'); for(const x of root.querySelectorAll('.khay34,.lon34,.ten35,.bong35,.troi36')) x.remove(); parts=[]; stop=0; slow=1; dimBase=0; dim=0; tweens.splice(0).forEach(t=>t.r()); root.dataset.mode=m; HM.on=m==='home'; banDong(); SO.on=false; TD.on=TD.busy=false; TD.k=null; TD.tran=[]; root.classList.remove('doi27'); if($q('.con27')) $q('.con27').remove(); if($q('.so25').firstChild) $q('.so25').innerHTML=''; PD.on=false; PD.k_=''; AD.on=m==='road'; AD.map=m==='adv'; AD.busy=false; AD.wid++; $q('.sign').className='sign'; EG.on=m==='egg'; EV25.on=m==='evo'; EG.busy=EV25.busy=false; EG.tap=null; if(EG.hero){ EG.hero.el.remove(); EG.hero=null } U.A.body.style.filter=''; title(); root.classList.remove('le25'); $q('.sign').style.visibility=''; TV.on=false; HM.busy=false; root.classList.remove('thap','cho','duong','phongdo','ban','lacban','moso'); hud.classList.remove('cine'); homeCam(); uncharge(U.B); HM.tub&&HM.tub.remove();
+  ltDong(); seq++; mode=m; skip=false; $q('.loot').classList.remove('on'); for(const x of root.querySelectorAll('.khay34,.lon34,.ten35,.bong35,.troi36')) x.remove(); parts=[]; stop=0; slow=1; dimBase=0; dim=0; tweens.splice(0).forEach(t=>t.r()); root.dataset.mode=m; HM.on=m==='home'; banDong(); SO.on=false; TD.on=TD.busy=false; TD.k=null; TD.tran=[]; root.classList.remove('doi27'); if($q('.con27')) $q('.con27').remove(); if($q('.so25').firstChild) $q('.so25').innerHTML=''; PD.on=false; PD.k_=''; AD.on=m==='road'; AD.map=m==='adv'; AD.busy=false; AD.wid++; $q('.sign').className='sign'; EG.on=m==='egg'; EV25.on=m==='evo'; EG.busy=EV25.busy=false; EG.tap=null; if(EG.hero){ EG.hero.el.remove(); EG.hero=null } U.A.body.style.filter=''; title(); root.classList.remove('le25'); $q('.sign').style.visibility=''; TV.on=false; HM.busy=false; root.classList.remove('thap','cho','duong','phongdo','ban','lacban','moso'); hud.classList.remove('cine'); homeCam(); uncharge(U.B); HM.tub&&HM.tub.remove();
   root.querySelectorAll('.modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===(m==='road'?'adv':m))); modesVe(); $q('.rooms').classList.remove('sao30'); $q('.rooms').classList.toggle('off',m!=='home'&&m!=='egg'); $q('.pick25').classList.toggle('off',m==='home'||m==='egg'); $q('.fight').classList.add('off'); $q('.side').className='side'; $q('.side').innerHTML='';
   if(m==='home'){ setPet('A',S.pet,.86); homeOpen(); plate('a',S.pet); pickDock(); return }
   if(m==='chon'){ ltVao(); return }
@@ -501,7 +503,7 @@ const B={
       battleStep(c); c.f1.tay=null; tayMark();
     }
     res.winner=c.winner; hp(res.log[res.log.length-1]); skip=false; stop=0; slow=1; await finish(res.winner);
-    fighting=false; B.live=null; doiRa(); U.A.wasDown=res.winner==='B'; root.classList.remove('danh'); $q('.fight').classList.add('off'); if(mode!=='tower'&&mode!=='road'&&mode!=='dau'){ $q('.pick25').classList.remove('off'); $q('.go').innerHTML=ICO.again } return res.winner;
+    fighting=false; skip=false; B.live=null; doiRa(); /* bấm Bỏ qua lúc đang ăn mừng thì cũng hết hiệu lực ở đây, không theo về nhà */ U.A.wasDown=res.winner==='B'; root.classList.remove('danh'); $q('.fight').classList.add('off'); if(mode!=='tower'&&mode!=='road'&&mode!=='dau'){ $q('.pick25').classList.remove('off'); $q('.go').innerHTML=ICO.again } return res.winner;
   },
   async fight(){ if(U.A.down||U.B.down||U.A.wasDown){ choose(me); await sleep(420) } camTo({},300); const f=U.B.pet, b=f._boss; if(!b&&met34(15)) return; if(b){ const id=seq; await truocBoss('v:'+boss,f); if(seq!==id) return } const w=await B.run(battleLive(U.A.pet,f,truocTran(b?{mult:bossV(boss),yeu:b.weak}:{}),b?{mech:b.mech,mechP:b.mechP,mult:b.mult,name:b.name,bossSkill:DB.bossSkills[b.name]||null}:{mult:f._he||1,ai:.7})); if(b){ sauTran(w==='A'); thuongBoss(boss,w==='A') } else { thangTran(w==='A'); thuongDau(w==='A') } return w },
   tick, choose, demoPet, petSVG, dang(sp,f){ const p=MINE[sp]=demoPet(sp); p.stage='evo'; p.form=f; choose(sp); const q=demoPet(sp); q.stage='evo'; q.form=f; if(mode==='quick') putFoe(q) }, baseDna:s=>({...demoPet(s).dna,...(DB.species[s].dna||{})}), san(id,vo){ FLOOR.pick=id; sanMoi(); if(vo) sanVo(U.B.x,U.B.z+26,vo>1) }, manual:false, mode:setMode, climbTo, goRoom, thuChieu, CHIEU, set tay(v){ tay25=v },  tower:towerFight, eggHatch, evoSel, evoGo, quaiFoe, putFoe, banMo, luuGhi, get so(){ return SO }, luu:LUU, MINE, gapPet, ngayMoi, get me(){ return me }, get ban(){ return BA }, get do(){ return PD }, avGo, roadGo, mapTap, get state(){ return {AD,SUN,PERF,LV,setLV,EG,EV25,fighting,mode,parts:parts.length,T,U,cam,HM,TV} }

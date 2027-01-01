@@ -5,6 +5,7 @@
    ========================================================== */
 const BE49=(q=>{ Object.assign(q.dna,{hue:46,sat:84,light:58,pattern:1,size:1.1,ear:1,tail:2}); q.stage='adult'; q.traits=[]; return q })(makePet({species:'citrus',rarity:'common'}));
 const BAN46=[
+  {v:'2.2.3',ngay:'2027-01', moi:[], sk:[], sua:['Cho bé ăn, tắm, chơi, ngủ, tập luyện không còn lướt qua trong chớp mắt sau khi đấu. Nút x2 giờ chỉ tăng tốc trận đấu và đường đi.']},
   {v:'2.2.2',ngay:'2027-01', moi:[[ICO.chonbe,'Hai phái có tên mới: Trí thành Thông Thái, Chiến thành Đấu Sĩ. Bé, chiêu và tiến trình giữ nguyên.']], sk:[], sua:[]},
   {v:'2.2.1',ngay:'2027-01',
    moi:[[ICO.chonbe,'Màn chọn bé vẽ mới: sáu nhà, mỗi nhà một vùng đất, và sáu lá cờ môn phái. Mở từ lò ấp lúc đặt trứng mới.'],

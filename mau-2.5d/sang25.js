@@ -61,7 +61,7 @@ function trimShade(s){
 }
 /* ---------- sức nặng ---------- */
 function weigh(u,ms){
-  const dt=ms*speed*slow, s=u.wt||(u.wt={y:u.y,x:u.x,vy:0,vx:0,q:0,qv:0,l:0,lv:0,air:0}); if(dt<=0||stop>0) return s; if(calm||skip||Math.abs(u.x-s.x)>260){ Object.assign(s,{y:u.y,x:u.x,vy:0,vx:0,q:0,qv:0,l:0,lv:0}); return s }
+  const dt=ms*nhip()*slow, s=u.wt||(u.wt={y:u.y,x:u.x,vy:0,vx:0,q:0,qv:0,l:0,lv:0,air:0}); if(dt<=0||stop>0) return s; if(calm||skip||Math.abs(u.x-s.x)>260){ Object.assign(s,{y:u.y,x:u.x,vy:0,vx:0,q:0,qv:0,l:0,lv:0}); return s }
   const M=u.k0>1.2?1.7:1, vy=(u.y-s.y)/dt, vx=(u.x-s.x)/dt;
   if(s.vy>.22&&vy<s.vy*.35&&u.y>-60){ const f=Math.min(1.5,s.vy); s.qv+=f*5.2; if(f>.55&&u.y>-4){ if(M>1) bump(f*9); if(f>.8) dust(u,M>1?8:4) } }  /* chạm đất */
   if(vy<-.25&&s.vy>=-.05) s.qv-=1.6;                                                   /* bật lên */
